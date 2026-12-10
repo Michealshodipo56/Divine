@@ -1,4 +1,23 @@
-# Beadivine · Handcrafted Elegance
+<div align="center">
+  <a href="https://beadivine.vercel.app/"><img src="public/social-preview.jpg" alt="Beadivine project preview" width="900"></a>
+
+# Beadivine
+
+**Handmade beadwork, from the first bead to the finished piece.**
+
+[![Open live site](https://img.shields.io/badge/Open%20live%20site-CADAAD?style=for-the-badge&logo=vercel&logoColor=121212)](https://beadivine.vercel.app/)
+
+</div>
+
+Inquiry-first showroom for Beadivine’s handmade bags, necklaces, waist beads, ties, bangles and accessories.
+
+## At a glance
+
+| Explore | What it does |
+| --- | --- |
+| **Showroom** | Browse handmade collections by category and color. |
+| **Product pages** | See real catalogue photos and the details for each creation. |
+| **Inquiries** | Share a selected creation with the business through WhatsApp. |
 
 An inquiry-first beadcraft showroom built around one idea: **a single bead becomes something extraordinary.**
 
