@@ -2,6 +2,8 @@
 
 An inquiry-first beadcraft showroom built around one idea: **a single bead becomes something extraordinary.**
 
+[Open the private review](https://divine-bead-atelier.bjmicheal30.chatgpt.site) · Requires the owner’s ChatGPT sign-in.
+
 ## Run it
 
 ```sh

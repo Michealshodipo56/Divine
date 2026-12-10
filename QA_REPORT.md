@@ -8,7 +8,7 @@ Verified 10 December 2026.
 - `npm run lint` — passed, Next.js Core Web Vitals and TypeScript rules.
 - `npm test` — all 10 tests passed: immutable edits, min/max bead counts, recolouring/reordering, three pattern presets, shuffle colour preservation, three bounded geometries, design summaries, product choices, safe WhatsApp destination construction and catalogue integrity.
 - `npm run build` — passed; 20 exported HTML pages including system error pages. `scripts/check-export.mjs` checks internal links, scripts and image references against exported files.
-- GitHub Actions `Verify Divine` on implementation commit `4bd80a0` — success. Later release commits use the same workflow; their status is verified separately at handover.
+- GitHub Actions `Verify Divine` on implementation commit `4bd80a0` — success. Code release `1289971` also passed GitHub Actions (run 2).
 
 ## Running browser checks
 
@@ -47,3 +47,7 @@ The cloud browser's extension adds an attribute to the HTML element before hydra
 ## Practical limits
 
 No physical device benchmark, automated Lighthouse score or formal assistive-technology audit is claimed. No real WhatsApp inquiry was sent because no verified destination exists. The catalogue and digital previews remain reference/concept material until owner verification; no commerce processing is connected. Image ownership, contact configuration and real product data are business launch inputs, not simulated working integrations.
+
+## Deployment verification
+
+Native hosting returned `succeeded` for the private review deployment of code release `12899712651ba4f8c439480215b916338d97fdaf` at https://divine-bead-atelier.bjmicheal30.chatgpt.site. The deployed URL was opened in the browser and correctly displayed the ChatGPT sign-in gate for owner-only access. Post-sign-in production UI testing was not performed; the functional and visual checks above were performed against the running local preview.
