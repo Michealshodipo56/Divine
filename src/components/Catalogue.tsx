@@ -1,0 +1,132 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import {
+  products,
+  collections,
+  siteConfig,
+  type Category,
+} from "@/lib/content";
+import { ProductVisual } from "./ProductVisual";
+import { InquiryButton } from "./Inquiry";
+export default function Catalogue({ category }: { category?: Category }) {
+  const [search, setSearch] = useState(""),
+    [filter, setFilter] = useState<Category | "all">(category ?? "all"),
+    [sort, setSort] = useState("curated");
+  const visible = products
+    .filter(
+      (p) =>
+        (filter === "all" || p.category === filter) &&
+        `${p.name} ${p.description} ${p.category}`
+          .toLowerCase()
+          .includes(search.toLowerCase().trim()),
+    )
+    .sort((a, b) => (sort === "az" ? a.name.localeCompare(b.name) : 0));
+  return (
+    <div className="catalogue">
+      <div className="catalogue-tools">
+        <div
+          className="category-filters"
+          aria-label="Filter creations by collection"
+        >
+          {[
+            ["all", "All creations"],
+            ...collections.map((c) => [c.slug, c.name]),
+          ].map(([slug, name]) => (
+            <button
+              key={slug}
+              aria-pressed={filter === slug}
+              className={filter === slug ? "active" : ""}
+              onClick={() => setFilter(slug as Category | "all")}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="catalogue-search">
+          <label className="search-field">
+            <Search size={17} />
+            <span className="sr-only">Search creations</span>
+            <input
+              type="search"
+              placeholder="Find your lovely…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </label>
+          <label className="sort-field">
+            <SlidersHorizontal size={16} />
+            <span className="sr-only">Sort creations</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="curated">Curated order</option>
+              <option value="az">Name: A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div className="catalogue-meta">
+        <p className="small-text" role="status">
+          {visible.length} {visible.length === 1 ? "creation" : "creations"} to
+          explore
+        </p>
+        <p className="small-text">Made to inspire a conversation.</p>
+      </div>
+      {visible.length ? (
+        <div className="product-grid">
+          {visible.map((p) => (
+            <article className="product-card" key={p.id}>
+              <Link
+                href={`/products/${p.slug}/`}
+                aria-label={`Explore ${p.name}`}
+              >
+                <ProductVisual product={p} className="catalogue-image" />
+              </Link>
+              <div className="product-card-heading">
+                <div>
+                  <p className="eyebrow">
+                    {collections.find((c) => c.slug === p.category)?.short}
+                  </p>
+                  <h2>
+                    <Link href={`/products/${p.slug}/`}>{p.name}</Link>
+                  </h2>
+                </div>
+                <Link
+                  href={`/products/${p.slug}/`}
+                  className="circle-link"
+                  aria-label={`View details of ${p.name}`}
+                >
+                  +
+                </Link>
+              </div>
+              <p>{p.description}</p>
+              <div className="product-card-actions">
+                <InquiryButton
+                  product={p}
+                  className="text-button request-link"
+                />
+                <span className="small-text">Details on inquiry</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="empty-state">
+          <span className="empty-strand" />
+          <h2>No beads on this thread yet.</h2>
+          <p>Try another word or explore a different collection.</p>
+          <button
+            className="button outline"
+            onClick={() => {
+              setSearch("");
+              setFilter(category ?? "all");
+            }}
+          >
+            <X size={16} /> Clear filters
+          </button>
+        </div>
+      )}
+      <p className="catalogue-notice">{siteConfig.catalogueNotice}</p>
+    </div>
+  );
+}
