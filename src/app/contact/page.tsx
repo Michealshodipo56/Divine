@@ -79,9 +79,9 @@ export default function Contact() {
           Divine is the working name of this Nigerian beadcraft showroom.
           Reference photographs are inspiration supplied for the design
           discussion; ownership and permission for public commercial use still
-          need confirmation. The emerald bag is an AI-generated editorial
-          concept. The strand, tie, pattern wall and assembly sequence are
-          illustrations.
+          need confirmation. The emerald bag and close-up craft table are
+          AI-generated editorial concepts. The strand, tie, pattern wall and
+          assembly sequence are illustrations.
         </p>
         <p>
           No piece is presented as confirmed stock. Prices, contact channels,

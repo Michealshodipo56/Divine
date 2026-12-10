@@ -108,7 +108,7 @@ export default function CraftStory() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = motionMedia();
     mm.add(
-      "(min-width: 1000px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1000px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)",
       () => {
         const ctx = gsap.context(() => {
           root.current?.classList.add("craft-animated");

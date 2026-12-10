@@ -55,12 +55,12 @@ export function Intention() {
     <section className="intention section-space">
       <div className="intention-image">
         <Image
-          src="/images/citrus-bags.webp"
-          alt="Reference close-up of interwoven faceted yellow and purple beads in floral bag patterns"
+          src="/images/craft-table.webp"
+          alt="AI-generated craft illustration: hands threading an emerald bead beside bead trays, pliers and thread"
           fill
           sizes="(max-width: 700px) 100vw, 45vw"
         />
-        <span className="asset-label">BEADWORK REFERENCE · DETAIL STUDY</span>
+        <span className="asset-label">AI-GENERATED CRAFT STUDY</span>
       </div>
       <div className="intention-copy">
         <p className="eyebrow">MADE WITH INTENTION</p>

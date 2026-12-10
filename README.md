@@ -1,0 +1,64 @@
+# Divine · Bead Atelier
+
+An inquiry-first beadcraft showroom built around one idea: **a single bead becomes something extraordinary.**
+
+## Run it
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Next.js. Node.js 24 is used in CI. For a production build and local static server:
+
+```sh
+npm run check
+npm start
+```
+
+`npm run check` runs strict TypeScript checking, ESLint, 10 functional tests, the production build and a crawl of every generated HTML page's internal route/asset references. Static files are exported to `out/`. No application server or database is required for hosting.
+
+## The experience
+
+- Animated emerald bag hero with a bead-and-thread entrance and scroll continuity.
+- Progressive story thread, finite desktop scroll rail and native mobile gallery with explicit controls.
+- Functional SVG beading table: necklaces, waist strands and bracelets; individual selection/recolouring, numbered bead selection, reordering, add/remove, three pattern presets, colour shuffle, undo and reset.
+- Custom design summaries preserve the exact colour order, piece, preview quantity, size preference and notes. Copy supports a selectable fallback.
+- Four-chapter materials → rows → panels → creation illustration, scrubbed on suitable desktop screens; readable illustrated mobile chapters and manual desktop controls otherwise.
+- Five live woven colour families, editorial collection compositions and craft imagery.
+- Catalogue filters, search, sorting, empty states, four category pages, eight product detail pages, direct inquiry dialogs, dedicated playground, craft and contact pages.
+- Keyboard navigation, native modal focus management, mobile menu focus containment, skip link, visible focus styles and OS reduced-motion support. The footer's Reduce motion control tears down pinning and restores native browsing. Short landscape viewports do not pin the two large scenes.
+
+## Make the showroom your business
+
+Edit `src/lib/content.ts` for the working brand, verified contact channels, products, collections, material/size options, palette and catalogue notice. Keep unavailable details empty rather than inventing them.
+
+`siteConfig.whatsapp` accepts a verified international number as digits only, including the country code. When valid, inquiry summaries gain a prefilled WhatsApp link. `siteConfig.email` enables the email contact. Without verified channels, visitors can prepare and copy inquiries; nothing is silently submitted. This site has no payment, checkout, email delivery, database or accepted-order workflow.
+
+The `Product` model includes verified material/size/colour arrays, optional confirmed price and availability. Current entries intentionally leave those business fields unconfirmed. If adding priced or available stock, update the presentation to show only owner-verified data and replace the reference notice accordingly.
+
+`NEXT_PUBLIC_SITE_URL` can override the review origin used for social metadata. Search indexing is intentionally disabled in `src/app/layout.tsx` while this is a concept showroom. Review official branding, photography rights and real catalogue data before making it indexable.
+
+Designs live in React state for the current mounted playground. Copy the proposal to retain it; drafts do not survive a reload or page change. The preview is illustrative, not a sizing calculator, manufacturing plan or guarantee that a combination can be produced.
+
+## Content that still needs the owner
+
+Official brand styling; owned/licensed product and studio photography; verified WhatsApp/email/socials/address if desired; actual materials, sizes, options, prices and availability; making/shipping policies and timing; approved public business copy. No invented reviews, business history or sales claims are included.
+
+Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for reference image provenance, generated editorial assets and font licences. Reference images are not represented as Divine stock. Keep the review private until permission for commercial use is established or replace those images.
+
+## Project structure
+
+| Location                   | Purpose                                                       |
+| -------------------------- | ------------------------------------------------------------- |
+| `src/app/`                 | App Router pages, metadata and shared styling                 |
+| `src/components/`          | Hero, rail, craft story, playground, catalogue and inquiry UI |
+| `src/lib/content.ts`       | Business configuration, catalogue and palette                 |
+| `src/lib/pattern.ts`       | Immutable editing, preview geometry and inquiry logic         |
+| `src/lib/motion.ts`        | Motion setup/cleanup and visitor preference handling          |
+| `tests/pattern.test.ts`    | Design and inquiry integrity tests                            |
+| `scripts/check-export.mjs` | Built route and asset integrity check                         |
+| `.github/workflows/ci.yml` | Typecheck, lint, tests and build on pushes/PRs                |
+| `.openai/hosting.json`     | Static review hosting configuration                           |
+
+See [QA_REPORT.md](QA_REPORT.md) for observed tests and verification limits, [CREATIVE_DIRECTION.md](CREATIVE_DIRECTION.md) for the art direction and [MILESTONES.md](MILESTONES.md) for progress.

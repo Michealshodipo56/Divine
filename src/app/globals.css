@@ -3647,3 +3647,8 @@ html[data-motion="reduced"] .product-visual:hover img {
     clip-path: inset(0 0 0 0);
   }
 }
+
+.intention-image img {
+  object-position: center;
+  transform: none;
+}

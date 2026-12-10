@@ -25,7 +25,7 @@ export default function CreationRail() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = motionMedia();
     mm.add(
-      "(min-width: 1100px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)",
       () => {
         const ctx = gsap.context(() => {
           const distance = () =>

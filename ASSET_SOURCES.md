@@ -18,6 +18,10 @@ Resized/compressed derivatives preserve the subjects. Labels and alternative tex
 
 `public/images/emerald-bag.webp` was created with OpenAI's built-in image generation tool for this project on 10 December 2026. It is an editorial concept, not documentary product photography. The UI labels it accordingly. Prompt: transparent studio cutout of a contemporary emerald faceted-bead handbag with a rounded rectangular body, integrated loop handle, visible thread connections, three-quarter front view, no logo or text. Original output was converted to optimized WebP for the website. Not a construction guarantee.
 
+## Craft table concept
+
+`public/images/craft-table.webp` was generated with the built-in OpenAI image tool on 10 December 2026. Prompt: close-up of dark-skinned hands threading an emerald faceted bead over a pale craft table with a divided bead tray, pearl-like beads, fine thread and pliers; natural side lighting, no face, no branding. Used as an explicitly labeled **AI-generated craft study**, not a photo of Divine’s maker or premises. Optimized WebP derivative.
+
 ## Code-native illustrations
 
 Original SVG bead highlights, strand geometries, tie concept, woven palette wall, paths and simplified construction stages were authored for this repository. These are explicitly illustrative. They do not claim to document Divine's actual construction process.
