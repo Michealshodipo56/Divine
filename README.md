@@ -4,7 +4,7 @@ An inquiry-first beadcraft showroom built around one idea: **a single bead becom
 
 [Open Beadivine](https://beadivine.vercel.app) · GitHub-connected Vercel hosting.
 
-The official name, tagline, WhatsApp contact, nationwide delivery and eight product types are confirmed by the owner-supplied flyer. See [BUSINESS_PROFILE.md](BUSINESS_PROFILE.md).
+The official name, tagline, WhatsApp contact, nationwide delivery and product range are confirmed by the owner-supplied flyer and subsequent clarifications. See [BUSINESS_PROFILE.md](BUSINESS_PROFILE.md).
 
 ## Run it
 
@@ -20,7 +20,7 @@ npm run check
 npm start
 ```
 
-`npm run check` runs strict TypeScript checking, ESLint, 10 functional tests, the production build and a crawl of every generated HTML page's internal route/asset references. Static files are exported to `out/`. No application server or database is required for hosting.
+`npm run check` runs strict TypeScript checking, ESLint, 16 functional tests, the production build and a crawl of every generated HTML page's internal route/asset references. Static files are exported to `out/`. No application server or database is required for hosting.
 
 ## The experience
 
@@ -30,7 +30,7 @@ npm start
 - Custom design summaries preserve the exact colour order, piece, preview quantity, size preference and notes. Copy supports a selectable fallback.
 - Four-chapter materials → rows → panels → creation illustration, scrubbed on suitable desktop screens; readable illustrated mobile chapters and manual desktop controls otherwise.
 - Five live woven colour families, editorial collection compositions and craft imagery.
-- Catalogue filters, search, sorting, empty states, four category pages, eight product detail pages, direct inquiry dialogs, dedicated playground, craft and contact pages.
+- Catalogue filters, search, sorting, empty states, nine product categories, 235 gallery detail pages and eight preserved legacy links, direct inquiry dialogs, dedicated playground, craft and contact pages.
 - Keyboard navigation, native modal focus management, mobile menu focus containment, skip link, visible focus styles and OS reduced-motion support. The footer's Reduce motion control tears down pinning and restores native browsing. Short landscape viewports do not pin the two large scenes.
 
 ## Make the showroom your business
@@ -47,9 +47,9 @@ Designs live in React state for the current mounted playground. Copy the proposa
 
 ## Content that still needs the owner
 
-The owner’s product-photo collection (approximately 200 images); a direct Facebook profile URL and optional email/address; actual materials, sizes, options, prices and availability; making/shipping policies, delivery pricing and timing; approved public business copy. No invented reviews, business history or sales claims are included.
+A direct Facebook profile URL and optional email/address; actual materials, sizes, options, prices and availability; making/shipping policies, delivery pricing and timing; approved public business copy. No invented reviews, business history or sales claims are included.
 
-Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for reference image provenance, generated editorial assets and font licences. Reference images are not represented as Beadivine stock. Keep the review private until permission for commercial use is established or replace those images.
+Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for the supplied gallery provenance and font licences. All 237 supplied photos are placed in nine appropriate categories, with original credits retained. One explicit tutorial reference remains labeled accordingly. Availability and manufacturing details are confirmed by inquiry.
 
 ## Project structure
 
@@ -66,3 +66,9 @@ Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for reference image provenance, genera
 | `.openai/hosting.json`     | Static review hosting configuration                           |
 
 See [QA_REPORT.md](QA_REPORT.md) for observed tests and verification limits, [CREATIVE_DIRECTION.md](CREATIVE_DIRECTION.md) for the art direction and [MILESTONES.md](MILESTONES.md) for progress.
+
+## Supplied photo catalogue
+
+`src/lib/catalogue.json` contains 235 curated photo entries; `src/lib/photo-manifest.json` accounts for all 237 archive files. The two repeat-view pairs are 0006/0017 and 0025/0028. Every full-resolution WebP has a smaller browsing version. The catalogue starts with 24 entries, supports category/keyword/reference search, and reveals more on request. Product detail pages support alternate views and a full-photo dialog. Inquiry summaries include the reference number, product page and photograph links.
+
+To reproduce the optimized photos from the original archive, install Python Pillow and run `python3 scripts/import-portfolio.py --archive /path/to/divine.zip`. The script verifies source hashes before writing derivatives. The curated category and display-name decisions are retained in the JSON data, rather than guessed again on each build.

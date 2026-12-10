@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { collections, products } from "@/lib/content";
+import { homeCollections, productById } from "@/lib/content";
 import { ProductVisual } from "./ProductVisual";
 export function CollectionsEdit() {
   return (
@@ -19,14 +19,14 @@ export function CollectionsEdit() {
         </Link>
       </div>
       <div className="collection-compositions">
-        {collections.map((c, i) => (
+        {homeCollections.map((c, i) => (
           <Link
             key={c.slug}
             className={`collection-composition collection-${i}`}
             href={`/collections/${c.slug}/`}
           >
             <ProductVisual
-              product={products[[0, 4, 5, 7][i]]}
+              product={productById(c.featuredId)}
               className={`edit-${i}`}
             />
             <div>
@@ -55,12 +55,12 @@ export function Intention() {
     <section className="intention section-space">
       <div className="intention-image">
         <Image
-          src="/images/craft-table.webp"
-          alt="AI-generated craft illustration: hands threading an emerald bead beside bead trays, pliers and thread"
+          src="/images/portfolio/bd-0160.webp"
+          alt="Close-up of a hand-held champagne-coloured beaded bag with small flower details"
           fill
           sizes="(max-width: 700px) 100vw, 45vw"
         />
-        <span className="asset-label">AI-GENERATED CRAFT STUDY</span>
+        <span className="asset-label">A CLOSER LOOK · BEADIVINE GALLERY</span>
       </div>
       <div className="intention-copy">
         <p className="eyebrow">MADE WITH INTENTION</p>
@@ -128,12 +128,12 @@ export function FinalInvitation() {
       </div>
       <div className="invitation-photo">
         <Image
-          src="/images/berry-bag.webp"
-          alt="Reference photograph: pink beaded bag with glass-like bead texture"
+          src="/images/portfolio/bd-0233.webp"
+          alt="Pink round beaded handbag from the supplied Beadivine gallery"
           fill
           sizes="(max-width: 700px) 60vw, 32vw"
         />
-        <span className="asset-label">REFERENCE PIECE</span>
+        <span className="asset-label">FROM THE GALLERY</span>
       </div>
       <svg
         className="invitation-thread"

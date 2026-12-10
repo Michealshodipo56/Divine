@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${siteConfig.name} · ${siteConfig.descriptor.toLowerCase()}`,
     description: siteConfig.description,
-    images: ["/images/emerald-bag.webp"],
+    images: ["/images/portfolio/bd-0198.webp"],
   },
 };
 export const viewport: Viewport = {

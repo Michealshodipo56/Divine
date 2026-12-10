@@ -1,35 +1,39 @@
-# Assets and provenance
+# Photograph sources and attribution
 
-## Beadwork reference photographs
+## Supplied business gallery
 
-The following images were supplied in the owner's earlier website design discussion. They are used as inspiration references, **not verified Beadivine work or confirmed stock**. Copyright owner, originating URL and commercial-use permission were not supplied. Keep the review deployment private until the owner confirms permission or replaces them with owned/licensed photography.
+The user provided `divine.zip` on 10 December 2026 as the photo collection for Beadivine. It contains **237 valid JPEG photos**; all 237 are represented in the website. Two confidently matched repeat views are retained on the same detail entries, giving **235 gallery entries**.
 
-| Project asset                       | Supplied source filename | Subject                                                   |
-| ----------------------------------- | ------------------------ | --------------------------------------------------------- |
-| `public/images/citrus-bags.webp`    | `1001371489.webp`        | Yellow, purple and orange floral beaded bags              |
-| `public/images/berry-bag.webp`      | `1001371485.webp`        | Pink beaded bag                                           |
-| `public/images/onyx-bag.webp`       | `1001371482.webp`        | Black beaded bag (another maker's visible label retained) |
-| `public/images/berry-jewels.webp`   | `1001371602.webp`        | Beaded necklace and earrings                              |
-| `public/images/bead-bracelets.webp` | `1001371698.webp`        | Beaded bracelet references                                |
+| Collection               | Gallery entries | Source-photo placement                               |
+| ------------------------ | --------------: | ---------------------------------------------------- |
+| Bags, purses and pouches |             109 | Bag collection, hero and selected editorial sections |
+| Necklaces                |              58 | Necklace collection and editorial rail               |
+| Men's neck beads         |               9 | Dedicated men's neck bead collection                 |
+| Waist beads              |               6 | Waist bead collection and editorial rail             |
+| Ties                     |              11 | Dedicated tie collection                             |
+| Bangles and bracelets    |              24 | Wristwear collection                                 |
+| Belts                    |               9 | Dedicated belt collection                            |
+| Bows                     |               6 | Bow ties and hair-bow collection                     |
+| Matching accessories     |               3 | Earrings and matching-set collection                 |
 
-Resized/compressed derivatives preserve the subjects. Labels and alternative text disclose reference status. No unrelated stock photography is used.
+`src/lib/photo-manifest.json` records each original filename, source SHA-256, assigned category, linked gallery ID, optimized paths and dimensions. `src/lib/catalogue.json` stores the editable names, category tags and grouped detail views. Names are descriptive display labels, not claims about the maker's official product names or materials.
 
-## Emerald bag concept
+All visible credits, tutorial labels, watermarks and original photo content are retained. The explicitly credited YouTube tutorial image (`IMG-20261210-WA0096.jpg`) is marked **Reference Study**, rather than presented as documentary photography of a Beadivine item. Other photos are described as supplied gallery photos; no stock, manufacturing availability or material composition is inferred from an image.
 
-`public/images/emerald-bag.webp` was created with OpenAI's built-in image generation tool for this project on 10 December 2026. It is an editorial concept, not documentary product photography. The UI labels it accordingly. Prompt: transparent studio cutout of a contemporary emerald faceted-bead handbag with a rounded rectangular body, integrated loop handle, visible thread connections, three-quarter front view, no logo or text. Original output was converted to optimized WebP for the website. Not a construction guarantee.
+## Optimization
 
-## Craft table concept
+The source archive is unchanged. EXIF orientation is applied, then full photos are resized to fit 1000 × 1200 and browsing thumbnails to fit 480 × 600, without enlarging smaller originals. WebP encoding uses quality 81 and 75 respectively. The gallery uses the smaller files for browsing, with full-photo images loaded on detail views. Display compositions can crop with CSS; full-photo dialogs preserve the complete photograph.
 
-`public/images/craft-table.webp` was generated with the built-in OpenAI image tool on 10 December 2026. Prompt: close-up of dark-skinned hands threading an emerald faceted bead over a pale craft table with a divided bead tray, pearl-like beads, fine thread and pliers; natural side lighting, no face, no branding. Used as an explicitly labeled **AI-generated craft study**, not a photo of Beadivine’s maker or premises. Optimized WebP derivative.
+Run `scripts/import-portfolio.py --archive <original-zip>` with Python Pillow to reproduce the derivatives. The script verifies original source hashes against the manifest.
 
-## Code-native illustrations
+## Earlier samples
 
-Original SVG bead highlights, strand geometries, tie concept, woven palette wall, paths and simplified construction stages were authored for this repository. These are explicitly illustrative. They do not claim to document Beadivine's actual construction process.
+The previous reference assets and generated bag/craft-table assets remain as historical repository assets. They are no longer used as products or hero/craft photographs in the current website. The SVG assembly sequence and customizer remain explicitly illustrative.
 
 ## Fonts and icons
 
-- Italiana by Santiago Orozco, obtained from Google Fonts; SIL Open Font License. [Font source and licence](https://github.com/google/fonts/tree/main/ofl/italiana).
-- DM Sans by Colophon Foundry and contributors, obtained from Google Fonts; SIL Open Font License. [Font source and licence](https://github.com/google/fonts/tree/main/ofl/dmsans).
-- Lucide icons, ISC license, installed through `lucide-react`. [Source and licence](https://github.com/lucide-icons/lucide).
+- Italiana by Santiago Orozco; SIL Open Font License. [Source and licence](https://github.com/google/fonts/tree/main/ofl/italiana).
+- DM Sans by Colophon Foundry and contributors; SIL Open Font License. [Source and licence](https://github.com/google/fonts/tree/main/ofl/dmsans).
+- Lucide icons; ISC license. [Source and licence](https://github.com/lucide-icons/lucide).
 
-Fonts are self-hosted as WOFF, with licence files in `public/fonts/`. There are no runtime image/font requests to external CDNs.
+Font licences are included in `public/fonts/`. Photos, fonts and scripts are self-hosted; the browsing experience does not rely on external image CDNs.

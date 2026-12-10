@@ -1,3 +1,5 @@
+import catalogue from "./catalogue.json";
+import photoManifest from "./photo-manifest.json";
 export const siteConfig = {
   name: "Beadivine",
   descriptor: "HANDCRAFTED ELEGANCE",
@@ -8,224 +10,205 @@ export const siteConfig = {
   facebookName: "DIVINE UD",
   productTypes: [
     "Bags",
+    "Necklaces",
+    "Men’s neck beads",
+    "Waist beads",
+    "Ties",
+    "Bangles",
     "Bracelets",
     "Belts",
     "Bows",
     "Pouches",
     "Purses",
-    "Ties",
-    "Necklaces",
   ],
   description:
-    "Beadivine makes handmade beaded bags, bracelets, belts, bows, pouches, purses, ties and necklaces. Handcrafted elegance, delivered nationwide.",
+    "Handmade beaded bags, necklaces, men’s neck beads, waist beads, ties, bangles and more. Beadivine — handcrafted elegance, delivered nationwide.",
   // Verified international digits only (e.g. country code + number), without + or spaces.
   whatsapp: "2347069382798",
   email: "",
   location: "",
   socials: [] as { label: string; url: string }[],
   catalogueNotice:
-    "A study in beadcraft. These are reference pieces and design concepts, not confirmed stock. Ask the maker about materials, pricing and what is possible.",
+    "Photos supplied by Beadivine. Ask about the piece or colour you love; materials, sizing, availability and prices are confirmed with the maker. Original reference credits are retained where present.",
 };
-export const collections = [
-  {
-    slug: "bags",
-    name: "The Bag Edit",
-    short: "Beaded bags",
-    description:
-      "Small sculptures. Everyday companions. A little something to carry your whole mood.",
-    tone: "sage",
-    image: "/images/emerald-bag.webp",
-  },
-  {
-    slug: "necklaces",
-    name: "Necklaces & Chains",
-    short: "Necklaces & chains",
-    description:
-      "Colour, rhythm and a strand of personality. Pieces that make an entrance.",
-    tone: "rose",
-    image: "/images/berry-jewels.webp",
-  },
-  {
-    slug: "waist-beads",
-    name: "Waist Beads",
-    short: "Waist beads",
-    description:
-      "A quiet expression of you. Explore colour stories in a personal strand.",
-    tone: "sand",
-    image: undefined,
-  },
-  {
-    slug: "statement",
-    name: "The Statement Edit",
-    short: "Ties & accessories",
-    description:
-      "Unexpected details, expressive patterns and a different kind of finishing touch.",
-    tone: "lilac",
-    image: "/images/bead-bracelets.webp",
-  },
-] as const;
-export type Category = (typeof collections)[number]["slug"];
+export type Category =
+  | "bags"
+  | "necklaces"
+  | "mens-neck-beads"
+  | "waist-beads"
+  | "ties"
+  | "bangles"
+  | "belts"
+  | "bows"
+  | "accessories"
+  | "statement";
 export type Product = {
   id: string;
   slug: string;
   name: string;
   category: Category;
   description: string;
-  image?: string;
+  image: string;
+  thumbnail: string;
+  images: string[];
+  sourceFiles: string[];
   imageAlt: string;
-  visual?: "waist" | "tie";
   tone: string;
-  source: "concept" | "reference";
-  colors: string[];
+  source: "portfolio" | "reference";
+  tags: string[];
   materials: string[];
   sizes: string[];
+  colors: string[];
   price: number | null;
   availability: string | null;
 };
-export const products: Product[] = [
+export const products: Product[] = catalogue.map((p) => ({
+  ...p,
+  category: p.category as Category,
+  source: p.source as Product["source"],
+  materials: [],
+  sizes: [],
+  colors: [],
+  price: null,
+  availability: null,
+}));
+export const photoCount = photoManifest.length;
+export const productById = (id: string) => products.find((p) => p.id === id)!;
+export const heroProduct = productById("BD-0198");
+export const collectionDefinitions = [
   {
-    id: "d01",
-    slug: "emerald-loop",
-    name: "The Emerald Loop",
-    category: "bags",
+    slug: "bags",
+    name: "The Bag Edit",
+    short: "Beaded bags",
     description:
-      "A sculptural loop handle and a body of light-catching green beads. An imagined everyday statement, from the first row to the final thread.",
-    image: "/images/emerald-bag.webp",
-    imageAlt:
-      "Editorial concept of an emerald green faceted bead handbag with a loop handle",
+      "From sculptural handles to little evening pieces. Explore the beaded bag gallery, including purses and pouches.",
     tone: "sage",
-    source: "concept",
-    colors: [],
-    materials: [],
-    sizes: [],
-    price: null,
-    availability: null,
+    featuredId: "BD-0198",
+    home: true,
   },
   {
-    id: "d02",
-    slug: "berry-bloom",
-    name: "Berry Bloom",
-    category: "bags",
+    slug: "necklaces",
+    name: "Necklaces",
+    short: "Beaded necklaces",
     description:
-      "A rounded silhouette, vivid berry colour and a playful contrast of bead sizes. A reference for a conversation about colour and form.",
-    image: "/images/berry-bag.webp",
-    imageAlt:
-      "Reference photograph of a pink beaded handbag with rounded handles",
+      "Delicate strands, layered necklaces and expressive collars. Find a rhythm that feels like you.",
     tone: "rose",
-    source: "reference",
-    colors: [],
-    materials: [],
-    sizes: [],
-    price: null,
-    availability: null,
+    featuredId: "BD-0069",
+    home: true,
   },
   {
-    id: "d03",
-    slug: "citrus-garden",
-    name: "Citrus Garden",
-    category: "bags",
+    slug: "mens-neck-beads",
+    name: "Men’s Neck Beads",
+    short: "Men’s neck beads",
     description:
-      "Sunny shades and little floral patterns. This reference explores the possibilities of a woven bead surface.",
-    image: "/images/citrus-bags.webp",
-    imageAlt:
-      "Reference photograph of yellow, purple and orange beaded bags with flower motifs",
+      "Layered strands, geometric links and pendant details. Beadwork with its own presence.",
+    tone: "sage",
+    featuredId: "BD-0134",
+    home: true,
+  },
+  {
+    slug: "waist-beads",
+    name: "Waist Beads",
+    short: "Waist beads",
+    description:
+      "Personal strands and colour stories, from floral accents to layered waist beads.",
     tone: "sand",
-    source: "reference",
-    colors: [],
-    materials: [],
-    sizes: [],
-    price: null,
-    availability: null,
+    featuredId: "BD-0045",
+    home: true,
   },
   {
-    id: "d04",
-    slug: "onyx-arc",
-    name: "Onyx Arc",
-    category: "bags",
+    slug: "ties",
+    name: "Beaded Ties",
+    short: "Beaded ties",
     description:
-      "Deep black facets, a curved handle and a strong little silhouette. A study in texture with a quieter palette.",
-    image: "/images/onyx-bag.webp",
-    imageAlt:
-      "Reference photograph of a black faceted bead handbag on pink fabric",
-    tone: "rose",
-    source: "reference",
-    colors: [],
-    materials: [],
-    sizes: [],
-    price: null,
-    availability: null,
-  },
-  {
-    id: "d05",
-    slug: "berry-strand",
-    name: "The Berry Strand",
-    category: "necklaces",
-    description:
-      "A patterned necklace and earrings reference. Berry-coloured beads meet dark accents and a pale centre.",
-    image: "/images/berry-jewels.webp",
-    imageAlt:
-      "Reference photograph of pink and black beaded necklace and matching earrings",
-    tone: "rose",
-    source: "reference",
-    colors: [],
-    materials: [],
-    sizes: [],
-    price: null,
-    availability: null,
-  },
-  {
-    id: "d06",
-    slug: "earth-rhythm",
-    name: "Earth Rhythm",
-    category: "waist-beads",
-    description:
-      "An illustrated strand concept in clay, pearl and emerald. Let the pattern designer turn your favourite colours into a proposal.",
-    imageAlt: "Illustrated waist bead concept in clay, emerald and pearl",
-    visual: "waist",
-    tone: "sand",
-    source: "concept",
-    colors: [],
-    materials: [],
-    sizes: [],
-    price: null,
-    availability: null,
-  },
-  {
-    id: "d07",
-    slug: "garden-links",
-    name: "Garden Links",
-    category: "statement",
-    description:
-      "A reference for small, expressive beadwork. Explore floral links, twisting patterns and the rhythm of repeating colour.",
-    image: "/images/bead-bracelets.webp",
-    imageAlt:
-      "Reference photograph of five beaded bracelets in different colours and patterns",
+      "An unexpected finishing touch. Explore beaded ties in graphic patterns and expressive colours.",
     tone: "lilac",
-    source: "reference",
-    colors: [],
-    materials: [],
-    sizes: [],
-    price: null,
-    availability: null,
+    featuredId: "BD-0043",
+    home: true,
   },
   {
-    id: "d08",
-    slug: "woven-tie",
-    name: "The Woven Tie",
-    category: "statement",
+    slug: "bangles",
+    name: "Bangles & Bracelets",
+    short: "Bangles & bracelets",
     description:
-      "An illustrative proposal for a beaded necktie: geometric, graphic and quietly unexpected. Construction and wearability require the maker’s confirmation.",
-    imageAlt: "Illustrated emerald and champagne beaded tie concept",
-    visual: "tie",
-    tone: "sage",
-    source: "concept",
-    colors: [],
-    materials: [],
-    sizes: [],
-    price: null,
-    availability: null,
+      "Little details for your wrist. Explore floral links, repeating patterns, bangles and beaded bracelets.",
+    tone: "lilac",
+    featuredId: "BD-0012",
+    home: true,
   },
-];
+  {
+    slug: "belts",
+    name: "Beaded Belts",
+    short: "Beaded belts",
+    description:
+      "A beaded finish at the waist: woven shapes, layered strands and statement belt designs.",
+    tone: "sand",
+    featuredId: "BD-0056",
+    home: false,
+  },
+  {
+    slug: "bows",
+    name: "Beaded Bows",
+    short: "Beaded bows",
+    description:
+      "Bow ties, hair bows and expressive beaded accents. Small pieces, plenty of personality.",
+    tone: "rose",
+    featuredId: "BD-0038",
+    home: false,
+  },
+  {
+    slug: "accessories",
+    name: "Matching Accessories",
+    short: "Beaded accessories",
+    description:
+      "Earrings and finishing details from the supplied beadwork gallery.",
+    tone: "sand",
+    featuredId: "BD-0075",
+    home: false,
+  },
+  {
+    slug: "statement",
+    name: "The Statement Edit",
+    short: "Statement accessories",
+    description:
+      "Beaded ties, bangles, bows, belts and finishing details, together in one expressive edit.",
+    tone: "lilac",
+    featuredId: "BD-0043",
+    home: false,
+    hidden: true,
+  },
+] as const;
+export const collections = collectionDefinitions.map((c) => ({
+  ...c,
+  slug: c.slug as Category,
+  image: productById(c.featuredId).image,
+  hidden: "hidden" in c && c.hidden,
+}));
+export const homeCollections = collections.filter((c) => c.home);
+export const railProducts = [
+  "BD-0198",
+  "BD-0069",
+  "BD-0134",
+  "BD-0045",
+  "BD-0043",
+  "BD-0012",
+].map(productById);
+export const legacyProductSlugs: Record<string, string> = {
+  "emerald-loop": "BD-0198",
+  "berry-bloom": "BD-0233",
+  "citrus-garden": "BD-0229",
+  "onyx-arc": "BD-0237",
+  "berry-strand": "BD-0117",
+  "earth-rhythm": "BD-0045",
+  "garden-links": "BD-0020",
+  "woven-tie": "BD-0041",
+};
+export function productForSlug(slug: string) {
+  return (
+    products.find((p) => p.slug === slug) ||
+    products.find((p) => p.id === legacyProductSlugs[slug])
+  );
+}
 export const palette = [
   { id: "emerald", name: "Emerald", hex: "#327C68" },
   { id: "pearl", name: "Pearl", hex: "#EEE3CF" },

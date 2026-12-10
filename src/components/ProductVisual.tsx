@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { type Product } from "@/lib/content";
-import { StrandArt } from "./BeadArt";
+import type { Product } from "@/lib/content";
 export function ProductVisual({
   product,
   priority = false,
@@ -12,25 +11,19 @@ export function ProductVisual({
 }) {
   return (
     <div
-      className={`product-visual ${product.tone} ${product.source === "concept" ? "concept-visual" : ""} ${className}`}
+      className={`product-visual supplied-visual ${product.tone} ${className}`}
     >
-      {product.image ? (
-        <Image
-          src={product.image}
-          alt={product.imageAlt}
-          fill
-          sizes="(max-width: 700px) 92vw, (max-width: 1200px) 45vw, 38vw"
-          priority={priority}
-          className={product.slug === "emerald-loop" ? "cutout" : ""}
-        />
-      ) : (
-        <StrandArt
-          type={product.visual}
-          id={`visual-${product.id}-${className.replace(/\W/g, "")}`}
-        />
-      )}
+      <Image
+        src={priority ? product.image : product.thumbnail}
+        alt={product.imageAlt}
+        fill
+        sizes="(max-width: 700px) 92vw, (max-width: 1200px) 45vw, 32vw"
+        priority={priority}
+      />
       <span className="asset-label">
-        {product.source === "concept" ? "EDITORIAL CONCEPT" : "REFERENCE PIECE"}
+        {product.source === "reference"
+          ? "REFERENCE STUDY"
+          : "FROM THE GALLERY"}
       </span>
     </div>
   );

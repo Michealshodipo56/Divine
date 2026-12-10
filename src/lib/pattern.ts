@@ -1,4 +1,4 @@
-import { colorById, type ColorId, type Product } from "./content";
+import { siteConfig, colorById, type ColorId, type Product } from "./content";
 export type Piece = "Necklace" | "Waist Bead Strand" | "Bracelet";
 export type Design = { piece: Piece; beads: ColorId[] };
 export const MIN_BEADS = 4,
@@ -107,7 +107,7 @@ export function productSummary(
   color: string,
   notes: string,
 ): string {
-  return `Hello Beadivine, I would like to discuss this piece.\nPiece: ${product.name}\nReference: ${product.id}\nCategory: ${product.category}\nQuantity requested: ${Math.min(99, Math.max(1, Math.floor(quantity) || 1))}\nPreferred colour: ${color.trim() || "As shown, if possible"}\nNotes: ${notes.trim() || "None"}\nPlease confirm whether this reference or concept can be made, along with materials, sizing, availability, price and timing. This is an inquiry, not a confirmed order.`;
+  return `Hello Beadivine, I would like to discuss this piece.\nPiece: ${product.name}\nReference: ${product.id}\nCategory: ${product.category}\nGallery page: ${siteConfig.url}/products/${product.slug}/\nPhoto: ${siteConfig.url}${product.image}\nQuantity requested: ${Math.min(99, Math.max(1, Math.floor(quantity) || 1))}\nPreferred colour: ${color.trim() || "As shown, if possible"}\nNotes: ${notes.trim() || "None"}\nPlease confirm availability or making options for this design, along with materials, sizing, price and timing. This is an inquiry, not a confirmed order.`;
 }
 export function whatsappLink(number: string, message: string): string | null {
   return /^[1-9]\d{7,14}$/.test(number)

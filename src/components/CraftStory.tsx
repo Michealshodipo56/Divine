@@ -89,8 +89,8 @@ function CraftFrame({
       {(animated || stage === 3) && (
         <div className={`finished-bag ${animated ? "animated-finish" : ""}`}>
           <Image
-            src="/images/emerald-bag.webp"
-            alt="Finished emerald beaded handbag editorial concept"
+            src="/images/portfolio/bd-0198.webp"
+            alt="Emerald and lime beaded bag from the supplied gallery"
             fill
             sizes="(max-width: 700px) 90vw, 50vw"
           />

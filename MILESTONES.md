@@ -27,4 +27,14 @@ Owner-only access, requiring ChatGPT sign-in. Code release: `12899712651ba4f8c43
 - [x] Confirmed WhatsApp number and nationwide delivery integrated; Facebook display name shown without inventing a profile URL.
 - [x] Eight confirmed product types introduced without fabricating catalogue entries.
 - [x] Vercel project and primary URL renamed for the official business; private review title/URL updated.
-- [ ] Receive and curate the owner’s approximately 200 photographs into the real catalogue.
+- [x] Receive and curate all 237 supplied photographs into 235 gallery entries.
+
+- [x] Additional owner-confirmed range: necklaces, men’s neck beads, waist beads, ties and bangles, alongside bags and the earlier flyer products.
+
+## Full gallery integration
+
+- [x] All archive photos matched to category and original filename; two repeated views grouped without discarding files.
+- [x] Real supplied photos replace sample images in the homepage, rail, collection compositions, detail pages and craft compositions.
+- [x] Nine practical category filters, keyword/reference search, 24-entry browsing batches, full-photo dialog and alternate views.
+- [x] Product inquiries include exact gallery and photograph URLs.
+- [x] Dataset coverage, file integrity, search and compatibility regression tests added.

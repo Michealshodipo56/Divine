@@ -120,9 +120,11 @@ describe("inquiry integrity", () => {
   });
   it("includes product identity, choices and bounded quantities", () => {
     const text = productSummary(products[0], 2, "Ocean", "A gift");
-    assert.match(text, /The Emerald Loop/);
-    assert.match(text, /Reference: d01/);
+    assert.ok(text.includes(`Piece: ${products[0].name}`));
+    assert.ok(text.includes(`Reference: ${products[0].id}`));
     assert.match(text, /Quantity requested: 2/);
+    assert.ok(text.includes(products[0].image));
+    assert.ok(text.includes(`/products/${products[0].slug}/`));
     assert.match(text, /Ocean/);
     assert.match(text, /A gift/);
     assert.match(

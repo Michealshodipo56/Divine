@@ -58,4 +58,17 @@ The official name and supplied tagline were applied to the wordmark, page titles
 
 Browser checks repeated at 360, 390, 768, 1024, 1280, 1440 and 1920 px found no document overflow or wordmark/navigation overlap. Contact, product and custom-design WhatsApp links all point to the confirmed number and contain the Beadivine greeting and relevant inquiry data. No external message was sent. The earlier no-contact limitation is superseded by the confirmed flyer.
 
-The existing creative design remains in place. Receiving and organizing the approximately 200 owner photographs is pending upload; existing concept/reference images have not been relabeled as actual work.
+The existing creative design remains in place. The supplied photo integration below supersedes the earlier pending-photo status.
+
+## Complete supplied gallery — 10 December 2026
+
+The owner supplied 237 JPEG photographs. All are represented exactly once in the source manifest, across 235 gallery entries: two pairs are alternate views of the same piece. The gallery has nine categories: bags, necklaces, men’s neck beads, waist beads, ties, bangles/bracelets, belts, bows and other accessories. Original visible credits are retained; the explicit tutorial photograph is labeled a reference study.
+
+- All 16 tests pass, including complete manifest coverage, source-to-category mapping, optimized asset existence, old shared links, search normalization and immutable filtering/sorting. TypeScript, ESLint and the production export pass. The export contains 261 HTML pages and no missing internal route or asset references.
+- Browser: category selection showed all nine men’s neck bead entries. Catalogue pagination changed the rendered count from 24 to 48; filters reset the count appropriately.
+- Browser: selecting the second Rose floral bracelet photograph changed the active image to `bd-0017.webp`; the full-photo dialog displayed that view. Escape closed the dialog.
+- Browser: the product inquiry contains the exact piece reference, gallery URL and photo URL, with the confirmed WhatsApp destination. No message was sent.
+- Browser: the supplied bag photo and original thread/bead hero were inspected on desktop and at 390 px. A 360 px catalogue displayed usable filters and complete product photographs. Homepage document width matched client width at 360, 390, 768, 1024, 1280, 1440 and 1920 px, using the temporary iframe harness (removed before release).
+- Optimized full photos and browsing thumbnails total about 19.5 MB for the complete library; the catalogue initially renders only 24 entries and loads further entries on demand.
+
+The supplied photos now replace sample product imagery throughout the homepage, collection pages and product details. Earlier eight-item catalogue observations describe the initial release. Prices, availability, materials and ownership beyond the supplied photo provenance remain unverified; inquiries ask the maker to confirm them.

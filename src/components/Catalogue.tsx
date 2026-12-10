@@ -1,4 +1,5 @@
 "use client";
+import { filterCatalogue } from "@/lib/catalogue";
 import { useState } from "react";
 import Link from "next/link";
 import { Search, SlidersHorizontal, X } from "lucide-react";
@@ -13,16 +14,9 @@ import { InquiryButton } from "./Inquiry";
 export default function Catalogue({ category }: { category?: Category }) {
   const [search, setSearch] = useState(""),
     [filter, setFilter] = useState<Category | "all">(category ?? "all"),
-    [sort, setSort] = useState("curated");
-  const visible = products
-    .filter(
-      (p) =>
-        (filter === "all" || p.category === filter) &&
-        `${p.name} ${p.description} ${p.category}`
-          .toLowerCase()
-          .includes(search.toLowerCase().trim()),
-    )
-    .sort((a, b) => (sort === "az" ? a.name.localeCompare(b.name) : 0));
+    [sort, setSort] = useState("curated"),
+    [limit, setLimit] = useState(24);
+  const visible = filterCatalogue(products, filter, search, sort);
   return (
     <div className="catalogue">
       <div className="catalogue-tools">
@@ -32,13 +26,18 @@ export default function Catalogue({ category }: { category?: Category }) {
         >
           {[
             ["all", "All creations"],
-            ...collections.map((c) => [c.slug, c.name]),
+            ...collections
+              .filter((c) => !c.hidden || category === c.slug)
+              .map((c) => [c.slug, c.name]),
           ].map(([slug, name]) => (
             <button
               key={slug}
               aria-pressed={filter === slug}
               className={filter === slug ? "active" : ""}
-              onClick={() => setFilter(slug as Category | "all")}
+              onClick={() => {
+                setFilter(slug as Category | "all");
+                setLimit(24);
+              }}
             >
               {name}
             </button>
@@ -52,13 +51,22 @@ export default function Catalogue({ category }: { category?: Category }) {
               type="search"
               placeholder="Find your lovely…"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setLimit(24);
+              }}
             />
           </label>
           <label className="sort-field">
             <SlidersHorizontal size={16} />
             <span className="sr-only">Sort creations</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <select
+              value={sort}
+              onChange={(e) => {
+                setSort(e.target.value);
+                setLimit(24);
+              }}
+            >
               <option value="curated">Curated order</option>
               <option value="az">Name: A–Z</option>
             </select>
@@ -67,14 +75,14 @@ export default function Catalogue({ category }: { category?: Category }) {
       </div>
       <div className="catalogue-meta">
         <p className="small-text" role="status">
-          {visible.length} {visible.length === 1 ? "creation" : "creations"} to
-          explore
+          Showing {Math.min(limit, visible.length)} of {visible.length} gallery{" "}
+          {visible.length === 1 ? "entry" : "entries"}
         </p>
         <p className="small-text">Made to inspire a conversation.</p>
       </div>
       {visible.length ? (
         <div className="product-grid">
-          {visible.map((p) => (
+          {visible.slice(0, limit).map((p) => (
             <article className="product-card" key={p.id}>
               <Link
                 href={`/products/${p.slug}/`}
@@ -120,9 +128,21 @@ export default function Catalogue({ category }: { category?: Category }) {
             onClick={() => {
               setSearch("");
               setFilter(category ?? "all");
+              setLimit(24);
             }}
           >
             <X size={16} /> Clear filters
+          </button>
+        </div>
+      )}
+      {limit < visible.length && (
+        <div className="load-more-gallery">
+          <p className="small-text">There’s a little more on this thread.</p>
+          <button
+            className="button outline"
+            onClick={() => setLimit((current) => current + 24)}
+          >
+            Show more creations <span className="tiny-bead" />
           </button>
         </div>
       )}

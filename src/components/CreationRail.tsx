@@ -5,16 +5,10 @@ import gsap from "gsap";
 import { motionMedia } from "@/lib/motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { products, collections } from "@/lib/content";
+import { railProducts, collections } from "@/lib/content";
 import { ProductVisual } from "./ProductVisual";
 import { InquiryButton } from "./Inquiry";
-const display = [
-  products[0],
-  products[4],
-  products[5],
-  products[7],
-  products[6],
-];
+const display = railProducts;
 export default function CreationRail() {
   const root = useRef<HTMLElement>(null),
     viewport = useRef<HTMLDivElement>(null),
@@ -90,7 +84,8 @@ export default function CreationRail() {
         </div>
         <div className="rail-controls">
           <span className="small-text">
-            {String(active + 1).padStart(2, "0")} / 05
+            {String(active + 1).padStart(2, "0")} /{" "}
+            {String(display.length).padStart(2, "0")}
           </span>
           <button
             className="icon-button"
@@ -170,7 +165,9 @@ export default function CreationRail() {
       </div>
       <div className="rail-bottom">
         <span className="rail-progress">
-          <span style={{ width: `${(active + 1) * 20}%` }} />
+          <span
+            style={{ width: `${((active + 1) / display.length) * 100}%` }}
+          />
         </span>
         <Link className="text-link" href="/collections/">
           Explore all creations <span className="tiny-bead" />

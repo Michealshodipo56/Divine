@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig } from "@/lib/content";
+import { siteConfig, photoCount } from "@/lib/content";
 import { whatsappLink } from "@/lib/pattern";
 import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = { title: "Contact the Maker" };
@@ -66,7 +66,7 @@ export default function Contact() {
           {siteConfig.location && <p>{siteConfig.location}</p>}
           <div className="contact-explore">
             <Link className="text-link" href="/collections/">
-              Explore a reference piece <span className="tiny-bead" />
+              Explore the photo gallery <span className="tiny-bead" />
             </Link>
             <Link className="text-link" href="/playground/">
               Play with a custom pattern <span className="tiny-bead" />
@@ -89,11 +89,11 @@ export default function Contact() {
           idea of your own.
         </p>
         <p>
-          The full portfolio is being prepared. The current reference
-          photographs are inspiration supplied for the design discussion; they
-          are not yet verified Beadivine work or confirmed stock. The emerald
-          bag and close-up craft table are labeled digital concepts. The strand,
-          tie, pattern wall and assembly sequence are illustrations.
+          Explore {photoCount} photographs supplied for Beadivine’s business
+          gallery. Every gallery entry has a reference number to help you
+          discuss the piece with the maker. Original image credits are retained
+          where present, including one supplied tutorial reference. The pattern
+          designer and assembly sequence remain illustrative tools.
         </p>
         <p>
           Ask Beadivine to confirm materials, sizing, availability, prices and

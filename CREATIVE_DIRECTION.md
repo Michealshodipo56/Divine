@@ -6,7 +6,7 @@ The signatures are a scroll-driven display rail, a usable SVG beading table, and
 
 ## Content boundaries
 
-Beadivine is the owner-confirmed business name. The supplied flyer confirms “Handcrafted Elegance”, WhatsApp 07069382798, nationwide delivery and the product types recorded in BUSINESS_PROFILE.md. Prices, stock, address, biography and detailed production specifications remain unconfirmed. The approximately 200 owner photographs have not yet been supplied in this conversation. Existing reference photographs remain inspiration; generated assets stay labeled as concepts. Every design inquiry is a proposal for discussion, never an accepted order.
+Beadivine is the owner-confirmed business name. The supplied flyer confirms “Handcrafted Elegance”, WhatsApp 07069382798, nationwide delivery and the product types recorded in BUSINESS_PROFILE.md. Prices, stock, address, biography and detailed production specifications remain unconfirmed. The owner’s archive now supplies 237 photographs, curated into 235 gallery entries. These replace the original samples in the public compositions. The gallery preserves visible credits and labels the explicit tutorial study as a reference. The bead assembly remains an illustrative sequence, not documentary making footage. Every design inquiry is a proposal for discussion, never an accepted order.
 
 ## Architecture
 

@@ -24,14 +24,14 @@ export default function Craft() {
         </div>
         <div className="craft-intro-photo">
           <Image
-            src="/images/citrus-bags.webp"
-            alt="Reference beadwork showing repeated yellow beads and small black floral details"
+            src="/images/portfolio/bd-0229.webp"
+            alt="Beaded bags with repeating yellow beads and small black floral details, from the supplied gallery"
             fill
             priority
             sizes="(max-width: 700px) 100vw, 40vw"
           />
           <span className="asset-label">
-            REFERENCE · MATERIAL & PATTERN STUDY
+            BEADIVINE GALLERY · MATERIAL DETAIL
           </span>
         </div>
       </header>
@@ -53,9 +53,10 @@ export default function Craft() {
             and feels.
           </p>
           <p>
-            This showroom explores those possibilities through reference
-            photographs and digital illustrations. Beadivine’s actual materials
-            and making process will be added when verified by the maker.
+            The gallery photographs show finished beadwork supplied by
+            Beadivine. The scroll sequence is a simplified digital illustration
+            of how materials can become a piece. Ask the maker about the exact
+            materials and construction of the design you choose.
           </p>
           <Link className="button primary" href="/playground/">
             Try your own colour story <span className="tiny-bead" />

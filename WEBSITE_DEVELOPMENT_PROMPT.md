@@ -3,7 +3,7 @@
 
 > **Agent instructions:** Design, build, animate, test, and refine a fully functioning, professional-quality website for **Beadivine**, a Nigerian handmade beadcraft business. This is an implementation brief—not a request for a concept-only proposal. Begin development in this repository, keep track of progress, and continue through verification.
 >
-> **Brand note (owner-confirmed):** The business is **Beadivine**, with the tagline **Handcrafted Elegance**. Use only the official business name. The owner-supplied flyer confirms WhatsApp **07069382798** (international digits: **2347069382798**), nationwide delivery, Facebook display name **DIVINE UD**, and bags, bracelets, belts, bows, pouches, purses, ties and necklaces. The owner has approximately 200 product photographs; integrate those once supplied, without treating the current references or generated concepts as verified work.
+> **Brand note (owner-confirmed):** The business is **Beadivine**, with the tagline **Handcrafted Elegance**. Use only the official business name. The owner-supplied flyer confirms WhatsApp **07069382798** (international digits: **2347069382798**), nationwide delivery, Facebook display name **DIVINE UD**, and bags, bracelets, belts, bows, pouches, purses, ties and necklaces. The user additionally confirms men’s neck beads, waist beads and bangles. The owner has now supplied divine.zip with 237 photographs. They are mapped in src/lib/photo-manifest.json and curated into src/lib/catalogue.json; these source records supersede the original sample catalogue. Preserve visible credits and do not invent prices or stock.
 
 ---
 

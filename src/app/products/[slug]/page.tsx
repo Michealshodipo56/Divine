@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { products, collections } from "@/lib/content";
+import {
+  products,
+  collections,
+  productForSlug,
+  legacyProductSlugs,
+} from "@/lib/content";
+import ProductGallery from "@/components/ProductGallery";
 import { ProductVisual } from "@/components/ProductVisual";
 import { InquiryButton, InquiryComposer } from "@/components/Inquiry";
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return [
+    ...products.map((p) => ({ slug: p.slug })),
+    ...Object.keys(legacyProductSlugs).map((slug) => ({ slug })),
+  ];
 }
 export const dynamicParams = false;
 export async function generateMetadata({
@@ -14,8 +23,19 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const p = products.find((p) => p.slug === slug);
-  return { title: p?.name ?? "Creation", description: p?.description };
+  const p = productForSlug(slug);
+  return {
+    title: p?.name ?? "Creation",
+    description: p?.description,
+    openGraph: p
+      ? {
+          title: p.name,
+          description: p.description,
+          images: [{ url: p.image, alt: p.imageAlt }],
+        }
+      : undefined,
+    alternates: p ? { canonical: `/products/${p.slug}/` } : undefined,
+  };
 }
 export default async function Product({
   params,
@@ -23,7 +43,7 @@ export default async function Product({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  const product = productForSlug(slug);
   if (!product) notFound();
   const collection = collections.find((c) => c.slug === product.category)!;
   const related = products
@@ -39,7 +59,7 @@ export default async function Product({
         <span>{product.name}</span>
       </nav>
       <div className="product-detail">
-        <ProductVisual product={product} priority className="detail-image" />
+        <ProductGallery product={product} />
         <div className="product-detail-copy">
           <p className="eyebrow">
             {collection.short} · {product.id}
@@ -49,9 +69,9 @@ export default async function Product({
           <div className="product-truth">
             <span className="tiny-bead" />
             <p>
-              {product.source === "concept"
-                ? "An editorial design concept."
-                : "An inspiration reference, not verified Beadivine stock."}
+              {product.source === "portfolio"
+                ? "From the photo collection supplied by Beadivine."
+                : "A supplied reference study, with the original credit retained."}
               <br />
               Let’s ask what is possible.
             </p>
