@@ -6,7 +6,7 @@ export default function ContactForm() {
     [topic, setTopic] = useState("A custom creation"),
     [message, setMessage] = useState(""),
     [ready, setReady] = useState(false);
-  const summary = `Hello Divine,\n${name.trim() ? `My name is ${name.trim()}.\n` : ""}I would like to discuss: ${topic}\n${message.trim()}\nPlease let me know what is possible and the next steps.`;
+  const summary = `Hello Beadivine,\n${name.trim() ? `My name is ${name.trim()}.\n` : ""}I would like to discuss: ${topic}\n${message.trim()}\nPlease let me know what is possible and the next steps.`;
   return (
     <form
       className="contact-form"

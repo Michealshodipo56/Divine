@@ -54,8 +54,8 @@ export default function Craft() {
           </p>
           <p>
             This showroom explores those possibilities through reference
-            photographs and digital illustrations. Divine’s actual materials and
-            making process will be added when verified by the maker.
+            photographs and digital illustrations. Beadivine’s actual materials
+            and making process will be added when verified by the maker.
           </p>
           <Link className="button primary" href="/playground/">
             Try your own colour story <span className="tiny-bead" />

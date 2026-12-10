@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Contact the Maker" };
 export default function Contact() {
   const whatsapp = whatsappLink(
     siteConfig.whatsapp,
-    "Hello Divine, I would love to discuss a creation.",
+    "Hello Beadivine, I would love to discuss a creation.",
   );
   return (
     <main id="main" className="inner-page contact-page">
@@ -39,7 +39,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
             >
-              Talk on WhatsApp
+              WhatsApp · {siteConfig.phoneDisplay}
             </a>
           )}
           {siteConfig.email && (
@@ -56,6 +56,13 @@ export default function Contact() {
               </p>
             </div>
           )}
+          <div className="contact-business-details">
+            <p className="delivery-note">
+              <span className="tiny-bead" />
+              {siteConfig.delivery}
+            </p>
+            <p>Facebook · {siteConfig.facebookName}</p>
+          </div>
           {siteConfig.location && <p>{siteConfig.location}</p>}
           <div className="contact-explore">
             <Link className="text-link" href="/collections/">
@@ -66,27 +73,31 @@ export default function Contact() {
             </Link>
           </div>
           <p className="fineprint">
-            No contact details or inquiry text are stored or submitted by this
-            site.
+            Your inquiry is prepared on your device. WhatsApp opens your message
+            for you to review and send.
           </p>
         </div>
         <ContactForm />
       </section>
       <section className="showroom-note" id="about-this-showroom">
         <p className="eyebrow">ABOUT THIS SHOWROOM</p>
-        <h2>A thoughtful beginning.</h2>
+        <h2>Handcrafted elegance.</h2>
         <p>
-          Divine is the working name of this Nigerian beadcraft showroom.
-          Reference photographs are inspiration supplied for the design
-          discussion; ownership and permission for public commercial use still
-          need confirmation. The emerald bag and close-up craft table are
-          AI-generated editorial concepts. The strand, tie, pattern wall and
-          assembly sequence are illustrations.
+          Beadivine creates handmade beaded accessories:{" "}
+          {siteConfig.productTypes.join(", ").toLowerCase()}.{" "}
+          {siteConfig.delivery}. Talk to the maker about a piece you love or an
+          idea of your own.
         </p>
         <p>
-          No piece is presented as confirmed stock. Prices, contact channels,
-          materials, sizing, production time and the official brand styling
-          require the owner’s confirmation before a public business launch.
+          The full portfolio is being prepared. The current reference
+          photographs are inspiration supplied for the design discussion; they
+          are not yet verified Beadivine work or confirmed stock. The emerald
+          bag and close-up craft table are labeled digital concepts. The strand,
+          tie, pattern wall and assembly sequence are illustrations.
+        </p>
+        <p>
+          Ask Beadivine to confirm materials, sizing, availability, prices and
+          timing before ordering.
         </p>
       </section>
     </main>

@@ -14,9 +14,9 @@ const nav = [
 export function Brand() {
   return (
     <span className="brand-word">
-      divine
+      {siteConfig.wordmark}
       <span className="brand-dot" />
-      <small>BEAD ATELIER</small>
+      <small>{siteConfig.descriptor}</small>
     </span>
   );
 }
@@ -60,7 +60,7 @@ export function Header() {
   }, [open]);
   return (
     <header className="header">
-      <Link href="/" aria-label="Divine home" onClick={() => setOpen(false)}>
+      <Link href="/" aria-label="Beadivine home" onClick={() => setOpen(false)}>
         <Brand />
       </Link>
       <nav aria-label="Main navigation" className="desktop-nav">
@@ -113,7 +113,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer-top">
-        <Link href="/" aria-label="Divine home">
+        <Link href="/" aria-label="Beadivine home">
           <Brand />
         </Link>
         <p>
@@ -134,9 +134,7 @@ export function Footer() {
           © {new Date().getFullYear()} {siteConfig.name} · From a single bead.
         </span>
         <span>Made by hand. Imagined by you.</span>
-        <Link href="/contact/#about-this-showroom">
-          About this concept showroom
-        </Link>
+        <Link href="/contact/#about-this-showroom">About this showroom</Link>
       </div>
     </footer>
   );

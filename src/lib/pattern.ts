@@ -99,7 +99,7 @@ export function designSummary(
   const unique = [...new Set(design.beads)]
     .map((c) => colorById(c).name)
     .join(", ");
-  return `Hello Divine, I would like to discuss a custom design.\nPiece: ${design.piece}\nPreview beads: ${design.beads.length} (illustrative, not a manufacturing count)\nColours: ${unique}\nOrdered pattern: ${design.beads.map((c) => colorById(c).name).join(" / ")}\nPreferred size: ${length.trim() || "Please advise"}\nNotes: ${notes.trim() || "None"}\nThis is a concept proposal. Please confirm materials, sizing, feasibility, price and timing.`;
+  return `Hello Beadivine, I would like to discuss a custom design.\nPiece: ${design.piece}\nPreview beads: ${design.beads.length} (illustrative, not a manufacturing count)\nColours: ${unique}\nOrdered pattern: ${design.beads.map((c) => colorById(c).name).join(" / ")}\nPreferred size: ${length.trim() || "Please advise"}\nNotes: ${notes.trim() || "None"}\nThis is a concept proposal. Please confirm materials, sizing, feasibility, price and timing.`;
 }
 export function productSummary(
   product: Product,
@@ -107,7 +107,7 @@ export function productSummary(
   color: string,
   notes: string,
 ): string {
-  return `Hello Divine, I would like to discuss this piece.\nPiece: ${product.name}\nReference: ${product.id}\nCategory: ${product.category}\nQuantity requested: ${Math.min(99, Math.max(1, Math.floor(quantity) || 1))}\nPreferred colour: ${color.trim() || "As shown, if possible"}\nNotes: ${notes.trim() || "None"}\nPlease confirm whether this reference or concept can be made, along with materials, sizing, availability, price and timing. This is an inquiry, not a confirmed order.`;
+  return `Hello Beadivine, I would like to discuss this piece.\nPiece: ${product.name}\nReference: ${product.id}\nCategory: ${product.category}\nQuantity requested: ${Math.min(99, Math.max(1, Math.floor(quantity) || 1))}\nPreferred colour: ${color.trim() || "As shown, if possible"}\nNotes: ${notes.trim() || "None"}\nPlease confirm whether this reference or concept can be made, along with materials, sizing, availability, price and timing. This is an inquiry, not a confirmed order.`;
 }
 export function whatsappLink(number: string, message: string): string | null {
   return /^[1-9]\d{7,14}$/.test(number)

@@ -1,8 +1,10 @@
-# Divine · Bead Atelier
+# Beadivine · Handcrafted Elegance
 
 An inquiry-first beadcraft showroom built around one idea: **a single bead becomes something extraordinary.**
 
-[Open the private review](https://divine-bead-atelier.bjmicheal30.chatgpt.site) · Requires the owner’s ChatGPT sign-in.
+[Open Beadivine](https://beadivine.vercel.app) · GitHub-connected Vercel hosting.
+
+The official name, tagline, WhatsApp contact, nationwide delivery and eight product types are confirmed by the owner-supplied flyer. See [BUSINESS_PROFILE.md](BUSINESS_PROFILE.md).
 
 ## Run it
 
@@ -33,9 +35,9 @@ npm start
 
 ## Make the showroom your business
 
-Edit `src/lib/content.ts` for the working brand, verified contact channels, products, collections, material/size options, palette and catalogue notice. Keep unavailable details empty rather than inventing them.
+Edit `src/lib/content.ts` for the official brand, contact channels, products, collections, material/size options, palette and catalogue notice. Keep unavailable details empty rather than inventing them.
 
-`siteConfig.whatsapp` accepts a verified international number as digits only, including the country code. When valid, inquiry summaries gain a prefilled WhatsApp link. `siteConfig.email` enables the email contact. Without verified channels, visitors can prepare and copy inquiries; nothing is silently submitted. This site has no payment, checkout, email delivery, database or accepted-order workflow.
+`siteConfig.whatsapp` accepts a verified international number as digits only, including the country code. The flyer’s number is configured as `2347069382798`, so inquiry summaries now open a prefilled WhatsApp message for review and sending. `siteConfig.email` enables the email contact. Without verified channels, visitors can prepare and copy inquiries; nothing is silently submitted. This site has no payment, checkout, email delivery, database or accepted-order workflow.
 
 The `Product` model includes verified material/size/colour arrays, optional confirmed price and availability. Current entries intentionally leave those business fields unconfirmed. If adding priced or available stock, update the presentation to show only owner-verified data and replace the reference notice accordingly.
 
@@ -45,9 +47,9 @@ Designs live in React state for the current mounted playground. Copy the proposa
 
 ## Content that still needs the owner
 
-Official brand styling; owned/licensed product and studio photography; verified WhatsApp/email/socials/address if desired; actual materials, sizes, options, prices and availability; making/shipping policies and timing; approved public business copy. No invented reviews, business history or sales claims are included.
+The owner’s product-photo collection (approximately 200 images); a direct Facebook profile URL and optional email/address; actual materials, sizes, options, prices and availability; making/shipping policies, delivery pricing and timing; approved public business copy. No invented reviews, business history or sales claims are included.
 
-Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for reference image provenance, generated editorial assets and font licences. Reference images are not represented as Divine stock. Keep the review private until permission for commercial use is established or replace those images.
+Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for reference image provenance, generated editorial assets and font licences. Reference images are not represented as Beadivine stock. Keep the review private until permission for commercial use is established or replace those images.
 
 ## Project structure
 

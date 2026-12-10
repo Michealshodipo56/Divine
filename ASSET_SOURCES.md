@@ -2,7 +2,7 @@
 
 ## Beadwork reference photographs
 
-The following images were supplied in the owner's earlier website design discussion. They are used as inspiration references, **not verified Divine work or confirmed stock**. Copyright owner, originating URL and commercial-use permission were not supplied. Keep the review deployment private until the owner confirms permission or replaces them with owned/licensed photography.
+The following images were supplied in the owner's earlier website design discussion. They are used as inspiration references, **not verified Beadivine work or confirmed stock**. Copyright owner, originating URL and commercial-use permission were not supplied. Keep the review deployment private until the owner confirms permission or replaces them with owned/licensed photography.
 
 | Project asset                       | Supplied source filename | Subject                                                   |
 | ----------------------------------- | ------------------------ | --------------------------------------------------------- |
@@ -20,11 +20,11 @@ Resized/compressed derivatives preserve the subjects. Labels and alternative tex
 
 ## Craft table concept
 
-`public/images/craft-table.webp` was generated with the built-in OpenAI image tool on 10 December 2026. Prompt: close-up of dark-skinned hands threading an emerald faceted bead over a pale craft table with a divided bead tray, pearl-like beads, fine thread and pliers; natural side lighting, no face, no branding. Used as an explicitly labeled **AI-generated craft study**, not a photo of Divine’s maker or premises. Optimized WebP derivative.
+`public/images/craft-table.webp` was generated with the built-in OpenAI image tool on 10 December 2026. Prompt: close-up of dark-skinned hands threading an emerald faceted bead over a pale craft table with a divided bead tray, pearl-like beads, fine thread and pliers; natural side lighting, no face, no branding. Used as an explicitly labeled **AI-generated craft study**, not a photo of Beadivine’s maker or premises. Optimized WebP derivative.
 
 ## Code-native illustrations
 
-Original SVG bead highlights, strand geometries, tie concept, woven palette wall, paths and simplified construction stages were authored for this repository. These are explicitly illustrative. They do not claim to document Divine's actual construction process.
+Original SVG bead highlights, strand geometries, tie concept, woven palette wall, paths and simplified construction stages were authored for this repository. These are explicitly illustrative. They do not claim to document Beadivine's actual construction process.
 
 ## Fonts and icons
 

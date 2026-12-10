@@ -51,7 +51,7 @@ export default async function Product({
             <p>
               {product.source === "concept"
                 ? "An editorial design concept."
-                : "An inspiration reference, not verified Divine stock."}
+                : "An inspiration reference, not verified Beadivine stock."}
               <br />
               Let’s ask what is possible.
             </p>
@@ -76,10 +76,10 @@ export default async function Product({
             <details>
               <summary>How an inquiry works</summary>
               <p>
-                Prepare your inquiry below and copy the summary. Once verified
-                contact details are available, you can share it with the maker
-                to discuss feasibility, pricing and timing. No payment or order
-                is taken here.
+                Prepare your inquiry below, then open the WhatsApp message to
+                review and send it to Beadivine. You can also copy the summary.
+                Discuss feasibility, pricing and timing with the maker before
+                ordering. No payment or order is taken here.
               </p>
             </details>
             <details>

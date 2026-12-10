@@ -1,4 +1,4 @@
-# Divine implementation verification
+# Beadivine implementation verification
 
 Verified 10 December 2026.
 
@@ -8,7 +8,7 @@ Verified 10 December 2026.
 - `npm run lint` — passed, Next.js Core Web Vitals and TypeScript rules.
 - `npm test` — all 10 tests passed: immutable edits, min/max bead counts, recolouring/reordering, three pattern presets, shuffle colour preservation, three bounded geometries, design summaries, product choices, safe WhatsApp destination construction and catalogue integrity.
 - `npm run build` — passed; 20 exported HTML pages including system error pages. `scripts/check-export.mjs` checks internal links, scripts and image references against exported files.
-- GitHub Actions `Verify Divine` on implementation commit `4bd80a0` — success. Code release `1289971` also passed GitHub Actions (run 2).
+- GitHub Actions `Verify Beadivine` on implementation commit `4bd80a0` — success. Code release `1289971` also passed GitHub Actions (run 2).
 
 ## Running browser checks
 
@@ -50,4 +50,12 @@ No physical device benchmark, automated Lighthouse score or formal assistive-tec
 
 ## Deployment verification
 
-Native hosting returned `succeeded` for the private review deployment of code release `12899712651ba4f8c439480215b916338d97fdaf` at https://divine-bead-atelier.bjmicheal30.chatgpt.site. The deployed URL was opened in the browser and correctly displayed the ChatGPT sign-in gate for owner-only access. Post-sign-in production UI testing was not performed; the functional and visual checks above were performed against the running local preview.
+Native hosting returned `succeeded` for the private review deployment of code release `12899712651ba4f8c439480215b916338d97fdaf` at https://beadivine.bjmicheal30.chatgpt.site. The deployed URL was opened in the browser and correctly displayed the ChatGPT sign-in gate for owner-only access. Post-sign-in production UI testing was not performed; the functional and visual checks above were performed against the running local preview.
+
+## Owner-confirmed Beadivine update
+
+The official name and supplied tagline were applied to the wordmark, page titles, accessibility labels, social metadata, inquiries and project documentation. The flyer’s domestic WhatsApp number 07069382798 is normalized to 2347069382798. Nationwide delivery and all eight confirmed product types are visible; the Facebook display name is shown without fabricating a profile URL.
+
+Browser checks repeated at 360, 390, 768, 1024, 1280, 1440 and 1920 px found no document overflow or wordmark/navigation overlap. Contact, product and custom-design WhatsApp links all point to the confirmed number and contain the Beadivine greeting and relevant inquiry data. No external message was sent. The earlier no-contact limitation is superseded by the confirmed flyer.
+
+The existing creative design remains in place. Receiving and organizing the approximately 200 owner photographs is pending upload; existing concept/reference images have not been relabeled as actual work.

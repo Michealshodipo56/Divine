@@ -2,10 +2,10 @@
 import { useSyncExternalStore } from "react";
 function subscribe(update: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  document.addEventListener("divine-motion-change", update);
+  document.addEventListener("beadivine-motion-change", update);
   media.addEventListener("change", update);
   return () => {
-    document.removeEventListener("divine-motion-change", update);
+    document.removeEventListener("beadivine-motion-change", update);
     media.removeEventListener("change", update);
   };
 }
@@ -26,7 +26,7 @@ export default function MotionControl() {
       onClick={() => {
         document.documentElement.dataset.motion =
           mode === "reduced" ? "full" : "reduced";
-        document.dispatchEvent(new Event("divine-motion-change"));
+        document.dispatchEvent(new Event("beadivine-motion-change"));
       }}
     >
       {mode === "reduced" ? "Motion: reduced" : "Reduce motion"}

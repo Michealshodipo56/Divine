@@ -17,6 +17,14 @@ All seven page types, nine homepage scenes, design controls and inquiry fallback
 
 ## Review deployment
 
-https://divine-bead-atelier.bjmicheal30.chatgpt.site
+https://beadivine.bjmicheal30.chatgpt.site
 
 Owner-only access, requiring ChatGPT sign-in. Code release: `12899712651ba4f8c439480215b916338d97fdaf`. No real payment or message submission was performed.
+
+## Owner-confirmed identity update · 10 December 2026
+
+- [x] Official Beadivine name and Handcrafted Elegance tagline across navigation, footer, metadata, inquiry text and project documentation.
+- [x] Confirmed WhatsApp number and nationwide delivery integrated; Facebook display name shown without inventing a profile URL.
+- [x] Eight confirmed product types introduced without fabricating catalogue entries.
+- [x] Vercel project and primary URL renamed for the official business; private review title/URL updated.
+- [ ] Receive and curate the owner’s approximately 200 photographs into the real catalogue.

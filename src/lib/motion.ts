@@ -11,14 +11,14 @@ export function motionMedia() {
     if (allowed())
       scenes.forEach(({ query, setup }) => media.add(query, setup));
   };
-  document.addEventListener("divine-motion-change", rebuild);
+  document.addEventListener("beadivine-motion-change", rebuild);
   return {
     add(query: string, setup: () => void | (() => void)) {
       scenes.push({ query, setup });
       if (allowed()) media.add(query, setup);
     },
     revert() {
-      document.removeEventListener("divine-motion-change", rebuild);
+      document.removeEventListener("beadivine-motion-change", rebuild);
       media.revert();
     },
   };

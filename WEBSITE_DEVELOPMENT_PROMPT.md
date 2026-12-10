@@ -1,9 +1,9 @@
-# DIVINE — Creative Bead Atelier Website
+# BEADIVINE — Creative Beadcraft Website
 ## Website 04/20 · Complete Design, Motion & Development Brief
 
-> **Agent instructions:** Design, build, animate, test, and refine a fully functioning, professional-quality website for **Divine**, a Nigerian handmade beadcraft business. This is an implementation brief—not a request for a concept-only proposal. Begin development in this repository, keep track of progress, and continue through verification.
+> **Agent instructions:** Design, build, animate, test, and refine a fully functioning, professional-quality website for **Beadivine**, a Nigerian handmade beadcraft business. This is an implementation brief—not a request for a concept-only proposal. Begin development in this repository, keep track of progress, and continue through verification.
 >
-> **Brand note:** "Divine" is taken from the repository name and used as the working brand name. Confirm its official styling with the owner before production launch. Do not invent business facts.
+> **Brand note (owner-confirmed):** The business is **Beadivine**, with the tagline **Handcrafted Elegance**. Use only the official business name. The owner-supplied flyer confirms WhatsApp **07069382798** (international digits: **2347069382798**), nationwide delivery, Facebook display name **DIVINE UD**, and bags, bracelets, belts, bows, pouches, purses, ties and necklaces. The owner has approximately 200 product photographs; integrate those once supplied, without treating the current references or generated concepts as verified work.
 
 ---
 
@@ -26,7 +26,7 @@ Do not stop at moodboards, plans, or generic scaffolding. Implement the experien
 
 # 2. BUSINESS UNDERSTANDING
 
-Divine is a Nigerian business that makes accessories and fashion pieces from beads. Its offerings include:
+Beadivine is a Nigerian business that makes accessories and fashion pieces from beads. Its offerings include:
 
 - Handmade beaded bags and handbags
 - Beaded necklaces and chains
@@ -49,7 +49,7 @@ Do not invent:
 - Product prices, discounts, stock or sales numbers
 - Business location, phone, email or social media accounts
 - Founder biographies, company history, reviews or endorsements
-- Claims that stock/editorial images are Divine's finished work
+- Claims that stock/editorial images are Beadivine's finished work
 - Guaranteed manufacturing options or turnaround times
 
 Put all such values into one clearly editable configuration/content layer.
@@ -267,7 +267,7 @@ Render the actual arrangement using SVG or canvas, with subtle bead shading, hig
 ### Step 5: Share the design
 Generate a clear summary containing piece type, selected colors, ordered pattern, quantity or size where available, and any notes. Provide a copy action and a WhatsApp inquiry when a verified number exists. Never claim the maker has accepted the order automatically.
 
-Treat all resulting designs as **concept proposals**, pending confirmation that Divine can produce the requested combination.
+Treat all resulting designs as **concept proposals**, pending confirmation that Beadivine can produce the requested combination.
 
 ### Motion
 When adding beads, animate them sliding onto the thread. When changing colors, use a smooth local transition. When randomizing, show an orderly pattern transformation rather than flashing shapes.
@@ -289,7 +289,7 @@ Implement one tightly choreographed scroll-pinned sequence on desktop, with scru
 
 This should feel like a designed transformation, not a set of unrelated slides.
 
-If real construction photos are unavailable, create an accurate, clearly labeled illustrative demonstration. Never falsely represent a generated construction sequence as authentic documentation of Divine's work.
+If real construction photos are unavailable, create an accurate, clearly labeled illustrative demonstration. Never falsely represent a generated construction sequence as authentic documentation of Beadivine's work.
 
 On mobile, adapt to simpler scroll-triggered chapters with images that communicate each stage.
 
@@ -424,7 +424,7 @@ Image choice must explicitly communicate beadcraft. Prioritize:
 
 Avoid generic fashion models, unrelated jewelry, decorative stock scenes, or images that do not accurately depict the item described.
 
-If real studio photos are unavailable, use licensed editorial reference photography with source credit and clear disclosure. Do not claim stock imagery is verified Divine work or stock that is available to purchase.
+If real studio photos are unavailable, use licensed editorial reference photography with source credit and clear disclosure. Do not claim stock imagery is verified Beadivine work or stock that is available to purchase.
 
 Generate or design specialized visual assets only as needed for clearly planned motion experiences. Document asset sources and licensing in `ASSET_SOURCES.md`.
 
@@ -596,7 +596,7 @@ Do not mark the project complete until:
 
 # 19. FINAL EXPECTATION
 
-Visiting Divine should instantly feel like entering a distinctive handmade beadcraft studio—not a standard product catalogue with attractive animations.
+Visiting Beadivine should instantly feel like entering a distinctive handmade beadcraft studio—not a standard product catalogue with attractive animations.
 
 The user should experience beads connecting, threads moving, patterns assembling, products transitioning into focus and materials gradually becoming finished creations.
 

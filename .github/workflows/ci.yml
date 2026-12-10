@@ -1,4 +1,4 @@
-name: Verify Divine
+name: Verify Beadivine
 on:
   push:
     branches: [main]

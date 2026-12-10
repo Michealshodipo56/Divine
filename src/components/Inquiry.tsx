@@ -52,6 +52,12 @@ export function ShareSummary({
       <p className="copy-status" role="status">
         {status}
       </p>
+      {link && (
+        <p className="fineprint">
+          WhatsApp opens a prepared message for you to review and send.
+          Availability, pricing and delivery are confirmed with Beadivine.
+        </p>
+      )}
       {!link && (
         <p className="fineprint">
           The maker’s contact details are being confirmed. Copy and keep your

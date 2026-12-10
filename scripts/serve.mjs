@@ -44,5 +44,5 @@ http
     }
   })
   .listen(Number(process.env.PORT) || 3000, "0.0.0.0", () =>
-    console.log("Divine static site is ready."),
+    console.log("Beadivine static site is ready."),
   );
