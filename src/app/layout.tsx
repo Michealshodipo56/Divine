@@ -2,6 +2,16 @@ import type { Metadata, Viewport } from "next";
 import { Header, Footer } from "@/components/SiteShell";
 import { siteConfig } from "@/lib/content";
 import "./globals.css";
+const socialTitle = "Beadivine | Handmade Beaded Bags & Accessories";
+const socialDescription = "Explore handmade beaded bags, necklaces, men’s neck beads, waist beads, ties and bangles from Beadivine.";
+const socialImage = {
+  url: "https://beadivine.vercel.app/social-preview.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Beadivine: Handmade beadwork, featuring a two-tone green beaded bag.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url),
   title: {
@@ -11,11 +21,21 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   robots: { index: false, follow: true },
   openGraph: {
-    title: `${siteConfig.name} · ${siteConfig.descriptor.toLowerCase()}`,
-    description: siteConfig.description,
-    images: ["/images/portfolio/bd-0198.webp"],
+    type: "website",
+    siteName: "Beadivine",
+    url: "https://beadivine.vercel.app/",
+    title: socialTitle,
+    description: socialDescription,
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: socialTitle,
+    description: socialDescription,
+    images: [socialImage],
   },
 };
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
