@@ -34,6 +34,14 @@ export async function generateMetadata({
           images: [{ url: p.image, alt: p.imageAlt }],
         }
       : undefined,
+    twitter: p
+      ? {
+          card: "summary_large_image",
+          title: p.name,
+          description: p.description,
+          images: [{ url: p.image, alt: p.imageAlt }],
+        }
+      : undefined,
     alternates: p ? { canonical: `/products/${p.slug}/` } : undefined,
   };
 }
