@@ -4,7 +4,6 @@ import StoryThread from "@/components/StoryThread";
 import CreationRail from "@/components/CreationRail";
 import Playground from "@/components/Playground";
 import CraftStory from "@/components/CraftStory";
-import PatternWall from "@/components/PatternWall";
 import {
   CollectionsEdit,
   Intention,
@@ -21,7 +20,6 @@ export default function Home() {
         <Playground compact />
       </section>
       <CraftStory />
-      <PatternWall />
       <CollectionsEdit />
       <Intention />
       <FinalInvitation />

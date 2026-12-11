@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import photoManifest from "../src/lib/photo-manifest.json";
 import { homePhotoIds } from "../src/lib/home";
 import { homeCollections, products, railProducts } from "../src/lib/content";
 import {
@@ -10,6 +11,14 @@ import {
 
 test("landing-page photo placements are distinct and cover the owner's range", () => {
   assert.equal(railProducts.length, 6);
+  for (const product of railProducts) {
+    const photo = photoManifest.find((p) => p.productId === product.id);
+    assert.ok(photo);
+    assert.ok(
+      photo.width >= photo.height,
+      `${product.id} must use a wide or square photograph`,
+    );
+  }
   assert.equal(homePhotoIds.length, 15);
   assert.equal(new Set(homePhotoIds).size, homePhotoIds.length);
   assert.equal(new Set(railProducts.map((p) => p.category)).size, 6);

@@ -48,7 +48,7 @@ npm start
 - Interactive Design Studio: six piece types, four colour stories, actual gallery inspiration, occasion choices and personal notes. A moving photo moodboard turns selections into a useful maker brief.
 - Studio requests preserve piece type, colour direction, occasion, exact photo reference and personal notes. The complete brief transfers to the email form or a prepared WhatsApp message. Copy supports a selectable fallback.
 - Four-chapter materials → rows → panels → creation illustration, scrubbed on suitable desktop screens; readable illustrated mobile chapters and manual desktop controls otherwise.
-- Five live woven colour families, editorial collection compositions and craft imagery.
+- Editorial collection compositions and craft imagery, with wide or square rail photographs and compact spacing.
 - Catalogue filters, search, sorting, empty states, nine product categories, all 235 gallery entries without a reveal button, 235 detail pages and eight preserved legacy links, direct inquiry dialogs, dedicated studio, craft and contact pages.
 - Keyboard navigation, native modal focus management, mobile menu focus containment, skip link, visible focus styles and OS reduced-motion support. The footer's Reduce motion control tears down pinning and restores native browsing. Laptop scenes are sized to the available height and enable pinning from 1000 × 520 CSS pixels. Narrower or very short views retain native browsing.
 

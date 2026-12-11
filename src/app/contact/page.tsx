@@ -29,18 +29,14 @@ export default async function Contact({
   );
   return (
     <main id="main" className="inner-page contact-page">
-      <header className="page-intro">
-        <p className="eyebrow">LET’S CONNECT THE LITTLE THINGS</p>
-        <h1>
-          Good things start
-          <br />
-          <em>with a conversation.</em>
-        </h1>
-        <p>
-          A piece you love. A colour you can’t stop thinking about.
-          <br />
-          An idea that is entirely your own.
-        </p>
+      <header className="page-intro contact-intro">
+        <div>
+          <p className="eyebrow">CONTACT BEADIVINE</p>
+          <h1>
+            Tell us <em>your idea.</em>
+          </h1>
+        </div>
+        <p>Choose WhatsApp, or send a written request below.</p>
       </header>
       <section className="contact-layout">
         <div className="contact-choices">

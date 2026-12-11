@@ -186,12 +186,12 @@ export const collections = collectionDefinitions.map((c) => ({
 }));
 export const homeCollections = collections.filter((c) => c.home);
 export const railProducts = [
-  "BD-0177",
-  "BD-0094",
-  "BD-0138",
-  "BD-0046",
-  "BD-0029",
-  "BD-0014",
+  "BD-0173",
+  "BD-0070",
+  "BD-0135",
+  "BD-0045",
+  "BD-0025",
+  "BD-0012",
 ].map(productById);
 export const legacyProductSlugs: Record<string, string> = {
   "emerald-loop": "BD-0198",

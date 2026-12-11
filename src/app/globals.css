@@ -5299,3 +5299,67 @@ html[data-motion="reduced"] .studio-board {
     display: none;
   }
 }
+
+/* Wider supplied photographs, with less empty space between rail pieces. */
+.creation-rail .rail-track {
+  gap: clamp(20px, 2vw, 32px);
+}
+.creation-rail .rail-piece:nth-child(even) .rail-photo {
+  border-radius: 2px;
+}
+@media (min-width: 768px) {
+  .creation-rail .rail-piece {
+    width: clamp(260px, 29vw, 410px);
+  }
+}
+@media (min-width: 1000px) {
+  .rail-pinned .rail-piece {
+    width: clamp(260px, min(29vw, calc((100svh - 320px) * 1.28)), 410px);
+  }
+}
+.finished-bag,
+.craft-mobile .finished-bag {
+  inset: 6% 16% 7%;
+  border-radius: 6px;
+}
+.finished-bag img,
+.craft-mobile .finished-bag img {
+  object-fit: contain;
+  padding: 0;
+}
+
+/* Keep the contact channels and form close to the top of the page. */
+.contact-page .contact-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 35px;
+  padding: 32px var(--gutter) 28px;
+}
+.contact-intro .eyebrow {
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+.contact-page .contact-intro h1 {
+  font-size: clamp(40px, 4.2vw, 64px);
+  line-height: 1.08;
+}
+.contact-page .contact-intro > p:last-child {
+  font-size: 14px;
+  margin: 0;
+  max-width: 34ch;
+  padding-bottom: 3px;
+}
+@media (max-width: 767px) {
+  .contact-page .contact-intro {
+    display: block;
+    padding: 26px var(--gutter) 24px;
+  }
+  .contact-page .contact-intro h1 {
+    font-size: 40px;
+  }
+  .contact-page .contact-intro > p:last-child {
+    font-size: 13px;
+    margin-top: 14px;
+  }
+}

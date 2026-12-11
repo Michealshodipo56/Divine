@@ -114,3 +114,13 @@ All 26 tests pass. TypeScript, ESLint, production build and whitespace checks pa
 ## Photo-count correction — 11 December 2026
 
 The owner clarified that repeated images should be replaced without adding placements. The creation rail returns to its original six pieces, with one each for bags, necklaces, men’s neck beads, waist beads, ties and bracelets. The replacements remain distinct from the six collection-card photographs and three editorial photographs; homepage studio suggestions continue to exclude those 15 fixed placements. This supersedes the previous twelve-piece rail count. Laptop layout, scroll-scene sizing and the complete collection are unchanged. The existing photo-allocation tests now enforce the original six-piece count and photo uniqueness.
+
+## Wider rail photographs and shorter contact intro — 11 December 2026
+
+The six rail slots now use wide or square supplied photos: BD-0173, BD-0070, BD-0135, BD-0045, BD-0025 and BD-0012. The photo-allocation test also checks that each source photograph is at least as wide as it is tall. Cards and gaps are narrower: browser measurements were about 396 px cards / 27 px gap at 1366 × 641, and 297 px / 26 px at 1280 × 552. The latter rail fit between about 84 and 544 px and still responds to scrolling. The six-piece count and distinct photos across landing sections are retained.
+
+The finished-bag reveal now uses BD-0213, the black-and-white floral bag. Its complete photograph is displayed with `object-fit: contain`, verified loaded in the creation chapter. The entire “A colour story, waiting to happen” pattern-wall section is removed from the homepage.
+
+The contact introduction now measures about 149 px tall at 1366 × 641 and 184 px on 390 px mobile. Both layouts were inspected visually. The 390 px homepage and contact page have no horizontal document overflow. No external inquiry was sent.
+
+All 26 tests, TypeScript, ESLint, production build and whitespace checks pass.
