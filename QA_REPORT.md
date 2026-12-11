@@ -110,3 +110,7 @@ The collection renders all 235 gallery cards without a reveal button. It was che
 There are 21 distinct fixed photo placements on the landing page: 12 rail items spanning all nine categories, six separate collection cards and three separate editorial photos. Homepage studio suggestions exclude those photo IDs, including all 24 piece/palette combinations. The transparent emerald hero remains. Mobile homepage at 390 px has no document overflow.
 
 All 26 tests pass. TypeScript, ESLint, production build and whitespace checks pass. No external inquiry was sent. Earlier observations of an 800 px animation threshold, six-item rail or paginated gallery describe previous releases.
+
+## Photo-count correction — 11 December 2026
+
+The owner clarified that repeated images should be replaced without adding placements. The creation rail returns to its original six pieces, with one each for bags, necklaces, men’s neck beads, waist beads, ties and bracelets. The replacements remain distinct from the six collection-card photographs and three editorial photographs; homepage studio suggestions continue to exclude those 15 fixed placements. This supersedes the previous twelve-piece rail count. Laptop layout, scroll-scene sizing and the complete collection are unchanged. The existing photo-allocation tests now enforce the original six-piece count and photo uniqueness.

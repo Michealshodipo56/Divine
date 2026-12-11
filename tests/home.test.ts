@@ -9,10 +9,10 @@ import {
 } from "../src/lib/studio";
 
 test("landing-page photo placements are distinct and cover the owner's range", () => {
-  assert.equal(railProducts.length, 12);
-  assert.equal(homePhotoIds.length, 21);
+  assert.equal(railProducts.length, 6);
+  assert.equal(homePhotoIds.length, 15);
   assert.equal(new Set(homePhotoIds).size, homePhotoIds.length);
-  assert.equal(new Set(railProducts.map((p) => p.category)).size, 9);
+  assert.equal(new Set(railProducts.map((p) => p.category)).size, 6);
   for (const collection of homeCollections) {
     assert.equal(
       products.find((p) => p.id === collection.featuredId)?.category,

@@ -44,7 +44,7 @@ npm start
 ## The experience
 
 - Animated emerald bag hero with a bead-and-thread entrance and scroll continuity.
-- Progressive story thread, a 12-piece desktop scroll rail and native mobile gallery with explicit controls.
+- Progressive story thread, a six-piece desktop scroll rail and native mobile gallery with explicit controls.
 - Interactive Design Studio: six piece types, four colour stories, actual gallery inspiration, occasion choices and personal notes. A moving photo moodboard turns selections into a useful maker brief.
 - Studio requests preserve piece type, colour direction, occasion, exact photo reference and personal notes. The complete brief transfers to the email form or a prepared WhatsApp message. Copy supports a selectable fallback.
 - Four-chapter materials → rows → panels → creation illustration, scrubbed on suitable desktop screens; readable illustrated mobile chapters and manual desktop controls otherwise.
@@ -92,4 +92,4 @@ See [QA_REPORT.md](QA_REPORT.md) for observed tests and verification limits, [CR
 
 To reproduce the optimized photos from the original archive, install Python Pillow and run `python3 scripts/import-portfolio.py --archive /path/to/divine.zip`. The script verifies source hashes before writing derivatives. The curated category and display-name decisions are retained in the JSON data, rather than guessed again on each build.
 
-The hero adapts typography and the transparent bag to both viewport width and height. Landing-page photo placements are centrally coordinated in `src/lib/home.ts`: 12 rail pieces, six different collection cards and three different editorial photographs. Homepage studio suggestions exclude those placements. The collection renders every matching card; native lazy images and deferred inquiry forms keep the complete gallery practical to browse.
+The hero adapts typography and the transparent bag to both viewport width and height. Landing-page photo placements are centrally coordinated in `src/lib/home.ts`: six rail pieces, six different collection cards and three different editorial photographs. Homepage studio suggestions exclude those placements. The collection renders every matching card; native lazy images and deferred inquiry forms keep the complete gallery practical to browse.

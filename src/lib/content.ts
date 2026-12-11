@@ -192,12 +192,6 @@ export const railProducts = [
   "BD-0046",
   "BD-0029",
   "BD-0014",
-  "BD-0052",
-  "BD-0040",
-  "BD-0097",
-  "BD-0128",
-  "BD-0076",
-  "BD-0013",
 ].map(productById);
 export const legacyProductSlugs: Record<string, string> = {
   "emerald-loop": "BD-0198",
