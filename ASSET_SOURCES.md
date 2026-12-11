@@ -6,8 +6,8 @@ The user provided `divine.zip` on 10 December 2026 as the photo collection for B
 
 | Collection               | Gallery entries | Source-photo placement                               |
 | ------------------------ | --------------: | ---------------------------------------------------- |
-| Bags, purses and pouches |             109 | Bag collection, hero and selected editorial sections |
-| Necklaces                |              58 | Necklace collection and editorial rail               |
+| Bags, purses and pouches |             110 | Bag collection, design studio and editorial sections |
+| Necklaces                |              57 | Necklace collection and editorial rail               |
 | Men's neck beads         |               9 | Dedicated men's neck bead collection                 |
 | Waist beads              |               6 | Waist bead collection and editorial rail             |
 | Ties                     |              11 | Dedicated tie collection                             |
@@ -28,7 +28,7 @@ Run `scripts/import-portfolio.py --archive <original-zip>` with Python Pillow to
 
 ## Earlier samples
 
-The previous reference assets and generated bag/craft-table assets remain as historical repository assets. They are no longer used as products or hero/craft photographs in the current website. The SVG assembly sequence and customizer remain explicitly illustrative.
+The original transparent emerald bag asset remains in the animated hero as an editorial concept, as requested by the owner of the website. Earlier sample assets remain in the repository but are not listed as gallery products. The SVG assembly sequence remains illustrative. The Design Studio uses the actual supplied gallery photographs as inspiration, paired with separate colour swatches.
 
 ## Fonts and icons
 

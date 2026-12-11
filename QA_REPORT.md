@@ -72,3 +72,18 @@ The owner supplied 237 JPEG photographs. All are represented exactly once in the
 - Optimized full photos and browsing thumbnails total about 19.5 MB for the complete library; the catalogue initially renders only 24 entries and loads further entries on demand.
 
 The supplied photos now replace sample product imagery throughout the homepage, collection pages and product details. Earlier eight-item catalogue observations describe the initial release. Prices, availability, materials and ownership beyond the supplied photo provenance remain unverified; inquiries ask the maker to confirm them.
+
+## Design Studio replacement — 11 December 2026
+
+Replaced individual-bead editing on the homepage and retained `/playground/` route with a photo moodboard and personal design brief. Six piece types and four palette directions select actual supplied gallery photos. A no-colour-match state explicitly offers shape inspiration, without recolouring photos or promising stock.
+
+Browser validation confirmed:
+- Tie + Berry in bloom + thoughtful gift + the second reference + personal notes all survive copying and transfer into the contact email form. The form opens at the prepared request; no email or WhatsApp message was sent.
+- Mobile piece and palette choices, request modal, notes, readable summary and Escape dismissal work.
+- Studio document width equals client width at 360, 390, 768, 1024 and 1440 px using a temporary iframe harness, removed before release. Desktop and 390 px layouts were inspected visually.
+- The Reduce motion toggle stops the studio orbit animation (`animation-name: none`).
+- The original transparent green bag remains in the homepage hero.
+
+All 24 tests pass, including 24 piece/palette combinations, category isolation, honest unmatched-colour handling, exact brief preservation and email API compatibility. TypeScript, ESLint and the production build pass. Existing mail delivery configuration is unchanged; this work verifies prepared requests, not inbox receipt.
+
+During studio integration, BD-0044 was inspected and moved from necklaces to bags: the photograph shows a pearl-white bag with a matching tie. Its existing URL and all 237 source-photo records are preserved.

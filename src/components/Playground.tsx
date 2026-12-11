@@ -1,428 +1,312 @@
 "use client";
-import { useId, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { Check, ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
 import {
-  Minus,
-  Plus,
-  RotateCcw,
-  Undo2,
-  Shuffle,
-  ChevronLeft,
-  ChevronRight,
-  Check,
-} from "lucide-react";
-import { palette, colorById, type ColorId } from "@/lib/content";
-import {
-  addBead,
-  designSummary,
-  initialDesign,
-  MAX_BEADS,
-  MIN_BEADS,
-  moveBead,
-  positions,
-  preset,
-  recolor,
-  removeBead,
-  shuffle,
-  type Design,
-  type Piece,
-} from "@/lib/pattern";
-import { Bead, BeadDefs } from "./BeadArt";
+  colourStories,
+  studioBrief,
+  studioContactLink,
+  studioOccasions,
+  studioPieces,
+  studioSuggestions,
+  type ColourStory,
+} from "@/lib/studio";
 import { ShareSummary } from "./Inquiry";
-const pieces: Piece[] = ["Necklace", "Waist Bead Strand", "Bracelet"];
+
 export default function Playground({ compact = false }: { compact?: boolean }) {
-  const uid = useId().replace(/:/g, ""),
-    [design, setDesign] = useState<Design>(initialDesign),
-    [history, setHistory] = useState<Design[]>([]),
-    [selected, setSelected] = useState<number | null>(null),
-    [activeColor, setActiveColor] = useState<ColorId>("emerald"),
-    [patternColors, setPatternColors] = useState<ColorId[]>([
-      "emerald",
-      "pearl",
-      "clay",
-    ]),
-    [length, setLength] = useState(""),
-    [notes, setNotes] = useState(""),
-    [share, setShare] = useState(false),
-    [announcement, setAnnouncement] = useState("");
-  const commit = (next: Design, message: string) => {
-    if (next === design) return;
-    setHistory((h) => [...h.slice(-39), design]);
-    setDesign(next);
-    setAnnouncement(message);
-  };
-  const apply = (mode: "alternating" | "blocks" | "repeat") => {
-    commit(
-      { ...design, beads: preset(design.beads.length, patternColors, mode) },
-      `${mode} pattern applied.`,
-    );
-  };
-  const pts = positions(design.piece, design.beads.length);
-  const path =
-    pts.map((p, i) => `${i ? "L" : "M"}${p.x},${p.y}`).join(" ") +
-    (design.piece === "Bracelet" ? "Z" : "");
-  const changeColor = (color: ColorId) => {
-    setActiveColor(color);
-    if (selected !== null)
-      commit(
-        recolor(design, selected, color),
-        `Bead ${selected + 1} changed to ${colorById(color).name}.`,
-      );
-  };
-  const togglePattern = (color: ColorId) =>
-    setPatternColors((p) =>
-      p.includes(color)
-        ? p.length === 1
-          ? p
-          : p.filter((c) => c !== color)
-        : [...p, color],
-    );
+  const [piece, setPiece] = useState<(typeof studioPieces)[number]>(
+    studioPieces[0],
+  );
+  const [story, setStory] = useState<ColourStory>(colourStories[0]);
+  const [reference, setReference] = useState(0);
+  const [occasion, setOccasion] = useState<string>(studioOccasions[0]);
+  const [notes, setNotes] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const suggestions = studioSuggestions(piece.category, story);
+  const selected = suggestions[reference] ?? suggestions[0];
+  const product = selected.product;
+  const summary = studioBrief(product, story, occasion, notes);
+  const mood = {
+    "--studio-paper": story.background,
+    "--studio-ink": story.ink,
+    "--studio-accent": story.colours[0],
+  } as CSSProperties;
+
   return (
-    <div className={`playground ${compact ? "compact" : ""}`} id="bead-table">
-      <div className="playground-intro">
+    <div className="style-studio" id="bead-table" style={mood}>
+      <div className="studio-intro">
         <div>
-          <p className="eyebrow">THE BEAD PLAYGROUND</p>
+          <p className="eyebrow">THE DESIGN STUDIO</p>
           <h2>
-            A little play.
+            Your occasion.
             <br />
-            <em>A piece of you.</em>
+            <em>Your kind of beautiful.</em>
           </h2>
         </div>
-        <p>
-          Pick a colour. Find your rhythm.
-          <br />
-          String together something that feels like you.
-        </p>
-        {compact && (
-          <Link className="text-link" href="/playground/">
-            Enter the full playground <span className="tiny-bead" />
-          </Link>
-        )}
+        <div className="studio-intro-copy">
+          <p>
+            A bag for a big day. A gift that feels personal.
+            <br />
+            Let’s find the little details that make it yours.
+          </p>
+          {compact && (
+            <Link className="text-link" href="/playground/">
+              Spend a moment in the studio
+            </Link>
+          )}
+        </div>
       </div>
-      <div className="beading-table">
-        <div className="design-stage">
-          <div className="stage-heading">
-            <span className="eyebrow">YOUR DESIGN TABLE</span>
-            <span className="small-text" aria-live="polite">
-              {design.beads.length} beads · {design.piece}
+      <div className="studio-desk">
+        <div className="studio-board">
+          <div className="studio-board-heading">
+            <span className="eyebrow">YOUR INSPIRATION BOARD</span>
+            <span className="studio-board-label">
+              Photo + palette + your idea
             </span>
           </div>
-          <svg
-            className={`design-preview piece-${design.piece.split(" ")[0].toLowerCase()}`}
-            viewBox="0 0 700 400"
-            aria-label={`${design.piece} preview. Select a bead to edit its colour or position.`}
-            role="group"
-          >
-            <BeadDefs id={`gradient-${uid}`} />
-            <path d={path} fill="none" stroke="#bca17a" strokeWidth="1.5" />
-            {pts.map((p, i) => (
-              <g
-                key={i}
-                className={`interactive-bead ${selected === i ? "selected" : ""}`}
-                role="button"
-                tabIndex={
-                  selected === i || (selected === null && i === 0) ? 0 : -1
-                }
-                aria-label={`Bead ${i + 1}, ${colorById(design.beads[i]).name}`}
-                aria-pressed={selected === i}
-                onClick={() => setSelected(i)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelected(i);
-                  }
-                  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-                    e.preventDefault();
-                    const next =
-                      (i +
-                        (e.key === "ArrowRight" ? 1 : -1) +
-                        design.beads.length) %
-                      design.beads.length;
-                    setSelected(next);
-                    const target =
-                      e.currentTarget.parentElement?.querySelectorAll<SVGGElement>(
-                        ".interactive-bead",
-                      )[next];
-                    target?.focus();
-                  }
-                }}
-              >
-                <circle cx={p.x} cy={p.y} r="19" fill="transparent" />
-                <circle
-                  className="selection-ring"
-                  cx={p.x}
-                  cy={p.y}
-                  r="17"
-                  fill="none"
-                  stroke="#332536"
-                  strokeDasharray="2 3"
+          <div className="studio-composition">
+            <div className="studio-orbit" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <span className="studio-board-word" aria-hidden="true">
+              {story.id === "garden"
+                ? "bloom."
+                : story.id === "pearl"
+                  ? "glow."
+                  : story.id === "berry"
+                    ? "blush."
+                    : "bold."}
+            </span>
+            <div className="studio-photo-paper" key={product.id}>
+              <div className="studio-photo">
+                <Image
+                  src={product.image}
+                  alt={product.imageAlt}
+                  fill
+                  sizes="(max-width: 767px) 70vw, 34vw"
                 />
-                <g className="preview-bead">
-                  <Bead
-                    {...p}
-                    r={design.piece === "Bracelet" ? 10 : 9.5}
-                    color={design.beads[i]}
-                    id={`gradient-${uid}`}
-                  />
-                </g>
-              </g>
-            ))}
-          </svg>
-          <div className="stage-caption">
-            <span>
-              {selected === null
-                ? "Touch a bead to make it yours."
-                : `Bead ${selected + 1} selected · ${colorById(design.beads[selected] ?? activeColor).name}`}
-            </span>
-            <span>CONCEPT PREVIEW</span>
+              </div>
+              <div className="studio-photo-caption">
+                <span>FROM THE BEADIVINE GALLERY</span>
+                <strong>{product.name}</strong>
+                <Link
+                  href={`/products/${product.slug}/`}
+                  aria-label={`See details of ${product.name}`}
+                >
+                  <span>View</span>
+                </Link>
+              </div>
+            </div>
+            <div className="studio-palette-card" key={story.id}>
+              <span className="eyebrow">THE COLOUR STORY</span>
+              <div className="studio-palette-strips" aria-hidden="true">
+                {story.colours.map((colour) => (
+                  <span key={colour} style={{ background: colour }} />
+                ))}
+              </div>
+              <span>{story.name}</span>
+              <small>{story.note}</small>
+            </div>
           </div>
-          <div className="bead-edit-tools">
-            <label className="bead-number">
-              Edit bead
-              <input
-                aria-label="Select bead number"
-                type="number"
-                min="1"
-                max={design.beads.length}
-                value={selected === null ? "" : selected + 1}
-                placeholder="—"
-                onChange={(e) => {
-                  const i = Number(e.target.value) - 1;
-                  setSelected(
-                    e.target.value && i >= 0 && i < design.beads.length
-                      ? i
-                      : null,
-                  );
-                }}
-              />
-            </label>
-            <button
-              className="button small"
-              disabled={design.beads.length >= MAX_BEADS}
-              onClick={() => {
-                commit(
-                  addBead(design, activeColor),
-                  "A bead slides onto your strand.",
-                );
-                setSelected(design.beads.length);
-              }}
-            >
-              <Plus size={16} /> Add bead
-            </button>
-            <button
-              className="button small"
-              disabled={design.beads.length <= MIN_BEADS}
-              onClick={() => {
-                commit(
-                  removeBead(design, selected ?? design.beads.length - 1),
-                  "Bead removed.",
-                );
-                setSelected(null);
-              }}
-            >
-              <Minus size={16} /> Remove
-            </button>
-            <button
-              className="icon-button"
-              disabled={selected === null || selected === 0}
-              aria-label="Move selected bead left"
-              onClick={() => {
-                if (selected !== null) {
-                  commit(moveBead(design, selected, -1), "Bead moved left.");
-                  setSelected(selected - 1);
-                }
-              }}
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              className="icon-button"
-              disabled={
-                selected === null || selected === design.beads.length - 1
-              }
-              aria-label="Move selected bead right"
-              onClick={() => {
-                if (selected !== null) {
-                  commit(moveBead(design, selected, 1), "Bead moved right.");
-                  setSelected(selected + 1);
-                }
-              }}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-          <div className="table-foot">
-            <p>
-              Digital colours and bead counts are illustrative.
-              <br />
-              The maker confirms materials, fit and feasibility.
-            </p>
+          <div className="studio-reference-tray">
             <div>
+              <span className="eyebrow">FIND YOUR STARTING POINT</span>
+              <p>Choose a photo to guide the maker.</p>
+            </div>
+            <div
+              className="studio-reference-photos"
+              role="group"
+              aria-label="Choose a gallery inspiration"
+            >
+              {suggestions.map(({ product: p }, index) => (
+                <button
+                  key={p.id}
+                  className={reference === index ? "active" : ""}
+                  onClick={() => setReference(index)}
+                  aria-label={`Use ${p.name} as inspiration`}
+                  aria-pressed={reference === index}
+                >
+                  <Image src={p.thumbnail} alt="" width={64} height={74} />
+                  {reference === index && (
+                    <span>
+                      <Check size={11} />
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <div className="studio-reference-arrows">
               <button
-                className="text-button"
-                disabled={!history.length}
-                onClick={() => {
-                  const prev = history.at(-1);
-                  if (prev) {
-                    setDesign(prev);
-                    setHistory((h) => h.slice(0, -1));
-                    setSelected(null);
-                    setAnnouncement("Last change undone.");
-                  }
-                }}
+                className="icon-button"
+                aria-label="Previous inspiration"
+                onClick={() =>
+                  setReference(
+                    (reference + suggestions.length - 1) % suggestions.length,
+                  )
+                }
               >
-                <Undo2 size={15} /> Undo
+                <ChevronLeft size={17} />
               </button>
               <button
-                className="text-button"
-                onClick={() => {
-                  commit(initialDesign, "Design reset.");
-                  setSelected(null);
-                }}
+                className="icon-button"
+                aria-label="Next inspiration"
+                onClick={() =>
+                  setReference((reference + 1) % suggestions.length)
+                }
               >
-                <RotateCcw size={15} /> Reset
+                <ChevronRight size={17} />
               </button>
             </div>
           </div>
+          <p className="studio-photo-note" role="status">
+            {selected.colourMatch
+              ? "A gallery piece with colours in this story."
+              : "A shape to start with. Ask the maker about your chosen colours."}{" "}
+            Photos show existing designs; your colour story is a direction to
+            discuss.
+          </p>
         </div>
-        <div className="design-controls">
+        <div className="studio-choices">
           <fieldset>
-            <legend>Choose your piece</legend>
-            <div className="piece-options">
-              {pieces.map((p) => (
+            <legend>
+              <span>01</span> What are you dreaming of?
+            </legend>
+            <div className="studio-piece-options">
+              {studioPieces.map((p) => (
                 <button
-                  key={p}
-                  className={design.piece === p ? "active" : ""}
-                  aria-pressed={design.piece === p}
+                  key={p.category}
+                  aria-pressed={piece.category === p.category}
+                  className={piece.category === p.category ? "active" : ""}
                   onClick={() => {
-                    commit({ ...design, piece: p }, `${p} selected.`);
-                    setSelected(null);
+                    setPiece(p);
+                    setReference(0);
                   }}
                 >
-                  {p === "Waist Bead Strand" ? "Waist beads" : p}
+                  {p.name}
+                  {piece.category === p.category ? (
+                    <Check size={14} />
+                  ) : (
+                    <span className="studio-choice-dot" />
+                  )}
                 </button>
               ))}
             </div>
           </fieldset>
           <fieldset>
             <legend>
-              {selected === null
-                ? "Choose a bead colour"
-                : `Colour bead ${selected + 1}`}
+              <span>02</span> Set the feeling.
             </legend>
-            <div className="colour-palette">
-              {palette.map((c) => (
+            <div className="studio-story-options">
+              {colourStories.map((s) => (
                 <button
-                  key={c.id}
-                  style={{ "--swatch": c.hex } as React.CSSProperties}
-                  aria-label={`${c.name} bead colour`}
-                  title={c.name}
-                  aria-pressed={activeColor === c.id}
-                  className={activeColor === c.id ? "active" : ""}
-                  onClick={() => changeColor(c.id)}
+                  key={s.id}
+                  aria-pressed={story.id === s.id}
+                  className={story.id === s.id ? "active" : ""}
+                  onClick={() => {
+                    setStory(s);
+                    setReference(0);
+                  }}
                 >
-                  <span />
-                  {activeColor === c.id && <Check size={14} />}
+                  <span className="studio-story-dots" aria-hidden="true">
+                    {s.colours.map((c) => (
+                      <i key={c} style={{ background: c }} />
+                    ))}
+                  </span>
+                  <span>{s.name}</span>
                 </button>
               ))}
             </div>
-            <p className="small-text">
-              {colorById(activeColor).name} ·{" "}
-              {selected === null
-                ? "used for new beads"
-                : "applied to selected bead"}
-            </p>
           </fieldset>
-          <fieldset>
-            <legend>Find your rhythm</legend>
-            <p className="control-hint">
-              Choose colours for the pattern, in this order.
-            </p>
-            <div className="pattern-colours">
-              {palette.map((c) => (
-                <label key={c.id} title={c.name}>
-                  <input
-                    type="checkbox"
-                    checked={patternColors.includes(c.id)}
-                    onChange={() => togglePattern(c.id)}
-                  />
-                  <span style={{ backgroundColor: c.hex }}>
-                    {patternColors.includes(c.id)
-                      ? patternColors.indexOf(c.id) + 1
-                      : ""}
-                  </span>
-                  <span className="sr-only">{c.name} in pattern</span>
-                </label>
+          <fieldset className="studio-occasion">
+            <legend>
+              <span>03</span> Make it personal.
+            </legend>
+            <label
+              htmlFor={
+                compact ? "home-studio-occasion" : "full-studio-occasion"
+              }
+            >
+              What’s the occasion?
+            </label>
+            <select
+              id={compact ? "home-studio-occasion" : "full-studio-occasion"}
+              value={occasion}
+              onChange={(e) => setOccasion(e.target.value)}
+            >
+              {studioOccasions.map((o) => (
+                <option key={o}>{o}</option>
               ))}
-            </div>
-            <div className="pattern-actions">
-              <button onClick={() => apply("alternating")}>Alternate</button>
-              <button onClick={() => apply("blocks")}>Colour blocks</button>
-              <button onClick={() => apply("repeat")}>Repeat pairs</button>
-              <button
-                onClick={() =>
-                  commit(
-                    { ...design, beads: shuffle(design.beads) },
-                    "Colours shuffled.",
-                  )
-                }
-              >
-                <Shuffle size={14} /> Shuffle
-              </button>
-            </div>
+            </select>
           </fieldset>
-          <button
-            className="button primary share-design"
-            aria-expanded={share}
-            aria-controls={`design-summary-${uid}`}
-            onClick={() => setShare(!share)}
-          >
-            {share ? "Close design summary" : "Share your design"}
-            <span className="tiny-bead" />
-          </button>
-          <p className="fineprint">
-            An idea to discuss. Entirely yours to imagine.
-          </p>
+          <div className="studio-next">
+            <button
+              className="button primary"
+              onClick={() => dialog.current?.showModal()}
+            >
+              Build my request
+              <span className="tiny-bead" />
+            </button>
+            <p>Inspiration → your brief → the maker’s advice.</p>
+          </div>
         </div>
       </div>
-      <p className="sr-only" role="status">
-        {announcement}
-      </p>
-      {share && (
-        <section
-          className="design-share"
-          id={`design-summary-${uid}`}
-          aria-label="Your custom design inquiry"
+      <dialog
+        ref={dialog}
+        className="studio-request-dialog"
+        aria-label="Your design request"
+      >
+        <button
+          className="dialog-close icon-button"
+          aria-label="Close design request"
+          onClick={() => dialog.current?.close()}
         >
+          <X size={20} />
+        </button>
+        <p className="eyebrow">LET’S MAKE IT PERSONAL</p>
+        <h3>
+          A little idea.
+          <br />
+          <em>A beautiful beginning.</em>
+        </h3>
+        <div className="studio-request-reference">
+          <Image src={product.thumbnail} alt="" width={65} height={75} />
           <div>
-            <p className="eyebrow">READY TO TALK COLOUR?</p>
-            <h3>Keep the idea going.</h3>
-            <label>
-              Preferred length / size (optional)
-              <input
-                maxLength={100}
-                value={length}
-                onChange={(e) => setLength(e.target.value)}
-                placeholder="e.g. 45 cm, or ask for sizing advice"
-              />
-            </label>
-            <label>
-              Your notes (optional)
-              <textarea
-                maxLength={1000}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Tell us about your idea…"
-                rows={3}
-              />
-            </label>
+            <strong>
+              {piece.label} · {story.name}
+            </strong>
+            <p>
+              {occasion} · {product.id}
+            </p>
           </div>
-          <ShareSummary
-            summary={designSummary(design, length, notes)}
-            id={`custom-summary-${uid}`}
+        </div>
+        <label className="studio-notes">
+          What would make this yours? <span>(optional)</span>
+          <textarea
+            rows={3}
+            maxLength={500}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Your outfit colours, preferred size, date needed, or a detail you love…"
           />
-        </section>
-      )}
+        </label>
+        <ShareSummary
+          summary={summary}
+          id={compact ? "home-studio-summary" : "full-studio-summary"}
+        />
+        <Link
+          className="button studio-email"
+          href={studioContactLink(product, summary)}
+        >
+          <Mail size={16} /> Continue by email
+        </Link>
+        <p className="fineprint">
+          Your choices and photo reference will be added to the email form. You
+          can review everything before sending.
+        </p>
+      </dialog>
     </div>
   );
 }

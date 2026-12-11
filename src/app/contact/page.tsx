@@ -2,13 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig, photoCount, products } from "@/lib/content";
 import { whatsappLink } from "@/lib/pattern";
+import { readStudioBrief } from "@/lib/studio";
 import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = { title: "Contact the Maker" };
-export default async function Contact({ searchParams }: { searchParams: Promise<{ piece?: string | string[] }> }) {
-  const { piece } = await searchParams;
-  const reference = typeof piece === "string" && /^BD-\d{4}$/.test(piece)
-    ? products.find((product) => product.id === piece) : undefined;
-  const initialMessage = reference ? `I’d like to ask about ${reference.name} (${reference.id}).\n\n` : "";
+export default async function Contact({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    piece?: string | string[];
+    brief?: string | string[];
+  }>;
+}) {
+  const { piece, brief } = await searchParams;
+  const reference =
+    typeof piece === "string" && /^BD-\d{4}$/.test(piece)
+      ? products.find((product) => product.id === piece)
+      : undefined;
+  const initialMessage =
+    readStudioBrief(brief) ||
+    (reference
+      ? `I’d like to ask about ${reference.name} (${reference.id}).\n\n`
+      : "");
   const whatsapp = whatsappLink(
     siteConfig.whatsapp,
     "Hello Beadivine, I would love to discuss a creation.",
@@ -73,14 +87,21 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
               Explore the photo gallery <span className="tiny-bead" />
             </Link>
             <Link className="text-link" href="/playground/">
-              Play with a custom pattern <span className="tiny-bead" />
+              Find your custom colour story <span className="tiny-bead" />
             </Link>
           </div>
           <p className="fineprint">
-            WhatsApp opens a direct chat with the maker. Use the form to send a written request by email.
+            WhatsApp opens a direct chat with the maker. Use the form to send a
+            written request by email.
           </p>
         </div>
-        <ContactForm available={Boolean(process.env.RESEND_API_KEY && process.env.BEADIVINE_MAIL_FROM)} initialMessage={initialMessage} fromShowroom={Boolean(reference)} />
+        <ContactForm
+          available={Boolean(
+            process.env.RESEND_API_KEY && process.env.BEADIVINE_MAIL_FROM,
+          )}
+          initialMessage={initialMessage}
+          fromShowroom={Boolean(reference)}
+        />
       </section>
       <section className="showroom-note" id="about-this-showroom">
         <p className="eyebrow">ABOUT THIS SHOWROOM</p>
@@ -95,8 +116,9 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
           Explore {photoCount} photographs supplied for Beadivine’s business
           gallery. Every gallery entry has a reference number to help you
           discuss the piece with the maker. Original image credits are retained
-          where present, including one supplied tutorial reference. The pattern
-          designer and assembly sequence remain illustrative tools.
+          where present, including one supplied tutorial reference. The design
+          studio helps you prepare a personal brief; the assembly sequence is
+          illustrative.
         </p>
         <p>
           Ask Beadivine to confirm materials, sizing, availability, prices and

@@ -1,57 +1,45 @@
 import type { Metadata } from "next";
 import Playground from "@/components/Playground";
 export const metadata: Metadata = {
-  title: "The Bead Playground",
+  title: "The Design Studio",
   description:
-    "A digital beading table. Design a necklace, bracelet or waist bead strand and create a custom inquiry.",
+    "Find inspiration in Beadivine’s beadwork, choose a colour story and prepare a personal brief for the maker.",
 };
 export default function PlaygroundPage() {
   return (
-    <main id="main" className="inner-page playground-page">
-      <header className="page-intro">
-        <p className="eyebrow">A SPACE FOR YOUR IMAGINATION</p>
-        <h1>
-          Follow your
-          <br />
-          <em>own thread.</em>
-        </h1>
-        <p>No perfect pattern. Just your pattern.</p>
-      </header>
-      <section className="playground-page-table">
+    <main id="main" className="inner-page studio-page">
+      <h1 className="sr-only">The Beadivine Design Studio</h1>
+      <section className="studio-page-table">
         <Playground />
       </section>
-      <section className="playground-guide">
-        <p className="eyebrow">A FEW LITTLE POINTERS</p>
+      <section className="studio-guide">
+        <p className="eyebrow">FROM A LITTLE IDEA TO YOUR NEXT PIECE</p>
         <div>
           <article>
-            <h2>Make it personal.</h2>
+            <span>01 / FIND A DIRECTION</span>
+            <h2>Start with what you love.</h2>
             <p>
-              Choose your piece, pick colours and try a rhythm. Select a bead to
-              recolour it. Add, remove or move it using the buttons.
+              Choose a piece and a colour story. Explore real photographs from
+              the gallery and pick a shape or detail that speaks to you.
             </p>
           </article>
           <article>
-            <h2>Try something new.</h2>
+            <span>02 / ADD YOUR DETAILS</span>
+            <h2>Tell your side of the story.</h2>
             <p>
-              Alternate colours, build blocks or repeat pairs. Choose pattern
-              colours in the order you want them to appear. Undo is always
-              there.
+              An outfit, an occasion, a size or a date. Your request carries
+              your choices and the exact photograph to the maker.
             </p>
           </article>
           <article>
-            <h2>Keep the idea.</h2>
+            <span>03 / MAKE IT TOGETHER</span>
+            <h2>Leave room for the craft.</h2>
             <p>
-              Share your design to prepare a copyable proposal. Actual bead
-              counts, sizing, materials and making options need the maker’s
-              confirmation.
+              Send your brief by email or discuss it on WhatsApp. Beadivine will
+              advise on colours, materials, fit, price and making time.
             </p>
           </article>
         </div>
-        <p className="fineprint">
-          Keyboard: Tab to the preview, use left/right arrows to select a bead,
-          then Tab to the colour and arrangement controls. Designs stay in this
-          session; copy the summary to keep your idea.
-        </p>
       </section>
     </main>
   );

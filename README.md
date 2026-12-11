@@ -45,11 +45,11 @@ npm start
 
 - Animated emerald bag hero with a bead-and-thread entrance and scroll continuity.
 - Progressive story thread, finite desktop scroll rail and native mobile gallery with explicit controls.
-- Functional SVG beading table: necklaces, waist strands and bracelets; individual selection/recolouring, numbered bead selection, reordering, add/remove, three pattern presets, colour shuffle, undo and reset.
-- Custom design summaries preserve the exact colour order, piece, preview quantity, size preference and notes. Copy supports a selectable fallback.
+- Interactive Design Studio: six piece types, four colour stories, actual gallery inspiration, occasion choices and personal notes. A moving photo moodboard turns selections into a useful maker brief.
+- Studio requests preserve piece type, colour direction, occasion, exact photo reference and personal notes. The complete brief transfers to the email form or a prepared WhatsApp message. Copy supports a selectable fallback.
 - Four-chapter materials → rows → panels → creation illustration, scrubbed on suitable desktop screens; readable illustrated mobile chapters and manual desktop controls otherwise.
 - Five live woven colour families, editorial collection compositions and craft imagery.
-- Catalogue filters, search, sorting, empty states, nine product categories, 235 gallery detail pages and eight preserved legacy links, direct inquiry dialogs, dedicated playground, craft and contact pages.
+- Catalogue filters, search, sorting, empty states, nine product categories, 235 gallery detail pages and eight preserved legacy links, direct inquiry dialogs, dedicated studio, craft and contact pages.
 - Keyboard navigation, native modal focus management, mobile menu focus containment, skip link, visible focus styles and OS reduced-motion support. The footer's Reduce motion control tears down pinning and restores native browsing. Short landscape viewports do not pin the two large scenes.
 
 ## Make the showroom your business
@@ -64,7 +64,7 @@ The `Product` model includes verified material/size/colour arrays, optional conf
 
 `NEXT_PUBLIC_SITE_URL` can override the review origin used for social metadata. Search indexing is intentionally disabled in `src/app/layout.tsx` while this is a concept showroom. Review official branding, photography rights and real catalogue data before making it indexable.
 
-Designs live in React state for the current mounted playground. Copy the proposal to retain it; drafts do not survive a reload or page change. The preview is illustrative, not a sizing calculator, manufacturing plan or guarantee that a combination can be produced.
+Studio choices live in React state until copied or transferred into the email form. Colour stories rank gallery photographs by descriptive colour tags and names; a clear fallback explains when a photo is shape inspiration for another colour direction. Photos are never recoloured and custom availability is confirmed by the maker. The original `/playground/` URL is preserved.
 
 ## Content that still needs the owner
 
@@ -77,7 +77,7 @@ Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for the supplied gallery provenance an
 | Location                   | Purpose                                                       |
 | -------------------------- | ------------------------------------------------------------- |
 | `src/app/`                 | App Router pages, metadata and shared styling                 |
-| `src/components/`          | Hero, rail, craft story, playground, catalogue and inquiry UI |
+| `src/components/`          | Hero, rail, craft story, design studio, catalogue and inquiry UI |
 | `src/lib/content.ts`       | Business configuration, catalogue and palette                 |
 | `src/lib/pattern.ts`       | Immutable editing, preview geometry and inquiry logic         |
 | `src/lib/motion.ts`        | Motion setup/cleanup and visitor preference handling          |

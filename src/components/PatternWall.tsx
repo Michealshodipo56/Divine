@@ -84,7 +84,7 @@ export default function PatternWall() {
           {family.text}
         </p>
         <Link className="text-link" href="/playground/">
-          Make your own pattern <span className="tiny-bead" />
+          Find your colour story <span className="tiny-bead" />
         </Link>
       </div>
     </section>

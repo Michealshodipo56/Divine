@@ -38,7 +38,7 @@ export default function ContactForm({
   }
 
   return (
-    <form className="contact-form" onSubmit={submit} aria-busy={pending}>
+    <form id="custom-request" className="contact-form" onSubmit={submit} aria-busy={pending}>
       <p className="eyebrow">A NOTE TO THE MAKER</p>
       <h2>Request a custom piece.</h2>
       <label>Your name (optional)

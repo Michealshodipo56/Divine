@@ -7,7 +7,7 @@ import MotionControl from "./MotionControl";
 import { siteConfig } from "@/lib/content";
 const nav = [
   ["Collections", "/collections/"],
-  ["Bead Playground", "/playground/"],
+  ["Design Studio", "/playground/"],
   ["Our Craft", "/craft/"],
   ["Contact", "/contact/"],
 ];

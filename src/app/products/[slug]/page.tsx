@@ -134,7 +134,7 @@ export default async function Product({
             <br />A colour, a shape, an occasion.
           </p>
           <Link className="text-link" href="/playground/">
-            Or start with your own pattern <span className="tiny-bead" />
+            Or build a personal design brief <span className="tiny-bead" />
           </Link>
         </div>
         <InquiryComposer product={product} />
