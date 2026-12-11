@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig, photoCount } from "@/lib/content";
+import { siteConfig, photoCount, products } from "@/lib/content";
 import { whatsappLink } from "@/lib/pattern";
 import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = { title: "Contact the Maker" };
-export default function Contact() {
+export default async function Contact({ searchParams }: { searchParams: Promise<{ piece?: string | string[] }> }) {
+  const { piece } = await searchParams;
+  const reference = typeof piece === "string" && /^BD-\d{4}$/.test(piece)
+    ? products.find((product) => product.id === piece) : undefined;
+  const initialMessage = reference ? `I’d like to ask about ${reference.name} (${reference.id}).\n\n` : "";
   const whatsapp = whatsappLink(
     siteConfig.whatsapp,
     "Hello Beadivine, I would love to discuss a creation.",
@@ -73,11 +77,10 @@ export default function Contact() {
             </Link>
           </div>
           <p className="fineprint">
-            Your inquiry is prepared on your device. WhatsApp opens your message
-            for you to review and send.
+            WhatsApp opens a direct chat with the maker. Use the form to send a written request by email.
           </p>
         </div>
-        <ContactForm />
+        <ContactForm available={Boolean(process.env.RESEND_API_KEY && process.env.BEADIVINE_MAIL_FROM)} initialMessage={initialMessage} fromShowroom={Boolean(reference)} />
       </section>
       <section className="showroom-note" id="about-this-showroom">
         <p className="eyebrow">ABOUT THIS SHOWROOM</p>

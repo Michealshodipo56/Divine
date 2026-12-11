@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { Check, Copy, X, MessageCircle } from "lucide-react";
 import { type Product, siteConfig } from "@/lib/content";
@@ -118,6 +119,9 @@ export function InquiryComposer({ product }: { product: Product }) {
         summary={productSummary(product, quantity, color, notes)}
         id={`summary-${product.id}`}
       />
+      <Link className="button outline" href={`/contact/?piece=${encodeURIComponent(product.id)}`}>
+        Send a request by email
+      </Link>
     </div>
   );
 }

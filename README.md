@@ -32,14 +32,14 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Next.js. Node.js 24 is used in CI. For a production build and local static server:
+Open the URL printed by Next.js. Node.js 24 is used in CI. For a production build and local Next.js server:
 
 ```sh
 npm run check
 npm start
 ```
 
-`npm run check` runs strict TypeScript checking, ESLint, 16 functional tests, the production build and a crawl of every generated HTML page's internal route/asset references. Static files are exported to `out/`. No application server or database is required for hosting.
+`npm run check` runs TypeScript, ESLint, functional tests, and the production build. Vercel serves the Next.js app and the inquiry API; no database is required.
 
 ## The experience
 
@@ -56,7 +56,9 @@ npm start
 
 Edit `src/lib/content.ts` for the official brand, contact channels, products, collections, material/size options, palette and catalogue notice. Keep unavailable details empty rather than inventing them.
 
-`siteConfig.whatsapp` accepts a verified international number as digits only, including the country code. The flyer’s number is configured as `2347069382798`, so inquiry summaries now open a prefilled WhatsApp message for review and sending. `siteConfig.email` enables the email contact. Without verified channels, visitors can prepare and copy inquiries; nothing is silently submitted. This site has no payment, checkout, email delivery, database or accepted-order workflow.
+`siteConfig.whatsapp` accepts a verified international number as digits only, including the country code. The flyer’s number is configured as `2347069382798`, so inquiry summaries now open a prefilled WhatsApp message for review and sending. The custom-order form sends requests to the owner’s business email independently of WhatsApp. It is not a checkout or confirmed order.
+
+To enable direct delivery, configure `RESEND_API_KEY` (a sending-only key restricted to the verified domain) and `BEADIVINE_MAIL_FROM` (an address on that verified domain) in the Vercel project’s Production environment, then redeploy. Keep the key out of source and chat. The fixed recipient is `siteConfig.email`; the customer email is used only for replies. Without both settings customers can still contact the owner directly. Verify inbox receipt with an approved test request before advertising form delivery.
 
 The `Product` model includes verified material/size/colour arrays, optional confirmed price and availability. Current entries intentionally leave those business fields unconfirmed. If adding priced or available stock, update the presentation to show only owner-verified data and replace the reference notice accordingly.
 
@@ -66,7 +68,7 @@ Designs live in React state for the current mounted playground. Copy the proposa
 
 ## Content that still needs the owner
 
-A direct Facebook profile URL and optional email/address; actual materials, sizes, options, prices and availability; making/shipping policies, delivery pricing and timing; approved public business copy. No invented reviews, business history or sales claims are included.
+A direct Facebook profile URL and optional physical address; actual materials, sizes, options, prices and availability; making/shipping policies, delivery pricing and timing; approved public business copy. No invented reviews, business history or sales claims are included.
 
 Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for the supplied gallery provenance and font licences. All 237 supplied photos are placed in nine appropriate categories, with original credits retained. One explicit tutorial reference remains labeled accordingly. Availability and manufacturing details are confirmed by inquiry.
 
@@ -80,9 +82,7 @@ Read [ASSET_SOURCES.md](ASSET_SOURCES.md) for the supplied gallery provenance an
 | `src/lib/pattern.ts`       | Immutable editing, preview geometry and inquiry logic         |
 | `src/lib/motion.ts`        | Motion setup/cleanup and visitor preference handling          |
 | `tests/pattern.test.ts`    | Design and inquiry integrity tests                            |
-| `scripts/check-export.mjs` | Built route and asset integrity check                         |
 | `.github/workflows/ci.yml` | Typecheck, lint, tests and build on pushes/PRs                |
-| `.openai/hosting.json`     | Static review hosting configuration                           |
 
 See [QA_REPORT.md](QA_REPORT.md) for observed tests and verification limits, [CREATIVE_DIRECTION.md](CREATIVE_DIRECTION.md) for the art direction and [MILESTONES.md](MILESTONES.md) for progress.
 

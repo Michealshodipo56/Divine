@@ -25,7 +25,7 @@ export const siteConfig = {
     "Handmade beaded bags, necklaces, men’s neck beads, waist beads, ties, bangles and more. Beadivine — handcrafted elegance, delivered nationwide.",
   // Verified international digits only (e.g. country code + number), without + or spaces.
   whatsapp: "2347069382798",
-  email: "",
+  email: "divinejames798@gmail.com",
   location: "",
   socials: [] as { label: string; url: string }[],
   catalogueNotice:
