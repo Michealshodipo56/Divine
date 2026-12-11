@@ -1,5 +1,4 @@
 "use client";
-import { heroProduct } from "@/lib/content";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -102,10 +101,10 @@ export default function Hero() {
       <div className="hero-product-wrap">
         <div className="hero-product">
           <Image
-            src={heroProduct.image}
-            alt={heroProduct.imageAlt}
-            width={736}
-            height={902}
+            src="/images/emerald-bag.webp"
+            alt="Editorial concept: a handbag woven from emerald green faceted beads"
+            width={1000}
+            height={917}
             priority
             sizes="(max-width: 700px) 95vw, 56vw"
           />
@@ -166,7 +165,7 @@ export default function Hero() {
           </p>
         </div>
         <span className="hero-disclosure">
-          {heroProduct.name} · Beadivine gallery
+          The Emerald Loop · Editorial concept
         </span>
       </div>
     </section>
