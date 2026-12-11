@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { homeCollections, productById } from "@/lib/content";
+import { homeEditorial } from "@/lib/home";
 import { ProductVisual } from "./ProductVisual";
 export function CollectionsEdit() {
   return (
@@ -55,8 +56,8 @@ export function Intention() {
     <section className="intention section-space">
       <div className="intention-image">
         <Image
-          src="/images/portfolio/bd-0160.webp"
-          alt="Close-up of a hand-held champagne-coloured beaded bag with small flower details"
+          src={homeEditorial.intention.image}
+          alt={homeEditorial.intention.imageAlt}
           fill
           sizes="(max-width: 700px) 100vw, 45vw"
         />
@@ -128,8 +129,8 @@ export function FinalInvitation() {
       </div>
       <div className="invitation-photo">
         <Image
-          src="/images/portfolio/bd-0233.webp"
-          alt="Pink round beaded handbag from the supplied Beadivine gallery"
+          src={homeEditorial.invitation.image}
+          alt={homeEditorial.invitation.imageAlt}
           fill
           sizes="(max-width: 700px) 60vw, 32vw"
         />

@@ -19,7 +19,7 @@ export default function CreationRail() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = motionMedia();
     mm.add(
-      "(min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1000px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)",
       () => {
         const ctx = gsap.context(() => {
           const distance = () =>
@@ -28,14 +28,17 @@ export default function CreationRail() {
               (track.current?.scrollWidth ?? 0) -
                 (viewport.current?.clientWidth ?? 0),
             );
+          if (viewport.current) viewport.current.scrollLeft = 0;
           root.current?.classList.add("rail-pinned");
           const tween = gsap.to(track.current, {
             x: () => -distance(),
             ease: "none",
             scrollTrigger: {
               trigger: root.current,
-              start: "top 80px",
-              end: () => `+=${Math.min(distance(), window.innerHeight * 2.2)}`,
+              start: () =>
+                `top ${(document.querySelector(".header")?.getBoundingClientRect().height ?? 80) + 8}px`,
+              end: () =>
+                `+=${Math.max(window.innerHeight * 2, distance() * 0.85)}`,
               pin: true,
               scrub: 0.7,
               invalidateOnRefresh: true,

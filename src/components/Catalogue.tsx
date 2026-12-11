@@ -14,8 +14,7 @@ import { InquiryButton } from "./Inquiry";
 export default function Catalogue({ category }: { category?: Category }) {
   const [search, setSearch] = useState(""),
     [filter, setFilter] = useState<Category | "all">(category ?? "all"),
-    [sort, setSort] = useState("curated"),
-    [limit, setLimit] = useState(24);
+    [sort, setSort] = useState("curated");
   const visible = filterCatalogue(products, filter, search, sort);
   return (
     <div className="catalogue">
@@ -36,7 +35,6 @@ export default function Catalogue({ category }: { category?: Category }) {
               className={filter === slug ? "active" : ""}
               onClick={() => {
                 setFilter(slug as Category | "all");
-                setLimit(24);
               }}
             >
               {name}
@@ -53,7 +51,6 @@ export default function Catalogue({ category }: { category?: Category }) {
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
-                setLimit(24);
               }}
             />
           </label>
@@ -64,7 +61,6 @@ export default function Catalogue({ category }: { category?: Category }) {
               value={sort}
               onChange={(e) => {
                 setSort(e.target.value);
-                setLimit(24);
               }}
             >
               <option value="curated">Curated order</option>
@@ -75,14 +71,14 @@ export default function Catalogue({ category }: { category?: Category }) {
       </div>
       <div className="catalogue-meta">
         <p className="small-text" role="status">
-          Showing {Math.min(limit, visible.length)} of {visible.length} gallery{" "}
+          Showing {visible.length} gallery{" "}
           {visible.length === 1 ? "entry" : "entries"}
         </p>
         <p className="small-text">Made to inspire a conversation.</p>
       </div>
       {visible.length ? (
         <div className="product-grid">
-          {visible.slice(0, limit).map((p) => (
+          {visible.map((p) => (
             <article className="product-card" key={p.id}>
               <Link
                 href={`/products/${p.slug}/`}
@@ -128,21 +124,9 @@ export default function Catalogue({ category }: { category?: Category }) {
             onClick={() => {
               setSearch("");
               setFilter(category ?? "all");
-              setLimit(24);
             }}
           >
             <X size={16} /> Clear filters
-          </button>
-        </div>
-      )}
-      {limit < visible.length && (
-        <div className="load-more-gallery">
-          <p className="small-text">There’s a little more on this thread.</p>
-          <button
-            className="button outline"
-            onClick={() => setLimit((current) => current + 24)}
-          >
-            Show more creations <span className="tiny-bead" />
           </button>
         </div>
       )}

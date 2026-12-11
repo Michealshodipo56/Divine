@@ -83,7 +83,7 @@ export const collectionDefinitions = [
     description:
       "From sculptural handles to little evening pieces. Explore the beaded bag gallery, including purses and pouches.",
     tone: "sage",
-    featuredId: "BD-0198",
+    featuredId: "BD-0122",
     home: true,
   },
   {
@@ -93,7 +93,7 @@ export const collectionDefinitions = [
     description:
       "Delicate strands, layered necklaces and expressive collars. Find a rhythm that feels like you.",
     tone: "rose",
-    featuredId: "BD-0069",
+    featuredId: "BD-0062",
     home: true,
   },
   {
@@ -103,7 +103,7 @@ export const collectionDefinitions = [
     description:
       "Layered strands, geometric links and pendant details. Beadwork with its own presence.",
     tone: "sage",
-    featuredId: "BD-0134",
+    featuredId: "BD-0136",
     home: true,
   },
   {
@@ -113,7 +113,7 @@ export const collectionDefinitions = [
     description:
       "Personal strands and colour stories, from floral accents to layered waist beads.",
     tone: "sand",
-    featuredId: "BD-0045",
+    featuredId: "BD-0057",
     home: true,
   },
   {
@@ -123,7 +123,7 @@ export const collectionDefinitions = [
     description:
       "An unexpected finishing touch. Explore beaded ties in graphic patterns and expressive colours.",
     tone: "lilac",
-    featuredId: "BD-0043",
+    featuredId: "BD-0032",
     home: true,
   },
   {
@@ -133,7 +133,7 @@ export const collectionDefinitions = [
     description:
       "Little details for your wrist. Explore floral links, repeating patterns, bangles and beaded bracelets.",
     tone: "lilac",
-    featuredId: "BD-0012",
+    featuredId: "BD-0015",
     home: true,
   },
   {
@@ -186,12 +186,18 @@ export const collections = collectionDefinitions.map((c) => ({
 }));
 export const homeCollections = collections.filter((c) => c.home);
 export const railProducts = [
-  "BD-0198",
-  "BD-0069",
-  "BD-0134",
-  "BD-0045",
-  "BD-0043",
-  "BD-0012",
+  "BD-0177",
+  "BD-0094",
+  "BD-0138",
+  "BD-0046",
+  "BD-0029",
+  "BD-0014",
+  "BD-0052",
+  "BD-0040",
+  "BD-0097",
+  "BD-0128",
+  "BD-0076",
+  "BD-0013",
 ].map(productById);
 export const legacyProductSlugs: Record<string, string> = {
   "emerald-loop": "BD-0198",

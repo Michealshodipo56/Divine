@@ -64,9 +64,18 @@ export const studioOccasions = [
 ] as const;
 
 // Rank real photos by colour without recolouring them or promising custom stock.
-export function studioSuggestions(category: Category, story: ColourStory) {
+export function studioSuggestions(
+  category: Category,
+  story: ColourStory,
+  excludedIds: readonly string[] = [],
+) {
   return products
-    .filter((p) => p.category === category && p.source === "portfolio")
+    .filter(
+      (p) =>
+        p.category === category &&
+        p.source === "portfolio" &&
+        !excludedIds.includes(p.id),
+    )
     .map((product, order) => {
       const words = `${product.name} ${product.tags.join(" ")}`
         .toLowerCase()

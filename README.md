@@ -44,13 +44,13 @@ npm start
 ## The experience
 
 - Animated emerald bag hero with a bead-and-thread entrance and scroll continuity.
-- Progressive story thread, finite desktop scroll rail and native mobile gallery with explicit controls.
+- Progressive story thread, a 12-piece desktop scroll rail and native mobile gallery with explicit controls.
 - Interactive Design Studio: six piece types, four colour stories, actual gallery inspiration, occasion choices and personal notes. A moving photo moodboard turns selections into a useful maker brief.
 - Studio requests preserve piece type, colour direction, occasion, exact photo reference and personal notes. The complete brief transfers to the email form or a prepared WhatsApp message. Copy supports a selectable fallback.
 - Four-chapter materials → rows → panels → creation illustration, scrubbed on suitable desktop screens; readable illustrated mobile chapters and manual desktop controls otherwise.
 - Five live woven colour families, editorial collection compositions and craft imagery.
-- Catalogue filters, search, sorting, empty states, nine product categories, 235 gallery detail pages and eight preserved legacy links, direct inquiry dialogs, dedicated studio, craft and contact pages.
-- Keyboard navigation, native modal focus management, mobile menu focus containment, skip link, visible focus styles and OS reduced-motion support. The footer's Reduce motion control tears down pinning and restores native browsing. Short landscape viewports do not pin the two large scenes.
+- Catalogue filters, search, sorting, empty states, nine product categories, all 235 gallery entries without a reveal button, 235 detail pages and eight preserved legacy links, direct inquiry dialogs, dedicated studio, craft and contact pages.
+- Keyboard navigation, native modal focus management, mobile menu focus containment, skip link, visible focus styles and OS reduced-motion support. The footer's Reduce motion control tears down pinning and restores native browsing. Laptop scenes are sized to the available height and enable pinning from 1000 × 520 CSS pixels. Narrower or very short views retain native browsing.
 
 ## Make the showroom your business
 
@@ -91,3 +91,5 @@ See [QA_REPORT.md](QA_REPORT.md) for observed tests and verification limits, [CR
 `src/lib/catalogue.json` contains 235 curated photo entries; `src/lib/photo-manifest.json` accounts for all 237 archive files. The two repeat-view pairs are 0006/0017 and 0025/0028. Every full-resolution WebP has a smaller browsing version. The catalogue starts with 24 entries, supports category/keyword/reference search, and reveals more on request. Product detail pages support alternate views and a full-photo dialog. Inquiry summaries include the reference number, product page and photograph links.
 
 To reproduce the optimized photos from the original archive, install Python Pillow and run `python3 scripts/import-portfolio.py --archive /path/to/divine.zip`. The script verifies source hashes before writing derivatives. The curated category and display-name decisions are retained in the JSON data, rather than guessed again on each build.
+
+The hero adapts typography and the transparent bag to both viewport width and height. Landing-page photo placements are centrally coordinated in `src/lib/home.ts`: 12 rail pieces, six different collection cards and three different editorial photographs. Homepage studio suggestions exclude those placements. The collection renders every matching card; native lazy images and deferred inquiry forms keep the complete gallery practical to browse.

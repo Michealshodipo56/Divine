@@ -12,6 +12,7 @@ import {
   studioSuggestions,
   type ColourStory,
 } from "@/lib/studio";
+import { homePhotoIds } from "@/lib/home";
 import { ShareSummary } from "./Inquiry";
 
 export default function Playground({ compact = false }: { compact?: boolean }) {
@@ -23,7 +24,11 @@ export default function Playground({ compact = false }: { compact?: boolean }) {
   const [occasion, setOccasion] = useState<string>(studioOccasions[0]);
   const [notes, setNotes] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
-  const suggestions = studioSuggestions(piece.category, story);
+  const suggestions = studioSuggestions(
+    piece.category,
+    story,
+    compact ? homePhotoIds : [],
+  );
   const selected = suggestions[reference] ?? suggestions[0];
   const product = selected.product;
   const summary = studioBrief(product, story, occasion, notes);

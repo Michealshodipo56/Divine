@@ -87,3 +87,26 @@ Browser validation confirmed:
 All 24 tests pass, including 24 piece/palette combinations, category isolation, honest unmatched-colour handling, exact brief preservation and email API compatibility. TypeScript, ESLint and the production build pass. Existing mail delivery configuration is unchanged; this work verifies prepared requests, not inbox receipt.
 
 During studio integration, BD-0044 was inspected and moved from necklaces to bags: the photograph shows a pearl-white bag with a matching tie. Its existing URL and all 237 source-photo records are preserved.
+
+## Laptop composition, motion and full gallery — 11 December 2026
+
+The supplied laptop screenshot has a 1366 × 641 browser content viewport. The previous hero enforced a 780 px minimum and the rail/craft scenes required 800 px viewport height. The new desktop composition uses both viewport dimensions; scenes enable from 1000 × 520 px and fit below the measured masthead.
+
+| Browser viewport | Hero and actions within first view | Rail + craft initialized | Document width overflow |
+| --- | --- | --- | --- |
+| 1280 × 552 | Yes | Yes | None |
+| 1366 × 641 | Yes | Yes | None |
+| 1440 × 900 | Yes | Yes | None |
+| 1536 × 730 | Yes | Yes | None |
+| 1920 × 1080 | Yes | Yes | None |
+| 1024 × 600 | Yes | Yes | None |
+
+Browser checks used real-size same-origin iframes, with a visual scale only on frames wider than the outer browser. CSS viewport dimensions remained unchanged. The temporary harness was removed before release. These checks are browser simulations, not physical laptop or phone testing.
+
+At 1366 × 641, wheel scrolling changed the rail translation from about -442 px to -1159 px while its pinned top remained about 84 px. On 1280 × 552 the rail fit between 84 and 524 px; scrolling through all twelve pieces reached 12/12 and released the pin into ordinary vertical content. The craft creation chapter fit between about 84 and 488 px. Reduce motion removed both scene classes; re-enabling restored them.
+
+The collection renders all 235 gallery cards without a reveal button. It was checked at 360, 390, 768, 1024 and 1366 px without horizontal document overflow. The first photograph starts around 413–452 px from the viewport top, replacing the oversized intro and repeated business banner. Search for BD-0236 finds the piece immediately. Filtering ties shows all 11 results. Opening a request mounts one inquiry composer and Escape removes it; the initial 235-card page mounts none. Offscreen cards use block-only size containment and images use native lazy loading.
+
+There are 21 distinct fixed photo placements on the landing page: 12 rail items spanning all nine categories, six separate collection cards and three separate editorial photos. Homepage studio suggestions exclude those photo IDs, including all 24 piece/palette combinations. The transparent emerald hero remains. Mobile homepage at 390 px has no document overflow.
+
+All 26 tests pass. TypeScript, ESLint, production build and whitespace checks pass. No external inquiry was sent. Earlier observations of an 800 px animation threshold, six-item rail or paginated gallery describe previous releases.

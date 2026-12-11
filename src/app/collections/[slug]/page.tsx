@@ -26,14 +26,15 @@ export default async function Collection({
   const collection = collections.find((c) => c.slug === slug);
   if (!collection) notFound();
   return (
-    <main id="main" className="inner-page">
-      <header className={`page-intro category-intro ${collection.tone}`}>
+    <main id="main" className="inner-page collection-page">
+      <header
+        className={`catalogue-header category-catalogue ${collection.tone}`}
+      >
         <Link className="breadcrumb" href="/collections/">
           Collections /
         </Link>
         <h1>{collection.name}</h1>
         <p>{collection.description}</p>
-        <span className="category-thread" />
       </header>
       <Catalogue category={collection.slug} />
     </main>

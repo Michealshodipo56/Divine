@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { homeEditorial } from "@/lib/home";
 import gsap from "gsap";
 import { motionMedia } from "@/lib/motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -89,8 +90,8 @@ function CraftFrame({
       {(animated || stage === 3) && (
         <div className={`finished-bag ${animated ? "animated-finish" : ""}`}>
           <Image
-            src="/images/portfolio/bd-0198.webp"
-            alt="Emerald and lime beaded bag from the supplied gallery"
+            src={homeEditorial.craft.image}
+            alt={homeEditorial.craft.imageAlt}
             fill
             sizes="(max-width: 700px) 90vw, 50vw"
           />
@@ -108,7 +109,7 @@ export default function CraftStory() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = motionMedia();
     mm.add(
-      "(min-width: 1000px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1000px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)",
       () => {
         const ctx = gsap.context(() => {
           root.current?.classList.add("craft-animated");
@@ -116,8 +117,10 @@ export default function CraftStory() {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: root.current,
-              start: "top 90px",
-              end: "+=1700",
+              start: () =>
+                `top ${(document.querySelector(".header")?.getBoundingClientRect().height ?? 80) + 8}px`,
+              end: () => `+=${window.innerHeight * 2.2}`,
+              invalidateOnRefresh: true,
               pin: true,
               scrub: 0.8,
               onUpdate: (self) =>

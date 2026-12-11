@@ -119,7 +119,10 @@ export function InquiryComposer({ product }: { product: Product }) {
         summary={productSummary(product, quantity, color, notes)}
         id={`summary-${product.id}`}
       />
-      <Link className="button outline" href={`/contact/?piece=${encodeURIComponent(product.id)}`}>
+      <Link
+        className="button outline"
+        href={`/contact/?piece=${encodeURIComponent(product.id)}`}
+      >
         Send a request by email
       </Link>
     </div>
@@ -133,14 +136,22 @@ export function InquiryButton({
   className?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   return (
     <>
-      <button className={className} onClick={() => dialog.current?.showModal()}>
+      <button
+        className={className}
+        onClick={() => {
+          setOpen(true);
+          dialog.current?.showModal();
+        }}
+      >
         Request This Piece
       </button>
       <dialog
         ref={dialog}
         className="inquiry-dialog"
+        onClose={() => setOpen(false)}
         aria-label={`Inquiry about ${product.name}`}
         onClick={(e) => {
           if (e.target === dialog.current) {
@@ -162,7 +173,7 @@ export function InquiryButton({
         >
           <X />
         </button>
-        <InquiryComposer product={product} />
+        {open && <InquiryComposer product={product} />}
       </dialog>
     </>
   );
