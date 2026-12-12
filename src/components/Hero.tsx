@@ -98,11 +98,21 @@ export default function Hero() {
           </span>
         </h1>
       </div>
+      <svg aria-hidden="true" width="0" height="0" className="hero-bag-filter">
+        <defs>
+          <filter id="hero-bag-sapphire" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="1 0 0 0 0  0 0.15 0.85 0 0  0 1 0 0 0  0 0 0 1 0"
+            />
+          </filter>
+        </defs>
+      </svg>
       <div className="hero-product-wrap">
         <div className="hero-product">
           <Image
             src="/images/emerald-bag.webp"
-            alt="Editorial concept: a handbag woven from emerald green faceted beads"
+            alt="Editorial concept: a handbag woven from sapphire-blue faceted beads"
             width={1000}
             height={917}
             priority
@@ -123,7 +133,7 @@ export default function Hero() {
       >
         <path
           d="M-60 370C80 250 150 580 390 450S615 -25 850 66S1110 180 1080 360S995 611 870 653S484 620 472 780"
-          stroke="#739884"
+          stroke="#718fbc"
           strokeWidth="1.2"
           strokeDasharray="1800"
         />
@@ -165,7 +175,7 @@ export default function Hero() {
           </p>
         </div>
         <span className="hero-disclosure">
-          The Emerald Loop · Editorial concept
+          The Sapphire Loop · Editorial concept
         </span>
       </div>
     </section>

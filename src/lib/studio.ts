@@ -20,12 +20,12 @@ export const studioPieces = [
 export const colourStories = [
   {
     id: "garden",
-    name: "Emerald garden",
-    note: "Deep greens. A little gold.",
-    colours: ["#236651", "#86a36b", "#dbc595"],
-    background: "#dce4d6",
-    ink: "#275642",
-    words: ["emerald", "green", "lime", "garden"],
+    name: "Sapphire tide",
+    note: "Deep blues. A little gold.",
+    colours: ["#224a80", "#80a3d1", "#dbc595"],
+    background: "#dce6f4",
+    ink: "#294670",
+    words: ["sapphire", "blue", "navy", "cobalt"],
   },
   {
     id: "pearl",

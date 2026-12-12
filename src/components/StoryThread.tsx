@@ -60,7 +60,7 @@ export default function StoryThread() {
           className="story-path"
           d="M590 -10C570 140 120 10 240 230S1100 150 960 440S420 470 610 760"
           fill="none"
-          stroke="#91a58b"
+          stroke="#829bc1"
           strokeWidth="1"
           strokeDasharray="1600"
         />

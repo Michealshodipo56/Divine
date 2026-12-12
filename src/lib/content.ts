@@ -210,7 +210,7 @@ export function productForSlug(slug: string) {
   );
 }
 export const palette = [
-  { id: "emerald", name: "Emerald", hex: "#327C68" },
+  { id: "emerald", name: "Sapphire", hex: "#2c5793" },
   { id: "pearl", name: "Pearl", hex: "#EEE3CF" },
   { id: "clay", name: "Clay", hex: "#C47759" },
   { id: "lilac", name: "Lilac", hex: "#B9A1C8" },
@@ -243,8 +243,8 @@ export const families: { name: string; colors: ColorId[]; text: string }[] = [
     text: "The last light of the day, captured in colour.",
   },
   {
-    name: "Emerald Garden",
+    name: "Sapphire & Pearl",
     colors: ["emerald", "pearl", "aubergine"],
-    text: "Deep green with a quiet, luminous contrast.",
+    text: "Deep blue with a quiet, luminous contrast.",
   },
 ];

@@ -6,7 +6,7 @@ export function BeadDefs({ id }: { id: string }) {
         <stop offset="0" stopColor="white" stopOpacity=".58" />
         <stop offset=".24" stopColor="white" stopOpacity=".08" />
         <stop offset=".65" stopColor="white" stopOpacity="0" />
-        <stop offset="1" stopColor="#142f28" stopOpacity=".45" />
+        <stop offset="1" stopColor="#172b45" stopOpacity=".45" />
       </radialGradient>
     </defs>
   );
@@ -39,7 +39,7 @@ export function Bead({
         opacity=".6"
         transform={`rotate(-30 ${x - r * 0.25} ${y - r * 0.35})`}
       />
-      <circle cx={x} cy={y} r={r * 0.1} fill="#142f28" opacity=".35" />
+      <circle cx={x} cy={y} r={r * 0.1} fill="#172b45" opacity=".35" />
     </g>
   );
 }
@@ -90,7 +90,7 @@ export function StrandArt({
       {type === "tie" ? (
         <path
           d="M265 105L250 70H310L295 105L325 360L280 410L235 360Z"
-          fill="#327c68"
+          fill="#2c5793"
           opacity=".2"
         />
       ) : (

@@ -26,7 +26,7 @@
   --paper: #f5f0e8;
   --ink: #332536;
   --muted: #6a6165;
-  --green: #327c68;
+  --accent-blue: #2c5793;
   --line: #d6cec5;
   --clay: #c47759;
   --display: Italiana, Georgia, serif;
@@ -122,11 +122,11 @@ p {
   max-width: 68ch;
 }
 ::selection {
-  background: #c9d6c0;
+  background: #c6d7ec;
   color: var(--ink);
 }
 :focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent-blue);
   outline-offset: 5px;
 }
 button:focus-visible {
@@ -206,8 +206,8 @@ button:focus-visible {
   color: var(--paper);
 }
 .button.primary:hover {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
 }
 .button.outline:hover {
   background: var(--ink);
@@ -278,7 +278,7 @@ button:focus-visible {
   background: #e7e4d9;
 }
 .sage {
-  background: #e3e8dc;
+  background: #e0e7f1;
 }
 .rose {
   background: #ecdedb;
@@ -322,7 +322,7 @@ button:focus-visible {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--accent-blue);
   margin-left: 3px;
 }
 .desktop-nav {
@@ -341,7 +341,7 @@ button:focus-visible {
   left: 0;
   right: 0;
   height: 1px;
-  background: var(--green);
+  background: var(--accent-blue);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.2s;
@@ -423,7 +423,7 @@ button:focus-visible {
   display: block;
 }
 .hero h1 em {
-  color: var(--green);
+  color: var(--accent-blue);
   font-size: 0.94em;
 }
 .hero-product-wrap {
@@ -437,10 +437,15 @@ button:focus-visible {
   position: relative;
   transform: rotate(-8deg);
 }
+.hero-bag-filter {
+  position: absolute;
+  pointer-events: none;
+}
 .hero-product img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(20px 35px 20px #20382a1a);
+  /* Only the editorial cutout is tinted; the catalogue photos stay true to life. */
+  filter: url(#hero-bag-sapphire) drop-shadow(20px 35px 20px #2737511a);
 }
 .product-whisper {
   position: absolute;
@@ -450,7 +455,7 @@ button:focus-visible {
   line-height: 1.8;
   letter-spacing: 0.12em;
   transform: rotate(8deg);
-  color: var(--green);
+  color: var(--accent-blue);
 }
 .hero-thread {
   position: absolute;
@@ -492,7 +497,7 @@ button:focus-visible {
 .vertical-line {
   height: 58px;
   width: 1px;
-  background: var(--green);
+  background: var(--accent-blue);
   position: relative;
 }
 .vertical-line:after {
@@ -502,7 +507,7 @@ button:focus-visible {
   position: absolute;
   bottom: 0;
   left: -2.5px;
-  background: var(--green);
+  background: var(--accent-blue);
   border-radius: 50%;
 }
 .hero-disclosure {
@@ -625,14 +630,14 @@ button:focus-visible {
 .suspension {
   height: 48px;
   position: relative;
-  border-top: 1px solid #7c9a89;
+  border-top: 1px solid #7796c4;
   display: flex;
   justify-content: center;
   gap: 35%;
 }
 .suspension span {
   width: 1px;
-  background: #a3a78d;
+  background: #8799b8;
   position: relative;
 }
 .suspension span:before {
@@ -694,12 +699,12 @@ button:focus-visible {
 .rail-progress {
   height: 1px;
   width: 30%;
-  background: #c3cbbb;
+  background: #bbc9dc;
   display: block;
 }
 .rail-progress > span {
   height: 1px;
-  background: var(--green);
+  background: var(--accent-blue);
   display: block;
   transition: width 0.25s;
 }
@@ -902,7 +907,7 @@ button:focus-visible {
   white-space: nowrap;
 }
 .piece-options button.active {
-  color: var(--green);
+  color: var(--accent-blue);
 }
 .piece-options button.active:after {
   content: "";
@@ -911,7 +916,7 @@ button:focus-visible {
   height: 2px;
   left: 0;
   right: 0;
-  background: var(--green);
+  background: var(--accent-blue);
 }
 .colour-palette {
   display: flex;
@@ -989,7 +994,7 @@ button:focus-visible {
   border-color: #a89f91;
 }
 .pattern-colours input:focus-visible + span {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent-blue);
   outline-offset: 2px;
 }
 .pattern-actions {
@@ -1070,7 +1075,7 @@ button:focus-visible {
   z-index: 2;
 }
 .craft-copy > .eyebrow {
-  color: #b8c8ab;
+  color: #b1c8e8;
   margin-bottom: 18px;
 }
 .craft-copy h3 {
@@ -1114,8 +1119,8 @@ button:focus-visible {
   color: var(--paper);
 }
 .chapter-nav button.active span {
-  background: #c1cba8;
-  box-shadow: 0 0 0 5px #c1cba81a;
+  background: #a9c5ea;
+  box-shadow: 0 0 0 5px #a9c5ea1a;
 }
 .craft-frame {
   position: relative;
@@ -1215,8 +1220,8 @@ button:focus-visible {
   min-height: 40px;
 }
 .family-options button.active {
-  border-color: var(--green);
-  background: #e8eade;
+  border-color: var(--accent-blue);
+  background: #e4eaf3;
 }
 .family-swatches {
   display: flex;
@@ -1357,7 +1362,7 @@ button:focus-visible {
   top: 12px;
   bottom: 24px;
   width: 1px;
-  background: #bac6b2;
+  background: #b1c4df;
 }
 .craft-steps li {
   display: flex;
@@ -1368,7 +1373,7 @@ button:focus-visible {
 .craft-steps .tiny-bead {
   margin-top: 9px;
   z-index: 1;
-  background: var(--green);
+  background: var(--accent-blue);
 }
 .craft-steps h3 {
   font-family: var(--sans);
@@ -1485,7 +1490,7 @@ button:focus-visible {
   font-size: 15px;
 }
 .page-intro h1 em {
-  color: var(--green);
+  color: var(--accent-blue);
 }
 .collection-intro {
   display: flex;
@@ -1503,7 +1508,7 @@ button:focus-visible {
   display: block;
   width: 160px;
   height: 80px;
-  border-bottom: 1px solid var(--green);
+  border-bottom: 1px solid var(--accent-blue);
   border-radius: 50%;
   position: relative;
   transform: rotate(-18deg);
@@ -1516,7 +1521,7 @@ button:focus-visible {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #b8ceb6, #327c68 80%);
+  background: radial-gradient(circle at 30% 25%, #b0c9ec, #2c5793 80%);
   bottom: -8px;
   left: 35px;
 }
@@ -1548,7 +1553,7 @@ button:focus-visible {
   min-height: 40px;
 }
 .category-filters button.active {
-  border-color: var(--green);
+  border-color: var(--accent-blue);
   color: var(--ink);
 }
 .catalogue-search {
@@ -1665,7 +1670,7 @@ button:focus-visible {
   display: block;
   width: 120px;
   height: 50px;
-  border-bottom: 1px solid var(--green);
+  border-bottom: 1px solid var(--accent-blue);
   border-radius: 50%;
   margin: 0 auto 35px;
 }
@@ -1695,7 +1700,7 @@ button:focus-visible {
   top: -40px;
   width: 35%;
   height: 400px;
-  border: 1px solid #8ba48c;
+  border: 1px solid #819dca;
   border-radius: 50%;
   transform: rotate(-30deg);
 }
@@ -1743,7 +1748,7 @@ button:focus-visible {
   padding: 17px 0;
 }
 .product-truth .tiny-bead {
-  background: var(--green);
+  background: var(--accent-blue);
 }
 .product-accordions {
   margin-top: 38px;
@@ -1857,7 +1862,7 @@ label > select {
 }
 .copy-status {
   font-size: 12px;
-  color: var(--green);
+  color: var(--accent-blue);
   margin-top: 10px;
 }
 .share-summary .fineprint {
@@ -2085,7 +2090,7 @@ label > select {
   width: 80px;
   height: 80px;
   border: 1px solid #d6cec5;
-  border-top-color: var(--green);
+  border-top-color: var(--accent-blue);
   border-radius: 50%;
   animation: turn 1.5s linear infinite;
 }
@@ -2568,7 +2573,7 @@ label > select {
     display: inline-block;
     width: 5px;
     height: 5px;
-    background: var(--green);
+    background: var(--accent-blue);
     border-radius: 50%;
     margin-right: 7px;
   }
@@ -3661,10 +3666,10 @@ html[data-motion="reduced"] .product-visual:hover img {
   gap: 10px;
   align-items: center;
   margin-top: 9px;
-  color: var(--green);
+  color: var(--accent-blue);
 }
 .business-delivery .tiny-bead {
-  background: var(--green);
+  background: var(--accent-blue);
 }
 .business-intro-copy {
   font: 30px/1.2 var(--display);
@@ -3705,10 +3710,10 @@ html[data-motion="reduced"] .product-visual:hover img {
   display: flex;
   gap: 10px;
   align-items: center;
-  color: var(--green);
+  color: var(--accent-blue);
 }
 .delivery-note .tiny-bead {
-  background: var(--green);
+  background: var(--accent-blue);
 }
 @media (min-width: 768px) and (max-width: 1099px) {
   .header-cta {
@@ -3874,7 +3879,7 @@ html[data-motion="reduced"] .product-visual:hover img {
   background: #eee8de;
 }
 .photo-thumbnails button.active {
-  border: 2px solid var(--green);
+  border: 2px solid var(--accent-blue);
   padding: 3px;
 }
 .photo-thumbnails img {
@@ -4096,7 +4101,7 @@ html[data-motion="reduced"] .product-visual:hover img {
   width: 65%;
   padding: 10px 10px 15px;
   background: #faf7f1;
-  box-shadow: 2px 13px 30px #2b39201a;
+  box-shadow: 2px 13px 30px #28374c1a;
   transform: rotate(-5deg);
   animation: studio-photo-in 0.5s ease both;
 }
@@ -4273,9 +4278,9 @@ html[data-motion="reduced"] .product-visual:hover img {
 }
 .studio-choices legend > span {
   font: 10px var(--sans);
-  color: var(--green);
+  color: var(--accent-blue);
   letter-spacing: 0.06em;
-  border-bottom: 1px solid var(--green);
+  border-bottom: 1px solid var(--accent-blue);
   padding-bottom: 5px;
 }
 .studio-piece-options {
@@ -4298,9 +4303,9 @@ html[data-motion="reduced"] .product-visual:hover img {
     border-color 0.25s;
 }
 .studio-piece-options button.active {
-  background: #e2e9df;
-  border-color: var(--green);
-  color: #20533e;
+  background: #e1e9f5;
+  border-color: var(--accent-blue);
+  color: #233f6b;
 }
 .studio-choice-dot {
   width: 4px;
@@ -4456,7 +4461,7 @@ html[data-motion="reduced"] .product-visual:hover img {
   display: flex;
   justify-content: center;
   width: 100%;
-  background: var(--green);
+  background: var(--accent-blue);
   color: #fff;
   font-size: 12px;
   margin: 14px 0 12px;
@@ -4482,7 +4487,7 @@ html[data-motion="reduced"] .product-visual:hover img {
 .studio-guide article > span {
   font-size: 9px;
   letter-spacing: 0.12em;
-  color: var(--green);
+  color: var(--accent-blue);
 }
 .studio-guide h2 {
   font-size: 32px;
@@ -5197,7 +5202,7 @@ html[data-motion="reduced"] .studio-board {
   line-height: 1.05;
 }
 .catalogue-header h1 em {
-  color: var(--green);
+  color: var(--accent-blue);
 }
 .catalogue-header > p {
   font-size: 13px;

@@ -144,9 +144,9 @@ export function FinalInvitation() {
       >
         <path
           d="M-50 320C100 100 300 550 500 380S600 -40 900 80S1100 450 1250 250"
-          stroke="#82a28d"
+          stroke="#7898c5"
         />
-        <circle cx="510" cy="370" r="11" fill="#327c68" />
+        <circle cx="510" cy="370" r="11" fill="#2c5793" />
         <circle cx="100" cy="264" r="8" fill="#c47759" />
       </svg>
     </section>
