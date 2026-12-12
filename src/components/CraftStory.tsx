@@ -213,16 +213,6 @@ export default function CraftStory() {
           <CraftFrame stage={active} id="craft-static" />
         </div>
       </div>
-      <div className="craft-mobile">
-        {chapters.map((c, i) => (
-          <article key={c.title}>
-            <CraftFrame stage={i} id={`craft-mobile-${i}`} />
-            <p className="eyebrow">{c.title}</p>
-            <h3>{c.short}</h3>
-            <p>{c.text}</p>
-          </article>
-        ))}
-      </div>
     </section>
   );
 }

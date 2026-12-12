@@ -1163,9 +1163,6 @@ button:focus-visible {
   opacity: 0;
   clip-path: inset(100% 0 0 0);
 }
-.craft-mobile {
-  display: none;
-}
 .construction-bead {
   will-change: transform;
 }
@@ -2429,38 +2426,44 @@ label > select {
     margin-top: 20px;
   }
   .craft-desktop {
-    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    max-width: 600px;
+    margin-inline: auto;
   }
-  .craft-mobile {
+  .craft-desktop .static-craft-frame {
+    grid-row: 1;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  .craft-copy {
+    border-top: 1px solid #5c4c5f;
+    padding-top: 20px;
+  }
+  .craft-copy > .eyebrow {
+    margin-bottom: 10px;
+  }
+  .craft-copy h3 {
+    font-size: clamp(27px, 5vw, 34px);
+    margin-bottom: 10px;
+  }
+  .craft-copy .chapter-nav {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 30px;
-    margin-top: 35px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    margin-top: 14px;
   }
-  .craft-mobile article > .eyebrow {
-    font-size: 10px;
-    color: #bbc9b2;
-    margin: 15px 0 10px;
+  .craft-copy .chapter-nav button {
+    min-height: 44px;
+    padding-inline: 5px;
   }
-  .craft-mobile h3 {
-    font-size: 30px;
-    margin-bottom: 15px;
+  .craft-copy .chapter-nav button span {
+    flex: 0 0 5px;
   }
-  .craft-mobile article > p:last-child {
-    font-size: 13px;
-    color: #c9bec9;
-  }
-  .craft-mobile .craft-frame {
-    border-bottom: 1px solid #5c4c5f;
-  }
-  .craft-mobile .craft-frame-label {
-    font-size: 6px;
-  }
-  .craft-mobile .finished-bag {
-    inset: 0 5%;
-  }
-  .craft-mobile .finished-bag img {
-    padding: 0 9% 4%;
+  .craft-copy > .fineprint {
+    margin-top: 14px;
+    max-width: 55ch;
   }
   .pattern-wall {
     padding-top: 100px;
@@ -2813,28 +2816,6 @@ label > select {
   }
   .craft-header > .eyebrow {
     font-size: 10px;
-  }
-  .craft-mobile {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .craft-mobile .craft-frame {
-    max-width: 480px;
-    margin: auto;
-    aspect-ratio: 700/400;
-  }
-  .craft-mobile .craft-frame-label {
-    font-size: 7px;
-  }
-  .craft-mobile article > .eyebrow {
-    margin-top: 20px;
-  }
-  .craft-mobile h3 {
-    font-size: 31px;
-  }
-  .craft-mobile article > p:last-child {
-    font-size: 13px;
-    max-width: 52ch;
   }
   .pattern-wall {
     grid-template-columns: 1fr;
@@ -3836,13 +3817,6 @@ html[data-motion="reduced"] .product-visual:hover img {
   object-fit: cover;
   padding: 0;
   filter: none;
-}
-.craft-mobile .finished-bag {
-  inset: 4% 24% 7%;
-}
-.craft-mobile .finished-bag img {
-  padding: 0;
-  object-fit: cover;
 }
 .load-more-gallery {
   text-align: center;
@@ -5317,13 +5291,11 @@ html[data-motion="reduced"] .studio-board {
     width: clamp(260px, min(29vw, calc((100svh - 320px) * 1.28)), 410px);
   }
 }
-.finished-bag,
-.craft-mobile .finished-bag {
+.finished-bag {
   inset: 6% 16% 7%;
   border-radius: 6px;
 }
-.finished-bag img,
-.craft-mobile .finished-bag img {
+.finished-bag img {
   object-fit: contain;
   padding: 0;
 }
