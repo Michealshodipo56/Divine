@@ -1,8 +1,8 @@
 "use client";
-import { useRef, useState, type CSSProperties } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ChevronLeft, ChevronRight, Mail, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   colourStories,
   studioBrief,
@@ -10,308 +10,122 @@ import {
   studioOccasions,
   studioPieces,
   studioSuggestions,
-  type ColourStory,
 } from "@/lib/studio";
+import { siteConfig } from "@/lib/content";
 import { homePhotoIds } from "@/lib/home";
-import { ShareSummary } from "./Inquiry";
+import { whatsappLink } from "@/lib/pattern";
+import styles from "./Playground.module.css";
 
 export default function Playground({ compact = false }: { compact?: boolean }) {
-  const [piece, setPiece] = useState<(typeof studioPieces)[number]>(
-    studioPieces[0],
-  );
-  const [story, setStory] = useState<ColourStory>(colourStories[0]);
+  const [category, setCategory] = useState<string>(studioPieces[0].category);
+  const [storyId, setStoryId] = useState<string>(colourStories[0].id);
   const [reference, setReference] = useState(0);
-  const [occasion, setOccasion] = useState<string>(studioOccasions[0]);
+  const [occasion, setOccasion] = useState("");
   const [notes, setNotes] = useState("");
-  const dialog = useRef<HTMLDialogElement>(null);
-  const suggestions = studioSuggestions(
-    piece.category,
-    story,
-    compact ? homePhotoIds : [],
-  );
-  const selected = suggestions[reference] ?? suggestions[0];
-  const product = selected.product;
-  const summary = studioBrief(product, story, occasion, notes);
-  const mood = {
-    "--studio-paper": story.background,
-    "--studio-ink": story.ink,
-    "--studio-accent": story.colours[0],
-  } as CSSProperties;
+  const piece = studioPieces.find((item) => item.category === category) ?? studioPieces[0];
+  const story = colourStories.find((item) => item.id === storyId) ?? colourStories[0];
+  const suggestions = studioSuggestions(piece.category, story, compact ? homePhotoIds : []);
+  const { product } = suggestions[reference] ?? suggestions[0];
+  const summary = studioBrief(product, story, occasion || "Not specified", notes);
+  const whatsapp = whatsappLink(siteConfig.whatsapp, summary);
+  const headingId = compact ? "home-studio-title" : "studio-title";
 
   return (
-    <div className="style-studio" id="bead-table" style={mood}>
-      <div className="studio-intro">
+    <section id="bead-table" aria-labelledby={headingId} className={styles.studio}>
+      <header className={styles.intro}>
         <div>
           <p className="eyebrow">THE DESIGN STUDIO</p>
-          <h2>
-            Your occasion.
-            <br />
-            <em>Your kind of beautiful.</em>
-          </h2>
+          <h2 id={headingId}>Make it <em>yours.</em></h2>
         </div>
-        <div className="studio-intro-copy">
-          <p>
-            A bag for a big day. A gift that feels personal.
-            <br />
-            Let’s find the little details that make it yours.
-          </p>
-          {compact && (
-            <Link className="text-link" href="/playground/">
-              Spend a moment in the studio
-            </Link>
-          )}
-        </div>
-      </div>
-      <div className="studio-desk">
-        <div className="studio-board">
-          <div className="studio-board-heading">
-            <span className="eyebrow">YOUR INSPIRATION BOARD</span>
-            <span className="studio-board-label">
-              Photo + palette + your idea
-            </span>
+        <p>Start with a piece you love, then tell the maker what you have in mind.</p>
+      </header>
+
+      <div className={styles.desk}>
+        <div className={styles.options}>
+          <div className={styles.pair}>
+            <label className={styles.field}>
+              Piece
+              <select value={category} onChange={(event) => {
+                setCategory(event.target.value);
+                setReference(0);
+              }}>
+                {studioPieces.map((item) => (
+                  <option key={item.category} value={item.category}>{item.label}</option>
+                ))}
+              </select>
+            </label>
+            <label className={styles.field}>
+              Colour palette
+              <select value={storyId} onChange={(event) => {
+                setStoryId(event.target.value);
+                setReference(0);
+              }}>
+                {colourStories.map((item) => (
+                  <option key={item.id} value={item.id}>{item.name}</option>
+                ))}
+              </select>
+            </label>
           </div>
-          <div className="studio-composition">
-            <div className="studio-orbit" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            <span className="studio-board-word" aria-hidden="true">
-              {story.id === "garden"
-                ? "bloom."
-                : story.id === "pearl"
-                  ? "glow."
-                  : story.id === "berry"
-                    ? "blush."
-                    : "bold."}
+          <p className={styles.palette}>
+            <span aria-hidden="true" className={styles.beads}>
+              {story.colours.map((colour) => <i key={colour} style={{ backgroundColor: colour }} />)}
             </span>
-            <div className="studio-photo-paper" key={product.id}>
-              <div className="studio-photo">
-                <Image
-                  src={product.image}
-                  alt={product.imageAlt}
-                  fill
-                  sizes="(max-width: 767px) 70vw, 34vw"
-                />
-              </div>
-              <div className="studio-photo-caption">
-                <span>FROM THE BEADIVINE GALLERY</span>
-                <strong>{product.name}</strong>
-                <Link
-                  href={`/products/${product.slug}/`}
-                  aria-label={`See details of ${product.name}`}
-                >
-                  <span>View</span>
-                </Link>
-              </div>
+            {story.note}
+          </p>
+        </div>
+
+        <figure className={styles.reference}>
+          <div className={styles.photo}>
+            <Image key={product.id} src={product.image} alt={product.imageAlt} fill
+              sizes="(max-width: 720px) 92vw, (max-width: 1200px) 45vw, 520px" />
+          </div>
+          <figcaption className={styles.caption}>
+            <div>
+              <p className="eyebrow">GALLERY INSPIRATION</p>
+              <Link className={styles.photoLink} href={`/products/${product.slug}/`}>
+                {product.name} <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
             </div>
-            <div className="studio-palette-card" key={story.id}>
-              <span className="eyebrow">THE COLOUR STORY</span>
-              <div className="studio-palette-strips" aria-hidden="true">
-                {story.colours.map((colour) => (
-                  <span key={colour} style={{ background: colour }} />
+            {suggestions.length > 1 && (
+              <div className={styles.thumbs} role="group" aria-label="Gallery references">
+                {suggestions.map(({ product: option }, index) => (
+                  <button key={option.id} type="button" aria-pressed={reference === index}
+                    aria-label={`Use ${option.name} as reference`} onClick={() => setReference(index)}>
+                    <Image src={option.thumbnail} alt="" width={44} height={44} />
+                  </button>
                 ))}
               </div>
-              <span>{story.name}</span>
-              <small>{story.note}</small>
-            </div>
-          </div>
-          <div className="studio-reference-tray">
-            <div>
-              <span className="eyebrow">FIND YOUR STARTING POINT</span>
-              <p>Choose a photo to guide the maker.</p>
-            </div>
-            <div
-              className="studio-reference-photos"
-              role="group"
-              aria-label="Choose a gallery inspiration"
-            >
-              {suggestions.map(({ product: p }, index) => (
-                <button
-                  key={p.id}
-                  className={reference === index ? "active" : ""}
-                  onClick={() => setReference(index)}
-                  aria-label={`Use ${p.name} as inspiration`}
-                  aria-pressed={reference === index}
-                >
-                  <Image src={p.thumbnail} alt="" width={64} height={74} />
-                  {reference === index && (
-                    <span>
-                      <Check size={11} />
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-            <div className="studio-reference-arrows">
-              <button
-                className="icon-button"
-                aria-label="Previous inspiration"
-                onClick={() =>
-                  setReference(
-                    (reference + suggestions.length - 1) % suggestions.length,
-                  )
-                }
-              >
-                <ChevronLeft size={17} />
-              </button>
-              <button
-                className="icon-button"
-                aria-label="Next inspiration"
-                onClick={() =>
-                  setReference((reference + 1) % suggestions.length)
-                }
-              >
-                <ChevronRight size={17} />
-              </button>
-            </div>
-          </div>
-          <p className="studio-photo-note" role="status">
-            {selected.colourMatch
-              ? "A gallery piece with colours in this story."
-              : "A shape to start with. Ask the maker about your chosen colours."}{" "}
-            Photos show existing designs; your colour story is a direction to
-            discuss.
-          </p>
-        </div>
-        <div className="studio-choices">
-          <fieldset>
-            <legend>
-              <span>01</span> What are you dreaming of?
-            </legend>
-            <div className="studio-piece-options">
-              {studioPieces.map((p) => (
-                <button
-                  key={p.category}
-                  aria-pressed={piece.category === p.category}
-                  className={piece.category === p.category ? "active" : ""}
-                  onClick={() => {
-                    setPiece(p);
-                    setReference(0);
-                  }}
-                >
-                  {p.name}
-                  {piece.category === p.category ? (
-                    <Check size={14} />
-                  ) : (
-                    <span className="studio-choice-dot" />
-                  )}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>
-              <span>02</span> Set the feeling.
-            </legend>
-            <div className="studio-story-options">
-              {colourStories.map((s) => (
-                <button
-                  key={s.id}
-                  aria-pressed={story.id === s.id}
-                  className={story.id === s.id ? "active" : ""}
-                  onClick={() => {
-                    setStory(s);
-                    setReference(0);
-                  }}
-                >
-                  <span className="studio-story-dots" aria-hidden="true">
-                    {s.colours.map((c) => (
-                      <i key={c} style={{ background: c }} />
-                    ))}
-                  </span>
-                  <span>{s.name}</span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="studio-occasion">
-            <legend>
-              <span>03</span> Make it personal.
-            </legend>
-            <label
-              htmlFor={
-                compact ? "home-studio-occasion" : "full-studio-occasion"
-              }
-            >
-              What’s the occasion?
-            </label>
-            <select
-              id={compact ? "home-studio-occasion" : "full-studio-occasion"}
-              value={occasion}
-              onChange={(e) => setOccasion(e.target.value)}
-            >
-              {studioOccasions.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
+            )}
+          </figcaption>
+        </figure>
+
+        <div className={styles.details}>
+          <label className={styles.field}>
+            <span>Occasion <small>(optional)</small></span>
+            <select value={occasion} onChange={(event) => setOccasion(event.target.value)}>
+              <option value="">Choose an occasion</option>
+              {studioOccasions.map((item) => <option key={item}>{item}</option>)}
             </select>
-          </fieldset>
-          <div className="studio-next">
-            <button
-              className="button primary"
-              onClick={() => dialog.current?.showModal()}
-            >
-              Build my request
-              <span className="tiny-bead" />
-            </button>
-            <p>Inspiration → your brief → the maker’s advice.</p>
+          </label>
+          <label className={styles.field}>
+            <span>Anything else? <small>(optional)</small></span>
+            <textarea rows={3} maxLength={500} value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+              placeholder="Outfit colours, a size, or when you need it…" />
+          </label>
+          <div className={styles.actions}>
+            <Link className="button primary" href={studioContactLink(product, summary)}>
+              Continue by email <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+            {whatsapp && (
+              <a className={styles.whatsapp} href={whatsapp} target="_blank" rel="noreferrer">
+                Ask on WhatsApp
+              </a>
+            )}
           </div>
+          <p className={styles.help}>Your photo reference and notes are included. Review the message before sending.</p>
         </div>
       </div>
-      <dialog
-        ref={dialog}
-        className="studio-request-dialog"
-        aria-label="Your design request"
-      >
-        <button
-          className="dialog-close icon-button"
-          aria-label="Close design request"
-          onClick={() => dialog.current?.close()}
-        >
-          <X size={20} />
-        </button>
-        <p className="eyebrow">LET’S MAKE IT PERSONAL</p>
-        <h3>
-          A little idea.
-          <br />
-          <em>A beautiful beginning.</em>
-        </h3>
-        <div className="studio-request-reference">
-          <Image src={product.thumbnail} alt="" width={65} height={75} />
-          <div>
-            <strong>
-              {piece.label} · {story.name}
-            </strong>
-            <p>
-              {occasion} · {product.id}
-            </p>
-          </div>
-        </div>
-        <label className="studio-notes">
-          What would make this yours? <span>(optional)</span>
-          <textarea
-            rows={3}
-            maxLength={500}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="Your outfit colours, preferred size, date needed, or a detail you love…"
-          />
-        </label>
-        <ShareSummary
-          summary={summary}
-          id={compact ? "home-studio-summary" : "full-studio-summary"}
-        />
-        <Link
-          className="button studio-email"
-          href={studioContactLink(product, summary)}
-        >
-          <Mail size={16} /> Continue by email
-        </Link>
-        <p className="fineprint">
-          Your choices and photo reference will be added to the email form. You
-          can review everything before sending.
-        </p>
-      </dialog>
-    </div>
+    </section>
   );
 }
