@@ -37,3 +37,7 @@ The original transparent emerald bag asset remains in the animated hero as an ed
 - Lucide icons; ISC license. [Source and licence](https://github.com/lucide-icons/lucide).
 
 Font licences are included in `public/fonts/`. Photos, fonts and scripts are self-hosted; the browsing experience does not rely on external image CDNs.
+
+## Artistry campaign assets (December 26, 2026)
+
+The Artistry homepage has independent generated photographic concept assets (stage, transparent product cutouts, craft macro and sketchbook still life). These are editorial design studies, not photographs of the actual maker's stock or work process. The reference screenshot is not used as a source image. The catalogue (including its 237 supplied files and existing credits) is unchanged. The collection selectors also expose three original portfolio photographs per collection, linking to their existing product pages. The craft interaction is labeled as an illustrated demonstration, not a recorded film.

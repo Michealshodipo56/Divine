@@ -7,10 +7,10 @@ import "./artistry.css";
 const socialTitle = "Beadivine | Handmade Beaded Bags & Accessories";
 const socialDescription = "Explore handmade beaded bags, necklaces, men’s neck beads, waist beads, ties and bangles from Beadivine.";
 const socialImage = {
-  url: "/images/artistry/hero.webp",
-  width: 659,
-  height: 295,
-  type: "image/webp",
+  url: "/social-preview.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
   alt: "Beadivine campaign featuring burgundy and pearl beadwork.",
 };
 

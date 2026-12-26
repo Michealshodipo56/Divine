@@ -15,7 +15,6 @@ export default function Catalogue({ category }: { category?: Category }) {
   const [search, setSearch] = useState(""),
     [filter, setFilter] = useState<Category | "all">(category ?? "all"),
     [sort, setSort] = useState("curated");
-  const [limit, setLimit] = useState(24);
   const visible = filterCatalogue(products, filter, search, sort);
   return (
     <div className="catalogue">
@@ -35,7 +34,6 @@ export default function Catalogue({ category }: { category?: Category }) {
               aria-pressed={filter === slug}
               className={filter === slug ? "active" : ""}
               onClick={() => {
-                setLimit(24);
                 setFilter(slug as Category | "all");
               }}
             >
@@ -52,7 +50,6 @@ export default function Catalogue({ category }: { category?: Category }) {
               placeholder="Search name, colour or ID"
               value={search}
               onChange={(e) => {
-                setLimit(24);
                 setSearch(e.target.value);
               }}
             />
@@ -81,7 +78,7 @@ export default function Catalogue({ category }: { category?: Category }) {
       </div>
       {visible.length ? (
         <div className="product-grid">
-          {visible.slice(0, limit).map((p) => (
+          {visible.map((p) => (
             <article className="product-card" key={p.id}>
               <Link
                 href={`/products/${p.slug}/`}
@@ -133,7 +130,6 @@ export default function Catalogue({ category }: { category?: Category }) {
           </button>
         </div>
       )}
-      {visible.length > limit && <button className="button outline more-pieces" onClick={() => setLimit(limit + 24)}>Show more pieces ({visible.length - limit} remaining)</button>}
       <p className="catalogue-notice">{siteConfig.catalogueNotice}</p>
     </div>
   );
