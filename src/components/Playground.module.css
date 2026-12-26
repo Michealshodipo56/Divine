@@ -138,12 +138,12 @@
 .paletteHeading strong{font-family:var(--display);font-size:26px;line-height:1.1;font-weight:400;color:var(--ink)}
 .colourWall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:16px}
 .colourWall button{min-width:0;min-height:87px;border:1px solid var(--line);padding:9px 4px 7px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;font-size:10px;line-height:1.2;transition:background .22s,transform .22s}
-.colourWall button[aria-pressed=true]{background:#dce6ad;border-color:#315e43}
-.colourWall button:hover{transform:translateY(-3px);border-color:#315e43}
+.colourWall button[aria-pressed=true]{background:var(--powder);border-color:var(--ink)}
+.colourWall button:hover{transform:translateY(-3px);border-color:var(--ink)}
 .beadStack{display:flex;justify-content:center;isolation:isolate}
 .beadStack i{width:24px;height:24px;border-radius:50%;margin-inline:-3px;box-shadow:inset -3px -4px 5px #071d2340,inset 2px 2px 5px #ffffff90,0 3px 4px #162a2029;position:relative}
 .beadStack i:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#ffffff8c;top:5px;left:5px}
-.photo{background:#e0e5d3;overflow:hidden}
+.photo{background:var(--powder);overflow:hidden}
 .photo img{animation:photoSettle .45s ease-out both}
 @keyframes photoSettle{from{transform:scale(1.035)}to{transform:none}}
 @media(max-width:767px){.paletteHeading strong{font-size:21px}.colourWall{gap:4px}.colourWall button{padding:6px 2px;min-height:77px;font-size:9px}.beadStack i{width:19px;height:19px;margin-inline:-2px}}

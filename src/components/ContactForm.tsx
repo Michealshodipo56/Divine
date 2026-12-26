@@ -11,8 +11,14 @@ export default function ContactForm({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending || !available) return;
+    if (pending) return;
     const form = event.currentTarget;
+    if (!available) {
+      const fields = new FormData(form);
+      const body = [fields.get("message"), "", fields.get("name"), fields.get("email")].filter(Boolean).join("\n");
+      window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(String(fields.get("topic")))}&body=${encodeURIComponent(body)}`;
+      return;
+    }
     setPending(true);
     setFeedback(null);
     try {
@@ -23,7 +29,7 @@ export default function ContactForm({
       });
       const result = await response.json();
       if (!response.ok || result.sent !== true) {
-        setFeedback({ text: result.error || "We couldn’t send your request. Please try again.", error: true });
+        setFeedback({ text: result.error || "We couldnâ€™t send your request. Please try again.", error: true });
       } else {
         form.reset();
         const message = form.elements.namedItem("message");
@@ -31,7 +37,7 @@ export default function ContactForm({
         setFeedback({ text: "Your request was sent to Beadivine. The maker can reply to the email address you entered.", error: false });
       }
     } catch {
-      setFeedback({ text: "We couldn’t confirm your request was sent. Please try again or contact us on WhatsApp.", error: true });
+      setFeedback({ text: "We couldnâ€™t confirm your request was sent. Please try again or contact us on WhatsApp.", error: true });
     } finally {
       setPending(false);
     }
@@ -54,16 +60,13 @@ export default function ContactForm({
       </label>
       <label>Tell us more
         <textarea name="message" required minLength={5} maxLength={1500} rows={5}
-          defaultValue={initialMessage} placeholder="Describe the piece, colours, size, or occasion you have in mind…" />
+          defaultValue={initialMessage} placeholder="Describe the piece, colours, size, or occasion you have in mindâ€¦" />
       </label>
       <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
-      {available ? (
-        <button type="submit" className="button primary" disabled={pending}>
-          {pending ? "Sending…" : "Send request"} <span className="tiny-bead" />
-        </button>
-      ) : (
-        <p className="fineprint">The form isn’t sending email yet. <a href={`mailto:${siteConfig.email}`}>Email the maker directly</a> or use WhatsApp.</p>
-      )}
+      <button type="submit" className="button primary" disabled={pending}>
+        {pending ? "Sending…" : available ? "Send request" : "Open email draft"} <span className="tiny-bead" />
+      </button>
+      {!available && <p className="fineprint">Review and send the prepared message in your email app.</p>}
       {feedback && <p role={feedback.error ? "alert" : "status"}>{feedback.text}</p>}
       <p className="fineprint">This is an inquiry, not an order. Beadivine will confirm pricing, availability and timing.</p>
     </form>

@@ -142,7 +142,7 @@ export default async function Product({
       {related.length > 0 && (
         <section className="related-products section-space">
           <p className="eyebrow">ON THE SAME THREAD</p>
-          <h2>A little more to love.</h2>
+          <h2>From the same collection.</h2>
           <div className="related-grid">
             {related.map((p) => (
               <article key={p.id}>

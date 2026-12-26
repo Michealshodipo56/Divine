@@ -18,7 +18,7 @@ import styles from "./Playground.module.css";
 
 export default function Playground({ compact = false }: { compact?: boolean }) {
   const [category, setCategory] = useState<string>(studioPieces[0].category);
-  const [storyId, setStoryId] = useState<string>("emerald");
+  const [storyId, setStoryId] = useState<string>(colourStories[0].id);
   const [reference, setReference] = useState(0);
   const [occasion, setOccasion] = useState("");
   const [notes, setNotes] = useState("");
@@ -35,7 +35,7 @@ export default function Playground({ compact = false }: { compact?: boolean }) {
       <header className={styles.intro}>
         <div>
           <p className="eyebrow">{compact ? "YOUR DESIGN BRIEF" : "THE DESIGN STUDIO"}</p>
-          <h2 id={headingId}>{compact ? <>Choose a <em>direction.</em></> : <>Make it <em>yours.</em></>}</h2>
+          <h2 id={headingId}>{compact ? <>Choose a <em>direction.</em></> : <>Your design <em>brief.</em></>}</h2>
         </div>
         <p>Start with a piece you love, then tell the maker what you have in mind.</p>
       </header>
@@ -45,7 +45,7 @@ export default function Playground({ compact = false }: { compact?: boolean }) {
           <div className={styles.pair}>
             <label className={styles.field}>
               Piece
-              <select value={category} onChange={(event) => {
+              <select aria-label="Piece" value={category} onChange={(event) => {
                 setCategory(event.target.value);
                 setReference(0);
               }}>

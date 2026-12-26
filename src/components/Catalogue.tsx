@@ -15,6 +15,7 @@ export default function Catalogue({ category }: { category?: Category }) {
   const [search, setSearch] = useState(""),
     [filter, setFilter] = useState<Category | "all">(category ?? "all"),
     [sort, setSort] = useState("curated");
+  const [limit, setLimit] = useState(24);
   const visible = filterCatalogue(products, filter, search, sort);
   return (
     <div className="catalogue">
@@ -34,6 +35,7 @@ export default function Catalogue({ category }: { category?: Category }) {
               aria-pressed={filter === slug}
               className={filter === slug ? "active" : ""}
               onClick={() => {
+                setLimit(24);
                 setFilter(slug as Category | "all");
               }}
             >
@@ -47,9 +49,10 @@ export default function Catalogue({ category }: { category?: Category }) {
             <span className="sr-only">Search creations</span>
             <input
               type="search"
-              placeholder="Find your lovely…"
+              placeholder="Search name, colour or ID"
               value={search}
               onChange={(e) => {
+                setLimit(24);
                 setSearch(e.target.value);
               }}
             />
@@ -71,14 +74,14 @@ export default function Catalogue({ category }: { category?: Category }) {
       </div>
       <div className="catalogue-meta">
         <p className="small-text" role="status">
-          Showing {visible.length} gallery{" "}
+          {visible.length} matching gallery{" "}
           {visible.length === 1 ? "entry" : "entries"}
         </p>
-        <p className="small-text">Made to inspire a conversation.</p>
+
       </div>
       {visible.length ? (
         <div className="product-grid">
-          {visible.map((p) => (
+          {visible.slice(0, limit).map((p) => (
             <article className="product-card" key={p.id}>
               <Link
                 href={`/products/${p.slug}/`}
@@ -88,7 +91,7 @@ export default function Catalogue({ category }: { category?: Category }) {
               </Link>
               <div className="product-card-heading">
                 <div>
-                  <p className="eyebrow">
+                  <p className="eyebrow">{p.id} · {" "}
                     {collections.find((c) => c.slug === p.category)?.short}
                   </p>
                   <h2>
@@ -103,7 +106,7 @@ export default function Catalogue({ category }: { category?: Category }) {
                   +
                 </Link>
               </div>
-              <p>{p.description}</p>
+
               <div className="product-card-actions">
                 <InquiryButton
                   product={p}
@@ -130,6 +133,7 @@ export default function Catalogue({ category }: { category?: Category }) {
           </button>
         </div>
       )}
+      {visible.length > limit && <button className="button outline more-pieces" onClick={() => setLimit(limit + 24)}>Show more pieces ({visible.length - limit} remaining)</button>}
       <p className="catalogue-notice">{siteConfig.catalogueNotice}</p>
     </div>
   );

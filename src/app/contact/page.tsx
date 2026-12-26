@@ -42,9 +42,7 @@ export default async function Contact({
         <div className="contact-choices">
           <p className="eyebrow">CONTACT THE MAKER</p>
           <h2>
-            Find your
-            <br />
-            next <em>possibility.</em>
+            Talk to <em>Beadivine.</em>
           </h2>
           {whatsapp && (
             <a
@@ -113,8 +111,7 @@ export default async function Contact({
           gallery. Every gallery entry has a reference number to help you
           discuss the piece with the maker. Original image credits are retained
           where present, including one supplied tutorial reference. The design
-          studio helps you prepare a personal brief; the assembly sequence is
-          illustrative.
+          studio helps you prepare a personal brief.
         </p>
         <p>
           Ask Beadivine to confirm materials, sizing, availability, prices and

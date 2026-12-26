@@ -2,21 +2,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+
 import MotionControl from "./MotionControl";
 import { siteConfig } from "@/lib/content";
 const nav = [
   ["Collections", "/collections/"],
-  ["Design Studio", "/playground/"],
-  ["Our Craft", "/craft/"],
+  ["Craft", "/craft/"],
+  ["Design studio", "/playground/"],
   ["Contact", "/contact/"],
 ];
 export function Brand() {
   return (
     <span className="brand-word">
-      {siteConfig.wordmark}
-      <span className="brand-dot" />
-      <small>{siteConfig.descriptor}</small>
+      {siteConfig.name}
     </span>
   );
 }
@@ -74,9 +72,6 @@ export function Header() {
           </Link>
         ))}
       </nav>
-      <Link className="header-cta" href="/collections/">
-        Explore Creations <span className="tiny-bead" />
-      </Link>
       <button
         ref={button}
         className="menu-toggle icon-button"
@@ -85,7 +80,7 @@ export function Header() {
         aria-controls="mobile-menu"
         onClick={() => setOpen(!open)}
       >
-        {open ? <X /> : <Menu />}
+        {open ? "Close" : "Menu"}
       </button>
       {open && (
         <nav
@@ -94,7 +89,7 @@ export function Header() {
           className="mobile-nav"
           aria-label="Mobile navigation"
         >
-          <p className="eyebrow">FOLLOW YOUR THREAD</p>
+
           <Link href="/" onClick={() => setOpen(false)}>
             Home
           </Link>
@@ -103,39 +98,15 @@ export function Header() {
               {name}
             </Link>
           ))}
-          <p>Little pieces. Extraordinary creations.</p>
+
         </nav>
       )}
     </header>
   );
 }
 export function Footer() {
-  return (
-    <footer className="footer">
-      <div className="footer-top">
-        <div className="bv-footer-intro">
-          <span className="bv-kicker">BEADIVINE · HANDCRAFTED ELEGANCE</span>
-          <p>A little detail makes<br/>all the difference.</p>
-          <Link href="/contact/" className="bv-text-action">Make an inquiry <span aria-hidden="true">↗</span></Link>
-        </div>
-        <nav aria-label="Footer navigation">
-          {nav.map(([n,u]) => <Link href={u} key={u}>{n}</Link>)}
-          <a href={`https://wa.me/${siteConfig.whatsapp}`}>WhatsApp ↗</a>
-          <span>Nationwide delivery</span>
-        </nav>
-      </div>
-      <div className="bv-footer-signature" aria-hidden="true">
-        <div>{"beadivine".split("").map((letter,index)=><span key={index} style={{"--letter":index} as React.CSSProperties}>{letter}</span>)}</div>
-        <svg viewBox="0 0 100 100"><defs><radialGradient id="bv-footer-gem" cx="26%" cy="22%" r="77%"><stop stopColor="#f8fbd8"/><stop offset=".45" stopColor="#b5d18d"/><stop offset="1" stopColor="#46765b"/></radialGradient></defs><circle cx="50" cy="50" r="42" stroke="#b5d18d" strokeWidth="1" fill="none"/>{Array.from({length:19},(_,i)=><circle key={i} cx={50+42*Math.cos(i*Math.PI*2/19)} cy={50+42*Math.sin(i*Math.PI*2/19)} r={3.5} fill="url(#bv-footer-gem)"/>)}</svg>
-      </div>
-      <div className="footer-bottom">
-        <MotionControl />
-        <span>
-          © {new Date().getFullYear()} {siteConfig.name} · From a single bead.
-        </span>
-        <span>Made by hand. Imagined by you.</span>
-        <Link href="/contact/#about-this-showroom">About this showroom</Link>
-      </div>
-    </footer>
-  );
+  return <footer className="open-footer">
+    <div><Link href="/" className="brand-word">Beadivine</Link><p>Handcrafted Elegance</p></div>
+    <nav aria-label="Footer navigation"><Link href="/contact/">Contact ↗</Link><a href={`https://wa.me/${siteConfig.whatsapp}`}>WhatsApp ↗</a><MotionControl /></nav>
+  </footer>;
 }

@@ -20,11 +20,9 @@ export function ProductVisual({
         sizes="(max-width: 700px) 92vw, (max-width: 1200px) 45vw, 32vw"
         priority={priority}
       />
-      <span className="asset-label">
-        {product.source === "reference"
-          ? "REFERENCE STUDY"
-          : "FROM THE GALLERY"}
-      </span>
+      {product.source === "reference" && <span className="asset-label">
+        Reference study
+      </span>}
     </div>
   );
 }

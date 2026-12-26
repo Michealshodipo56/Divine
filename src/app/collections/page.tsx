@@ -9,11 +9,11 @@ export default function Collections() {
         <div>
           <p className="eyebrow">THE BEADIVINE SHOWROOM</p>
           <h1>
-            Every little <em>possibility.</em>
+            The collection <em>index.</em>
           </h1>
         </div>
         <p>
-          {photoCount} photographs. Many ways to make it yours.
+          {photoCount} photographs. Explore by piece, colour or reference.
           <br />
           {siteConfig.delivery}.
         </p>

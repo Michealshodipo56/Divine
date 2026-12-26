@@ -24,7 +24,7 @@ export function ShareSummary({
         <button
           className="button primary"
           onClick={async () => {
-            setStatus("Copying…");
+            setStatus("Copyingâ€¦");
             setStatus(
               (await copyText(summary))
                 ? "Copied. Your inquiry is ready to share."
@@ -61,7 +61,7 @@ export function ShareSummary({
       )}
       {!link && (
         <p className="fineprint">
-          The maker’s contact details are being confirmed. Copy and keep your
+          The makerâ€™s contact details are being confirmed. Copy and keep your
           inquiry for now. Nothing has been sent or ordered.
         </p>
       )}
@@ -72,10 +72,17 @@ export function InquiryComposer({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1),
     [color, setColor] = useState(""),
     [notes, setNotes] = useState("");
+  const emailBrief = [
+    `I’d like to ask about ${product.name} (${product.id}).`,
+    `Quantity requested: ${quantity}`,
+    `Preferred colour: ${color.trim() || "As shown, if possible"}`,
+    `Notes: ${notes.trim() || "None"}`,
+    `Gallery page: ${siteConfig.url}/products/${product.slug}/`,
+  ].join("\n");
   return (
     <div className="inquiry-composer">
-      <p className="eyebrow">LET’S START A CONVERSATION</p>
-      <h2>Make it a possibility.</h2>
+      <p className="eyebrow">LETâ€™S START A CONVERSATION</p>
+      <h2>Your piece inquiry.</h2>
       <p>
         Ask about <strong>{product.name}</strong>. The maker will need to
         confirm the details before any order.
@@ -112,7 +119,7 @@ export function InquiryComposer({ product }: { product: Product }) {
           onChange={(e) => setNotes(e.target.value)}
           maxLength={1000}
           rows={3}
-          placeholder="Size, occasion, a detail you love…"
+          placeholder="Size, occasion, a detail you loveâ€¦"
         />
       </label>
       <ShareSummary
@@ -121,7 +128,7 @@ export function InquiryComposer({ product }: { product: Product }) {
       />
       <Link
         className="button outline"
-        href={`/contact/?piece=${encodeURIComponent(product.id)}`}
+        href={`/contact/?piece=${encodeURIComponent(product.id)}&brief=${encodeURIComponent(emailBrief)}`}
       >
         Send a request by email
       </Link>
