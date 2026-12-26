@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ShoppingBag, Gem, CircleDot, Ribbon, Hand, Infinity as Loop, Leaf, Mail, Sparkles, Briefcase, Flower2, Waves, Pause, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShoppingBag, Gem, CircleDot, Ribbon, Hand, Infinity as Loop, Leaf, Mail, Sparkles, Briefcase, Flower2, Waves, Pause, Play } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motionMedia } from "@/lib/motion";
@@ -21,7 +21,6 @@ const values = [[Hand,"Handcrafted","Made with care and skill"],[Gem,"Unique Des
 const occasions = ["Statement","Everyday","Formal","Special Events"];
 const occasionIcons = [Sparkles,Waves,Briefcase,Flower2];
 const chapterIds = ["artistry","creations","occasions","craft","custom"];
-const beadColors = ["#6f1723","#f3c992","#a8303a","#eedfc4","#6f1723","#f3c992","#a8303a","#eedfc4"];
 function subscribe(update:()=>void) {
   const m=window.matchMedia("(prefers-reduced-motion: reduce)");
   m.addEventListener("change",update);
@@ -35,23 +34,6 @@ function useVisible(ref:React.RefObject<HTMLElement|null>) {
   useEffect(()=>{const node=ref.current;if(!node)return;const io=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.08});io.observe(node);return ()=>io.disconnect()},[ref]);
   return visible;
 }
-function CraftDemo({open,onClose}:{open:boolean;onClose:()=>void}){
-  const dialog=useRef<HTMLDialogElement>(null);
-  useEffect(()=>{const el=dialog.current;if(!el)return;if(open&&!el.open)el.showModal();if(!open&&el.open)el.close()},[open]);
-  return <dialog className="craft-demo" ref={dialog} onClose={onClose} onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
-    <button className="craft-close" aria-label="Close craft demonstration" onClick={onClose}><X/></button>
-    <p className="overline">The craft · illustrated demonstration</p>
-    <h2>One bead at a time.</h2>
-    <svg viewBox="0 0 520 220" role="img" aria-label="Animated illustration of a thread joining alternating pearl and burgundy beads">
-      <defs><radialGradient id="pearl-light" cx="32%" cy="26%"><stop stopColor="#fff6de" stopOpacity=".85"/><stop offset=".33" stopColor="#fff6de" stopOpacity=".15"/><stop offset="1" stopColor="#2a080c" stopOpacity=".4"/></radialGradient></defs>
-      <path className="demo-thread" d="M -10 170 C 40 28 155 35 255 112 S 400 190 530 60" fill="none" stroke="#d6ab6a" strokeWidth="2"/>
-      {beadColors.map((color,i)=><g key={i} className="demo-bead" style={{"--delay":`${i*.13}s`} as React.CSSProperties} transform={`translate(${60+i*55} ${103+Math.sin(i*.78-1.3)*40})`}><circle r="21" fill={color}/><circle r="21" fill="url(#pearl-light)"/><ellipse rx="3.2" ry="8" fill="#38170f" opacity=".6"/></g>)}
-      <g className="demo-needle"><path d="M 390 50 L 492 31" stroke="#eac898" strokeWidth="3" strokeLinecap="round"/><ellipse cx="394" cy="49" rx="5" ry="2" fill="none" stroke="#eac898"/></g>
-    </svg>
-    <p>Colour, pattern and tension come together as individual beads are joined into a finished piece.</p>
-    <Link href="/craft/" className="gold-action" onClick={onClose}>Explore our craft <ArrowRight/></Link>
-  </dialog>
-}
 export default function Artistry({pieces}:{pieces:{name:string;image:string;slug:string}[]}) {
   const [active,setActive]=useState(0);
   const [detail,setDetail]=useState<number|null>(null);
@@ -60,7 +42,6 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
   const [paused,setPaused]=useState(false);
   const [engaged,setEngaged]=useState(false);
   const [chapter,setChapter]=useState(0);
-  const [showCraft,setShowCraft]=useState(false);
   const allow = useSyncExternalStore(subscribe,motionEnabled,()=>false);
   const root=useRef<HTMLElement>(null);
   const hero=useRef<HTMLElement>(null);
@@ -105,7 +86,7 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
     <section id="artistry" className="campaign" ref={hero} data-ambient={allow&&inHero}>
       <Image className="campaign-art" src={base+"hero.webp"} alt="Luxury editorial photograph of ruby and pearl beaded bags, necklaces, ties and bangles arranged on warm stone pedestals" width={1800} height={804} sizes="(max-width:700px) 100vw, 65vw" preload unoptimized/>
       <nav className="chapters" aria-label="Page sections">{chapterIds.map((id,i)=><a key={id} href={'#'+id} aria-current={i===chapter?"location":undefined} aria-label={'Go to '+id}>0{i+1}</a>)}</nav>
-      <div className="campaign-copy"><p className="overline">Handcrafted with beads</p><h1>Artistry<br/> in <em>Beads</em></h1><p>Jewellery, bags, ties, waist beads and more — thoughtfully crafted with beads to express style, culture and individuality.</p><div className="campaign-actions"><Link className="gold-action" href="/collections/">Explore Collections <ArrowRight/></Link><button type="button" onClick={()=>setShowCraft(true)} className="plain-action"><span><Play/></span> Watch the Craft</button></div></div>
+      <div className="campaign-copy"><p className="overline">Handcrafted with beads</p><h1>Artistry<br/> in <em>Beads</em></h1><p>Jewellery, bags, ties, waist beads and more — thoughtfully crafted with beads to express style, culture and individuality.</p><div className="campaign-actions"><Link className="gold-action" href="/collections/">Explore Collections <ArrowRight/></Link><Link href="/craft/" className="plain-action"><span><ArrowRight/></span> Explore the Craft</Link></div></div>
     </section>
     <div className="values">{values.map(([Icon,title,copy])=><div key={title}><Icon/><p><b>{title}</b><small>{copy}</small></p></div>)}</div>
     <section id="creations" className="discovery" ref={display} data-ambient={allow&&inDisplay} onMouseEnter={()=>setEngaged(true)} onMouseLeave={()=>setEngaged(false)} onFocusCapture={()=>setEngaged(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setEngaged(false)}}>
@@ -124,12 +105,11 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
       <div><p className="overline">Explore by style</p><h2>Find Pieces for<br/> Every Occasion</h2></div><div className="occasion-row">{occasions.map((_,i)=>{const j=(i+offset)%4,p=pieces[j],Icon=occasionIcons[j];return <Link key={p.slug} href={'/products/'+p.slug+'/'} aria-label={occasions[j]+' · '+p.name}><Image src={p.image} alt={p.name} fill sizes="(max-width:700px) 45vw,16vw"/><span><Icon/>{occasions[j]}</span></Link>})}</div><button className="turn" aria-label="Rotate occasion pieces" onClick={()=>setOffset((offset+1)%4)}><ArrowRight/></button>
     </section>
     <section id="craft" className="making" ref={making} data-ambient={allow&&inMaking}>
-      <button type="button" className="making-image" aria-label="Watch illustrated beadwork process" onClick={()=>setShowCraft(true)}><Image className="making-photo" src={base+"hand.webp"} alt="Editorial photograph of a hand threading ruby and pearl beads" fill sizes="(max-width:700px) 90vw, 40vw" unoptimized/><span><Play/></span></button>
+      <Link href="/craft/" className="making-image" aria-label="Explore the beadwork process"><Image className="making-photo" src={base+"hand.webp"} alt="Editorial photograph of a hand threading ruby and pearl beads" fill sizes="(max-width:700px) 90vw, 40vw" unoptimized/><span><ArrowRight/></span></Link>
       <div><p className="overline">The craft</p><h2>The Art Behind<br/> Beadivine</h2><p>Every Beadivine piece begins with a simple idea, brought to life with hand-selected beads, skilful technique and a love for detail.</p><Link className="gold-action" href="/craft/">Our Process <ArrowRight/></Link></div>
       <div className="book-art"><Image className="book-photo" src={base+"book.webp"} alt="Editorial still life of a design sketchbook and beads" fill sizes="(max-width:700px) 95vw, 30vw" unoptimized/></div>
     </section>
     <section className="custom-line" id="custom"><div><p className="overline">Custom orders</p><h2>Made Just for You</h2></div><p>Have a unique idea or special request? Bring it to the maker for a personal design brief.</p><Link className="wine-action" href="/playground/">Request a Custom Piece <ArrowRight/></Link></section>
     <section className="updates" ref={updates} data-ambient={allow&&inUpdates}><p className="overline">Stay connected</p><h2>Get Beadivine Updates</h2><p>Ask the maker about new collections and special pieces.</p><form onSubmit={e=>{e.preventDefault();window.location.href='mailto:'+siteConfig.email+'?subject=Collection%20updates&body='+encodeURIComponent('Please send me Beadivine collection updates at '+email);}}><Mail/><input type="email" required placeholder="Enter your email" aria-label="Email for collection updates" value={email} onChange={e=>setEmail(e.target.value)}/><button aria-label="Prepare update request by email"><ArrowRight/></button></form></section>
-    <CraftDemo open={showCraft} onClose={()=>setShowCraft(false)}/>
   </main>;
 }
