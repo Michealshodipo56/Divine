@@ -133,8 +133,8 @@ export default async function Product({
             Tell us the details you’re drawn to.
             <br />A colour, a shape, an occasion.
           </p>
-          <Link className="text-link" href="/playground/">
-            Or build a personal design brief <span className="tiny-bead" />
+          <Link className="text-link" href="/contact/">
+            Contact Beadivine directly <span className="tiny-bead" />
           </Link>
         </div>
         <InquiryComposer product={product} />

@@ -2,7 +2,7 @@
 import { filterCatalogue } from "@/lib/catalogue";
 import { useState } from "react";
 import Link from "next/link";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X, ArrowUpRight } from "lucide-react";
 import {
   products,
   collections,
@@ -16,6 +16,8 @@ export default function Catalogue({ category }: { category?: Category }) {
     [filter, setFilter] = useState<Category | "all">(category ?? "all"),
     [sort, setSort] = useState("curated");
   const visible = filterCatalogue(products, filter, search, sort);
+  const shortLabels: Partial<Record<Category,string>> = {bags:"Bags",necklaces:"Necklaces","mens-neck-beads":"Men’s neck beads","waist-beads":"Waist beads",ties:"Ties",bangles:"Bangles & bracelets",belts:"Belts",bows:"Bows",accessories:"Accessories",statement:"Statement pieces"};
+  const filters = [{slug:"all",label:"All creations",count:products.length}, ...collections.filter(c=>!c.hidden || category===c.slug).map(c=>({slug:c.slug,label:shortLabels[c.slug]??c.short,count:filterCatalogue(products,c.slug,"").length}))];
   return (
     <div className="catalogue">
       <div className="catalogue-tools">
@@ -23,21 +25,9 @@ export default function Catalogue({ category }: { category?: Category }) {
           className="category-filters"
           aria-label="Filter creations by collection"
         >
-          {[
-            ["all", "All creations"],
-            ...collections
-              .filter((c) => !c.hidden || category === c.slug)
-              .map((c) => [c.slug, c.name]),
-          ].map(([slug, name]) => (
-            <button
-              key={slug}
-              aria-pressed={filter === slug}
-              className={filter === slug ? "active" : ""}
-              onClick={() => {
-                setFilter(slug as Category | "all");
-              }}
-            >
-              {name}
+          {filters.map(({slug,label,count}) => (
+            <button key={slug} aria-pressed={filter===slug} className={filter===slug?"active":""} onClick={()=>setFilter(slug as Category | "all")}>
+              {label}<span>{count}</span>
             </button>
           ))}
         </div>
@@ -71,10 +61,10 @@ export default function Catalogue({ category }: { category?: Category }) {
       </div>
       <div className="catalogue-meta">
         <p className="small-text" role="status">
-          {visible.length} matching gallery{" "}
-          {visible.length === 1 ? "entry" : "entries"}
+          {visible.length} {visible.length===1?"piece":"pieces"} found
         </p>
 
+        {(search || filter !== (category ?? "all")) && <button className="catalogue-clear" onClick={()=>{setSearch("");setFilter(category??"all")}}><X size={14}/> Clear filters</button>}
       </div>
       {visible.length ? (
         <div className="product-grid">
@@ -100,7 +90,7 @@ export default function Catalogue({ category }: { category?: Category }) {
                   className="circle-link"
                   aria-label={`View details of ${p.name}`}
                 >
-                  +
+                  <ArrowUpRight size={18}/>
                 </Link>
               </div>
 
@@ -109,7 +99,7 @@ export default function Catalogue({ category }: { category?: Category }) {
                   product={p}
                   className="text-button request-link"
                 />
-                <span className="small-text">Details on inquiry</span>
+                
               </div>
             </article>
           ))}
@@ -117,8 +107,8 @@ export default function Catalogue({ category }: { category?: Category }) {
       ) : (
         <div className="empty-state">
           <span className="empty-strand" />
-          <h2>No beads on this thread yet.</h2>
-          <p>Try another word or explore a different collection.</p>
+          <h2>No matching pieces.</h2>
+          <p>Try another search or clear your filters.</p>
           <button
             className="button outline"
             onClick={() => {

@@ -7,13 +7,13 @@ export default function Collections() {
     <main id="main" className="inner-page collection-page">
       <header className="catalogue-header">
         <div>
-          <p className="eyebrow">THE BEADIVINE SHOWROOM</p>
+          <p className="eyebrow">Explore the showroom</p>
           <h1>
-            The collection <em>index.</em>
+            The <em>Collections.</em>
           </h1>
         </div>
         <p>
-          {photoCount} photographs. Explore by piece, colour or reference.
+          Discover {photoCount} gallery photographs. Browse by category, colour or piece reference.
           <br />
           {siteConfig.delivery}.
         </p>

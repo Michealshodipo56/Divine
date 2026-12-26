@@ -119,8 +119,8 @@ export function FinalInvitation() {
           <Link className="button primary" href="/collections/">
             Explore Creations <span className="tiny-bead" />
           </Link>
-          <Link className="button outline" href="/playground/">
-            Create Your Design
+          <Link className="button outline" href="/contact/">
+            Contact Beadivine
           </Link>
         </div>
         <Link className="text-link" href="/contact/">

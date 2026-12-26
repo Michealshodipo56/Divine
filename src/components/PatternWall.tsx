@@ -83,8 +83,8 @@ export default function PatternWall() {
         <p className="palette-description" aria-live="polite">
           {family.text}
         </p>
-        <Link className="text-link" href="/playground/">
-          Find your colour story <span className="tiny-bead" />
+        <Link className="text-link" href="/collections/">
+          Explore the collections <span className="tiny-bead" />
         </Link>
       </div>
     </section>

@@ -20,7 +20,7 @@ const scenes = [
 const values = [[Hand,"Handcrafted","Made with care and skill"],[Gem,"Unique Designs","Distinctive shapes and patterns"],[Loop,"Versatile Pieces","From everyday to special moments"],[Leaf,"Culturally Inspired","Colour, rhythm and expression"]] as const;
 const occasions = ["Statement","Everyday","Formal","Special Events"];
 const occasionIcons = [Sparkles,Waves,Briefcase,Flower2];
-const chapterIds = ["artistry","creations","occasions","craft","custom"];
+const chapterIds = ["artistry","creations","occasions","craft"];
 function subscribe(update:()=>void) {
   const m=window.matchMedia("(prefers-reduced-motion: reduce)");
   m.addEventListener("change",update);
@@ -70,7 +70,6 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
         
         gsap.to(".campaign-art",{yPercent:3,ease:"none",scrollTrigger:{trigger:".campaign",start:"top top",end:"bottom top",scrub:true}});
         gsap.fromTo(".display-piece",{y:12},{y:-8,ease:"none",scrollTrigger:{trigger:".discovery",start:"top bottom",end:"bottom top",scrub:true}});
-        gsap.fromTo(".custom-line > div",{x:-16},{x:0,ease:"power2.out",scrollTrigger:{trigger:".custom-line",start:"top 96%",end:"top 68%",scrub:true}});
         gsap.fromTo(".updates form",{y:12},{y:0,ease:"none",scrollTrigger:{trigger:".updates",start:"top bottom",end:"bottom top",scrub:true}});
         gsap.fromTo(".occasion-row",{xPercent:3},{xPercent:-1,ease:"none",scrollTrigger:{trigger:".occasion",start:"top bottom",end:"bottom top",scrub:true}});
         gsap.fromTo(".making-photo",{scale:1.04,yPercent:-3},{scale:1.14,yPercent:3,ease:"none",scrollTrigger:{trigger:".making",start:"top bottom",end:"bottom top",scrub:true}});
@@ -109,7 +108,7 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
       <div><p className="overline">The craft</p><h2>The Art Behind<br/> Beadivine</h2><p>Every Beadivine piece begins with a simple idea, brought to life with hand-selected beads, skilful technique and a love for detail.</p><Link className="gold-action" href="/craft/">Our Process <ArrowRight/></Link></div>
       <div className="book-art"><Image className="book-photo" src={base+"book.webp"} alt="Editorial still life of a design sketchbook and beads" fill sizes="(max-width:700px) 95vw, 30vw" unoptimized/></div>
     </section>
-    <section className="custom-line" id="custom"><div><p className="overline">Custom orders</p><h2>Made Just for You</h2></div><p>Have a unique idea or special request? Bring it to the maker for a personal design brief.</p><Link className="wine-action" href="/playground/">Request a Custom Piece <ArrowRight/></Link></section>
     <section className="updates" ref={updates} data-ambient={allow&&inUpdates}><p className="overline">Stay connected</p><h2>Get Beadivine Updates</h2><p>Ask the maker about new collections and special pieces.</p><form onSubmit={e=>{e.preventDefault();window.location.href='mailto:'+siteConfig.email+'?subject=Collection%20updates&body='+encodeURIComponent('Please send me Beadivine collection updates at '+email);}}><Mail/><input type="email" required placeholder="Enter your email" aria-label="Email for collection updates" value={email} onChange={e=>setEmail(e.target.value)}/><button aria-label="Prepare update request by email"><ArrowRight/></button></form></section>
   </main>;
 }
+

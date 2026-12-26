@@ -9,9 +9,8 @@ import { siteConfig } from "@/lib/content";
 const nav = [
   ["Home", "/"],
   ["Collections", "/collections/"],
-  ["Custom Orders", "/playground/"],
   ["Our Craft", "/craft/"],
-  ["About", "/contact/#about-this-showroom"],
+  ["Contact", "/contact/"],
 ];
 export function Brand() {
   return (
@@ -108,8 +107,8 @@ export function Header() {
 export function Footer() {
   return <footer className="open-footer">
     <div><Link href="/" className="brand-word">Beadivine</Link><p>Handcrafted beaded accessories</p></div>
-    <nav aria-label="Explore"><b>Explore</b><Link href="/">Home</Link><Link href="/collections/">Collections</Link><Link href="/playground/">Custom orders</Link></nav>
-    <nav aria-label="Company"><b>Company</b><Link href="/craft/">Our craft</Link><Link href="/contact/#about-this-showroom">About us</Link><Link href="/contact/">Contact</Link></nav>
+    <nav aria-label="Explore"><b>Explore</b><Link href="/">Home</Link><Link href="/collections/">Collections</Link></nav>
+    <nav aria-label="Company"><b>Company</b><Link href="/craft/">Our craft</Link><Link href="/contact/">Contact</Link></nav>
     <nav aria-label="Connect"><b>Connect</b><a href={`mailto:${siteConfig.email}`}>Email Beadivine</a><MotionControl/></nav>
     <a className="footer-whatsapp" href={`https://wa.me/${siteConfig.whatsapp}`}>Order on WhatsApp ↗</a>
   </footer>;

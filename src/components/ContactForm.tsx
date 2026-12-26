@@ -29,7 +29,7 @@ export default function ContactForm({
       });
       const result = await response.json();
       if (!response.ok || result.sent !== true) {
-        setFeedback({ text: result.error || "We couldnâ€™t send your request. Please try again.", error: true });
+        setFeedback({ text: result.error || "We couldn’t send your request. Please try again.", error: true });
       } else {
         form.reset();
         const message = form.elements.namedItem("message");
@@ -37,7 +37,7 @@ export default function ContactForm({
         setFeedback({ text: "Your request was sent to Beadivine. The maker can reply to the email address you entered.", error: false });
       }
     } catch {
-      setFeedback({ text: "We couldnâ€™t confirm your request was sent. Please try again or contact us on WhatsApp.", error: true });
+      setFeedback({ text: "We couldn’t confirm your request was sent. Please try again or contact us on WhatsApp.", error: true });
     } finally {
       setPending(false);
     }
@@ -45,22 +45,22 @@ export default function ContactForm({
 
   return (
     <form id="custom-request" className="contact-form" onSubmit={submit} aria-busy={pending}>
-      <p className="eyebrow">A NOTE TO THE MAKER</p>
-      <h2>Request a custom piece.</h2>
+      <p className="eyebrow">Send an inquiry</p>
+      <h2>Send a message.</h2>
       <label>Your name (optional)
         <input name="name" maxLength={100} autoComplete="name" placeholder="What should we call you?" />
       </label>
       <label>Your email
         <input name="email" required type="email" maxLength={254} autoComplete="email" placeholder="Where can the maker reply?" />
       </label>
-      <label>What would you like made?
-        <select name="topic" defaultValue={fromShowroom ? "A piece in the showroom" : "Beaded bag"}>
+      <label>What are you asking about?
+        <select name="topic" defaultValue={fromShowroom ? "A piece in the showroom" : "General inquiry"}>
           {contactTopics.map((topic) => <option key={topic}>{topic}</option>)}
         </select>
       </label>
       <label>Tell us more
         <textarea name="message" required minLength={5} maxLength={1500} rows={5}
-          defaultValue={initialMessage} placeholder="Describe the piece, colours, size, or occasion you have in mindâ€¦" />
+          defaultValue={initialMessage} placeholder="Tell us which piece you’re interested in, or ask a question…" />
       </label>
       <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
       <button type="submit" className="button primary" disabled={pending}>

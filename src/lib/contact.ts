@@ -1,4 +1,4 @@
-export const contactTopics = ["Beaded bag", "Bag tag", "Necklace", "Men’s neck beads", "Waist beads", "Tie", "Bangle or bracelet", "Belt or bow", "Another custom piece", "A piece in the showroom"] as const;
+export const contactTopics = ["General inquiry", "Beaded bag", "Bag tag", "Necklace", "Men’s neck beads", "Waist beads", "Tie", "Bangle or bracelet", "Belt or bow", "Another custom piece", "A piece in the showroom"] as const;
 
 export const replyEmailPattern = /^[^\s@<>\x00-\x1f\x7f]+@[^\s@<>\x00-\x1f\x7f]+\.[^\s@<>\x00-\x1f\x7f]+$/;
 

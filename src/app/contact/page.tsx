@@ -1,123 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig, photoCount, products } from "@/lib/content";
+import { ArrowUpRight, Mail, MessageCircle, Truck, Facebook, ArrowRight } from "lucide-react";
+import { siteConfig, products } from "@/lib/content";
 import { whatsappLink } from "@/lib/pattern";
 import { readStudioBrief } from "@/lib/studio";
 import ContactForm from "@/components/ContactForm";
-export const metadata: Metadata = { title: "Contact the Maker" };
-export default async function Contact({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    piece?: string | string[];
-    brief?: string | string[];
-  }>;
-}) {
-  const { piece, brief } = await searchParams;
-  const reference =
-    typeof piece === "string" && /^BD-\d{4}$/.test(piece)
-      ? products.find((product) => product.id === piece)
-      : undefined;
-  const initialMessage =
-    readStudioBrief(brief) ||
-    (reference
-      ? `I’d like to ask about ${reference.name} (${reference.id}).\n\n`
-      : "");
-  const whatsapp = whatsappLink(
-    siteConfig.whatsapp,
-    "Hello Beadivine, I would love to discuss a creation.",
-  );
-  return (
-    <main id="main" className="inner-page contact-page">
-      <header className="page-intro contact-intro">
-        <div>
-          <p className="eyebrow">CONTACT BEADIVINE</p>
-          <h1>
-            Tell us <em>your idea.</em>
-          </h1>
+export const metadata: Metadata = { title: "Contact Us" };
+
+export default async function Contact({searchParams}:{searchParams:Promise<{piece?:string|string[];brief?:string|string[]}>}) {
+  const {piece,brief}=await searchParams;
+  const reference=typeof piece==="string"&&/^BD-\d{4}$/.test(piece)?products.find(p=>p.id===piece):undefined;
+  const initialMessage=readStudioBrief(brief)||(reference?`I’d like to ask about ${reference.name} (${reference.id}).\n\n`:"");
+  const whatsapp=whatsappLink(siteConfig.whatsapp,"Hello Beadivine, I would love to ask about a piece.");
+  return <main id="main" className="inner-page contact-page">
+    <header className="page-intro contact-intro"><div><p className="eyebrow">Contact Beadivine</p><h1>Let’s <em>talk.</em></h1></div><p>Have a piece in mind? Ask about availability, pricing, colours or delivery. We’d love to hear from you.</p></header>
+    <section className="contact-layout">
+      <div className="contact-choices">
+        <div className="contact-lead"><p className="eyebrow">Get in touch</p><h2>We’re here to help.</h2><p>Choose the channel that works for you.</p></div>
+        <div className="contact-methods">
+          {whatsapp && <a className="contact-method" href={whatsapp} target="_blank" rel="noreferrer"><span className="contact-symbol"><MessageCircle size={23}/></span><span><strong>WhatsApp</strong><small>{siteConfig.phoneDisplay}</small></span><ArrowUpRight size={19}/></a>}
+          {siteConfig.email && <a className="contact-method" href={`mailto:${siteConfig.email}`}><span className="contact-symbol"><Mail size={23}/></span><span><strong>Email</strong><small>{siteConfig.email}</small></span><ArrowUpRight size={19}/></a>}
+          <div className="contact-method"><span className="contact-symbol"><Truck size={23}/></span><span><strong>Delivery</strong><small>{siteConfig.delivery}. Confirm fees and timing with us.</small></span></div>
+          <div className="contact-method"><span className="contact-symbol"><Facebook size={22}/></span><span><strong>Find us on Facebook</strong><small>{siteConfig.facebookName}</small></span></div>
         </div>
-        <p>Choose WhatsApp, or send a written request below.</p>
-      </header>
-      <section className="contact-layout">
-        <div className="contact-choices">
-          <p className="eyebrow">CONTACT THE MAKER</p>
-          <h2>
-            Talk to <em>Beadivine.</em>
-          </h2>
-          {whatsapp && (
-            <a
-              className="contact-channel"
-              href={whatsapp}
-              target="_blank"
-              rel="noreferrer"
-            >
-              WhatsApp · {siteConfig.phoneDisplay}
-            </a>
-          )}
-          {siteConfig.email && (
-            <a className="contact-channel" href={`mailto:${siteConfig.email}`}>
-              {siteConfig.email}
-            </a>
-          )}
-          {!whatsapp && !siteConfig.email && (
-            <div className="contact-pending">
-              <span className="tiny-bead" />
-              <p>
-                The maker’s contact details are being confirmed. Prepare and
-                copy your inquiry here so it’s ready when they’re available.
-              </p>
-            </div>
-          )}
-          <div className="contact-business-details">
-            <p className="delivery-note">
-              <span className="tiny-bead" />
-              {siteConfig.delivery}
-            </p>
-            <p>Facebook · {siteConfig.facebookName}</p>
-          </div>
-          {siteConfig.location && <p>{siteConfig.location}</p>}
-          <div className="contact-explore">
-            <Link className="text-link" href="/collections/">
-              Explore the photo gallery <span className="tiny-bead" />
-            </Link>
-            <Link className="text-link" href="/playground/">
-              Find your custom colour story <span className="tiny-bead" />
-            </Link>
-          </div>
-          <p className="fineprint">
-            WhatsApp opens a direct chat with the maker. Use the form to send a
-            written request by email.
-          </p>
-        </div>
-        <ContactForm
-          available={Boolean(
-            process.env.RESEND_API_KEY && process.env.BEADIVINE_MAIL_FROM,
-          )}
-          initialMessage={initialMessage}
-          fromShowroom={Boolean(reference)}
-        />
-      </section>
-      <section className="showroom-note" id="about-this-showroom">
-        <p className="eyebrow">ABOUT THIS SHOWROOM</p>
-        <h2>Handcrafted elegance.</h2>
-        <p>
-          Beadivine creates handmade beaded accessories:{" "}
-          {siteConfig.productTypes.join(", ").toLowerCase()}.{" "}
-          {siteConfig.delivery}. Talk to the maker about a piece you love or an
-          idea of your own.
-        </p>
-        <p>
-          Explore {photoCount} photographs supplied for Beadivine’s business
-          gallery. Every gallery entry has a reference number to help you
-          discuss the piece with the maker. Original image credits are retained
-          where present, including one supplied tutorial reference. The design
-          studio helps you prepare a personal brief.
-        </p>
-        <p>
-          Ask Beadivine to confirm materials, sizing, availability, prices and
-          timing before ordering.
-        </p>
-      </section>
-    </main>
-  );
+        {siteConfig.location&&<p>{siteConfig.location}</p>}
+        <div className="contact-help"><h3>Not sure which piece?</h3><p>Browse the collection and use the reference number on any product to make your inquiry easier.</p><Link href="/collections/" className="gold-action">Browse collections <ArrowRight size={16}/></Link></div>
+      </div>
+      <ContactForm available={Boolean(process.env.RESEND_API_KEY&&process.env.BEADIVINE_MAIL_FROM)} initialMessage={initialMessage} fromShowroom={Boolean(reference)}/>
+    </section>
+    <section className="showroom-note" id="about-this-showroom"><p className="eyebrow">About Beadivine</p><h2>Handcrafted elegance.</h2><p>Beadivine creates handmade beaded bags, necklaces, waist beads, ties, bangles and other accessories. We deliver nationwide.</p><p>Explore the gallery, then talk to the maker about a piece you love. Materials, sizes, availability, prices and timing are confirmed before ordering.</p></section>
+  </main>;
 }
