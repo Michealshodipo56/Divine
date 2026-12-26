@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import CraftStory from "@/components/CraftStory";
-import { Intention } from "@/components/HomeSections";
+import { WeaveChapter } from "@/components/Atelier";
 export const metadata: Metadata = { title: "Our Craft" };
 export default function Craft() {
   return (
@@ -35,8 +34,7 @@ export default function Craft() {
           </span>
         </div>
       </header>
-      <CraftStory />
-      <Intention />
+      <WeaveChapter />
       <section className="materials-note">
         <div>
           <p className="eyebrow">AN OPEN STUDIO NOTE</p>

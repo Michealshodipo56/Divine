@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Header, Footer } from "@/components/SiteShell";
 import { siteConfig } from "@/lib/content";
 import "./globals.css";
+import "./atelier.css";
 const socialTitle = "Beadivine | Handmade Beaded Bags & Accessories";
 const socialDescription = "Explore handmade beaded bags, necklaces, men’s neck beads, waist beads, ties and bangles from Beadivine.";
 const socialImage = {
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F5F0E8",
+  themeColor: "#F1F0E7",
 };
 export default function RootLayout({
   children,

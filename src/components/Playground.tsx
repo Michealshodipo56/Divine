@@ -18,7 +18,7 @@ import styles from "./Playground.module.css";
 
 export default function Playground({ compact = false }: { compact?: boolean }) {
   const [category, setCategory] = useState<string>(studioPieces[0].category);
-  const [storyId, setStoryId] = useState<string>(colourStories[0].id);
+  const [storyId, setStoryId] = useState<string>("emerald");
   const [reference, setReference] = useState(0);
   const [occasion, setOccasion] = useState("");
   const [notes, setNotes] = useState("");
@@ -34,8 +34,8 @@ export default function Playground({ compact = false }: { compact?: boolean }) {
     <section id="bead-table" aria-labelledby={headingId} className={styles.studio}>
       <header className={styles.intro}>
         <div>
-          <p className="eyebrow">THE DESIGN STUDIO</p>
-          <h2 id={headingId}>Make it <em>yours.</em></h2>
+          <p className="eyebrow">{compact ? "YOUR DESIGN BRIEF" : "THE DESIGN STUDIO"}</p>
+          <h2 id={headingId}>{compact ? <>Choose a <em>direction.</em></> : <>Make it <em>yours.</em></>}</h2>
         </div>
         <p>Start with a piece you love, then tell the maker what you have in mind.</p>
       </header>
@@ -54,17 +54,19 @@ export default function Playground({ compact = false }: { compact?: boolean }) {
                 ))}
               </select>
             </label>
-            <label className={styles.field}>
-              Colour palette
-              <select value={storyId} onChange={(event) => {
-                setStoryId(event.target.value);
-                setReference(0);
-              }}>
-                {colourStories.map((item) => (
-                  <option key={item.id} value={item.id}>{item.name}</option>
-                ))}
-              </select>
-            </label>
+            <div className={styles.paletteHeading}>
+              <span>Colour study</span>
+              <strong>{story.name}</strong>
+            </div>
+          </div>
+          <div className={styles.colourWall} role="group" aria-label="Colour palette">
+            {colourStories.map(item=><button type="button" key={item.id} aria-pressed={item.id===storyId}
+                aria-label={item.name} onClick={()=>{setStoryId(item.id);setReference(0);}}>
+                <span className={styles.beadStack} aria-hidden="true">
+                  {item.colours.map(colour=><i key={colour} style={{background:colour}}/>)}
+                </span>
+                <span>{item.name}</span>
+              </button>)}
           </div>
           <p className={styles.palette}>
             <span aria-hidden="true" className={styles.beads}>

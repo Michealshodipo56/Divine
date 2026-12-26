@@ -1,13 +1,12 @@
-# Beadivine · From a single bead
+# Beadivine — Objects of Adornment
 
-An editorial beadcraft showroom on warm porcelain: oversized high-contrast serif, quiet sans-serif, dark aubergine text, emerald glass and clay accents. A fine green thread connects the experience. Product cutouts sit beyond typographic boundaries; small material labels keep this grounded in a working studio.
+A new showroom built around the owner's real beadwork archive. Deep forest green, soft porcelain and pale green glass give the accessories room to stand out. The original Beadivine wordmark and business details remain.
 
-The signatures are a scroll-driven display rail, a usable SVG beading table, and a four-stage bag illustration whose scattered beads align, form panels, and become a finished piece. Native scrolling remains available. Desktop pinning is short; mobile uses touch galleries and chapter controls. All motion has static reduced-motion equivalents.
+- **Hero:** a macro photographic circular showcase, surrounded by individually rendered moving beads. Three authentic gallery pieces rotate automatically with previous/next and pause controls.
+- **Collections:** nine category photographs in a moving, native-scroll archive with distinct frames, swipe, arrows, pause and a gallery count. All 235 gallery entries and 237 supplied photographs remain accessible.
+- **Craft:** a 126-bead vector study morphs from scattered individual beads to strands, a repeat and a woven motif. Visitors can directly select any stage. This is an illustration, not a documentary record of the maker's process.
+- **Design studio:** tactile colour-palette choices, actual gallery reference photographs, an inquiry brief and explicit email or WhatsApp handoff. No stock, price or materials are invented.
+- **Interior pages:** consistent green/porcelain typography, a compact searchable catalogue, gallery product details, craft and correspondence pages, and a new footer signature.
+- **Motion:** independent orbit, marquee and stage transitions, scroll-linked entry effects, manual controls, offscreen and hidden-tab timer cleanup and reduced motion. No new external imagery or services.
 
-## Content boundaries
-
-Beadivine is the owner-confirmed business name. The supplied flyer confirms “Handcrafted Elegance”, WhatsApp 07069382798, nationwide delivery and the product types recorded in BUSINESS_PROFILE.md. Prices, stock, address, biography and detailed production specifications remain unconfirmed. The owner’s archive now supplies 237 photographs, curated into 235 gallery entries. These replace the original samples in the public compositions. The gallery preserves visible credits and labels the explicit tutorial study as a reference. The bead assembly remains an illustrative sequence, not documentary making footage. Every design inquiry is a proposal for discussion, never an accepted order.
-
-## Architecture
-
-Next.js App Router + strict TypeScript, reusable semantic components, CSS design tokens, GSAP ScrollTrigger with matchMedia cleanup, static export for portable hosting. React state and pure pattern functions own the customizer. No server, customer tracking, payment collection or third-party data storage is needed for this inquiry-first scope.
+The existing inquiry API and destination, gallery entries, URLs and data are preserved. Requests are inquiries, not payments or confirmed orders.

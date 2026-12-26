@@ -54,6 +54,15 @@ export const colourStories = [
     ink: "#3c3a41",
     words: ["onyx", "black", "midnight", "monochrome"],
   },
+  {
+    id: "emerald",
+    name: "Emerald garden",
+    note: "Lush greens. A little pearl.",
+    colours: ["#285338", "#8aae68", "#e4dfbb"],
+    background: "#e1e8cf",
+    ink: "#315e43",
+    words: ["emerald", "green", "lime", "olive", "sage"],
+  },
 ] as const;
 export type ColourStory = (typeof colourStories)[number];
 export const studioOccasions = [

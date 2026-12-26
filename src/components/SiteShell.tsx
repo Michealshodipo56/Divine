@@ -113,20 +113,20 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer-top">
-        <Link href="/" aria-label="Beadivine home">
-          <Brand />
-        </Link>
-        <p>
-          A little colour.
-          <br />A lot of possibility.
-        </p>
+        <div className="bv-footer-intro">
+          <span className="bv-kicker">BEADIVINE · HANDCRAFTED ELEGANCE</span>
+          <p>A little detail makes<br/>all the difference.</p>
+          <Link href="/contact/" className="bv-text-action">Make an inquiry <span aria-hidden="true">↗</span></Link>
+        </div>
         <nav aria-label="Footer navigation">
-          {nav.map(([n, u]) => (
-            <Link href={u} key={u}>
-              {n}
-            </Link>
-          ))}
+          {nav.map(([n,u]) => <Link href={u} key={u}>{n}</Link>)}
+          <a href={`https://wa.me/${siteConfig.whatsapp}`}>WhatsApp ↗</a>
+          <span>Nationwide delivery</span>
         </nav>
+      </div>
+      <div className="bv-footer-signature" aria-hidden="true">
+        <div>{"beadivine".split("").map((letter,index)=><span key={index} style={{"--letter":index} as React.CSSProperties}>{letter}</span>)}</div>
+        <svg viewBox="0 0 100 100"><defs><radialGradient id="bv-footer-gem" cx="26%" cy="22%" r="77%"><stop stopColor="#f8fbd8"/><stop offset=".45" stopColor="#b5d18d"/><stop offset="1" stopColor="#46765b"/></radialGradient></defs><circle cx="50" cy="50" r="42" stroke="#b5d18d" strokeWidth="1" fill="none"/>{Array.from({length:19},(_,i)=><circle key={i} cx={50+42*Math.cos(i*Math.PI*2/19)} cy={50+42*Math.sin(i*Math.PI*2/19)} r={3.5} fill="url(#bv-footer-gem)"/>)}</svg>
       </div>
       <div className="footer-bottom">
         <MotionControl />
