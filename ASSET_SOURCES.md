@@ -38,6 +38,6 @@ The original transparent emerald bag asset remains in the animated hero as an ed
 
 Font licences are included in `public/fonts/`. Photos, fonts and scripts are self-hosted; the browsing experience does not rely on external image CDNs.
 
-## Artistry campaign assets (December 26, 2026)
+## Artistry in Beads campaign
+The hero and collection bag scene are newly generated, standalone editorial photographs based on the supplied design reference, including the full physical display, pedestal and ribbon. The macro hand, design notebook, bead bowl, decorative brass container and foliage are also newly generated standalone photographs, not cropped from the page mockup. The four other collection study photographs are retained. They are visual concepts rather than documentary photos of inventory; the original supplied catalogue photographs remain distinct and unchanged. The interface and its animations are implemented in HTML/CSS and JavaScript.
 
-The Artistry homepage has independent generated photographic concept assets (stage, transparent product cutouts, craft macro and sketchbook still life). These are editorial design studies, not photographs of the actual maker's stock or work process. The reference screenshot is not used as a source image. The catalogue (including its 237 supplied files and existing credits) is unchanged. The collection selectors also expose three original portfolio photographs per collection, linking to their existing product pages. The craft interaction is labeled as an illustrated demonstration, not a recorded film.

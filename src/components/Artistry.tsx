@@ -11,7 +11,7 @@ import { siteConfig, productById } from "@/lib/content";
 
 const base = "/images/artistry/";
 const scenes = [
-  {label:"Bags", title:"Beaded Bags", slug:"bags", asset:"bag", Icon:ShoppingBag, copy:"Statement bags handcrafted with beads, blending elegance and creativity.", ids:["BD-0125","BD-0123","BD-0191"]},
+  {label:"Bags", title:"Beaded Bags", slug:"bags", asset:"studio", Icon:ShoppingBag, copy:"Statement bags handcrafted with beads, blending elegance and creativity.", ids:["BD-0125","BD-0123","BD-0191"]},
   {label:"Necklaces", title:"Beaded Necklaces", slug:"necklaces", asset:"necklace", Icon:Gem, copy:"Layered strands and sculptural collars that frame the neckline.", ids:["BD-0067","BD-0069","BD-0094"]},
   {label:"Waist Beads", title:"Waist Beads", slug:"waist-beads", asset:"waist", Icon:Waves, copy:"Delicate strands with repeating accents of colour around the waist.", ids:["BD-0048","BD-0057","BD-0045"]},
   {label:"Ties", title:"Beaded Ties", slug:"ties", asset:"tie", Icon:Ribbon, copy:"Graphic rows of beadwork bring texture to a formal collar.", ids:["BD-0033","BD-0043","BD-0029"]},
@@ -21,7 +21,6 @@ const values = [[Hand,"Handcrafted","Made with care and skill"],[Gem,"Unique Des
 const occasions = ["Statement","Everyday","Formal","Special Events"];
 const occasionIcons = [Sparkles,Waves,Briefcase,Flower2];
 const chapterIds = ["artistry","creations","occasions","craft","custom"];
-const heroObjects = [{name:"bag",alt:"Burgundy and champagne pearl beaded handbag"},{name:"necklace",alt:"Layered garnet and pearl necklace on a velvet bust"},{name:"tie",alt:"Diamond-pattern beaded tie"},{name:"bangle",alt:"Stacked beaded bangles"}];
 const beadColors = ["#6f1723","#f3c992","#a8303a","#eedfc4","#6f1723","#f3c992","#a8303a","#eedfc4"];
 function subscribe(update:()=>void) {
   const m=window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -87,12 +86,11 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
     media.add("(prefers-reduced-motion: no-preference)",()=>{
       const ctx=gsap.context(()=>{
         gsap.fromTo(".campaign-copy > *",{y:16},{y:0,duration:1.05,stagger:.09,ease:"power3.out"});
-        gsap.fromTo(".stage-entry",{y:30,scale:.97},{y:0,scale:1,duration:1.25,stagger:.11,ease:"power3.out"});
-        gsap.to(".hero-stage",{yPercent:8,ease:"none",scrollTrigger:{trigger:".campaign",start:"top top",end:"bottom top",scrub:true}});
-        gsap.fromTo(".discovery .halo",{rotation:-35,scale:.88},{rotation:45,scale:1.08,ease:"none",scrollTrigger:{trigger:".discovery",start:"top bottom",end:"bottom top",scrub:true}});
-        gsap.fromTo(".showcase-plinth",{y:15},{y:-10,ease:"none",scrollTrigger:{trigger:".discovery",start:"top bottom",end:"bottom top",scrub:true}});
+        
+        gsap.to(".campaign-art",{yPercent:3,ease:"none",scrollTrigger:{trigger:".campaign",start:"top top",end:"bottom top",scrub:true}});
+        gsap.fromTo(".display-piece",{y:12},{y:-8,ease:"none",scrollTrigger:{trigger:".discovery",start:"top bottom",end:"bottom top",scrub:true}});
         gsap.fromTo(".custom-line > div",{x:-16},{x:0,ease:"power2.out",scrollTrigger:{trigger:".custom-line",start:"top 96%",end:"top 68%",scrub:true}});
-        gsap.fromTo(".update-decor",{scale:1.025},{scale:1.12,ease:"none",scrollTrigger:{trigger:".updates",start:"top bottom",end:"bottom top",scrub:true}});
+        gsap.fromTo(".updates form",{y:12},{y:0,ease:"none",scrollTrigger:{trigger:".updates",start:"top bottom",end:"bottom top",scrub:true}});
         gsap.fromTo(".occasion-row",{xPercent:3},{xPercent:-1,ease:"none",scrollTrigger:{trigger:".occasion",start:"top bottom",end:"bottom top",scrub:true}});
         gsap.fromTo(".making-photo",{scale:1.04,yPercent:-3},{scale:1.14,yPercent:3,ease:"none",scrollTrigger:{trigger:".making",start:"top bottom",end:"bottom top",scrub:true}});
         gsap.fromTo(".book-photo",{xPercent:3},{xPercent:-3,ease:"none",scrollTrigger:{trigger:".making",start:"top bottom",end:"bottom top",scrub:true}});
@@ -105,14 +103,7 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
   },[]);
   return <main id="main" className="artistry" ref={root} data-playing={allow}>
     <section id="artistry" className="campaign" ref={hero} data-ambient={allow&&inHero}>
-      <div className="hero-stage" aria-label="Editorial collection concept with separately photographed beadwork studies">
-        <div className="hero-room" />
-        <div className="hero-ring" aria-hidden="true"/>
-        <span className="stage-slab slab-main" aria-hidden="true"/><span className="stage-slab slab-small" aria-hidden="true"/>
-        {heroObjects.map(({name,alt})=><div key={name} className={"stage-entry entry-"+name}><div className={"stage-object object-"+name}><Image src={base+"piece-"+name+".webp"} alt={alt} fill sizes={name==="bag"?"(max-width:700px) 62vw, 31vw":"30vw"} preload={name==="bag"} unoptimized/></div></div>)}
-        <div className="stage-glint" aria-hidden="true"/>
-        <span className="campaign-caption">Editorial design studies</span>
-      </div>
+      <Image className="campaign-art" src={base+"hero.webp"} alt="Luxury editorial photograph of ruby and pearl beaded bags, necklaces, ties and bangles arranged on warm stone pedestals" width={1800} height={804} sizes="(max-width:700px) 100vw, 65vw" preload unoptimized/>
       <nav className="chapters" aria-label="Page sections">{chapterIds.map((id,i)=><a key={id} href={'#'+id} aria-current={i===chapter?"location":undefined} aria-label={'Go to '+id}>0{i+1}</a>)}</nav>
       <div className="campaign-copy"><p className="overline">Handcrafted with beads</p><h1>Artistry<br/> in <em>Beads</em></h1><p>Jewellery, bags, ties, waist beads and more — thoughtfully crafted with beads to express style, culture and individuality.</p><div className="campaign-actions"><Link className="gold-action" href="/collections/">Explore Collections <ArrowRight/></Link><button type="button" onClick={()=>setShowCraft(true)} className="plain-action"><span><Play/></span> Watch the Craft</button></div></div>
     </section>
@@ -121,12 +112,9 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
       <header><p className="overline">Our collections</p><h2>Discover Our Bead Creations</h2></header>
       <div className="discovery-body"><nav className="arc" aria-label="Collection showcase">{scenes.map(({label,Icon},i)=><button key={label} aria-pressed={active===i} onClick={()=>select(i)}><span><Icon/></span>{label}</button>)}</nav>
       <div className="display-piece" onTouchStart={e=>{swipe.current=e.touches[0].clientX}} onTouchEnd={e=>{if(swipe.current!==null){const dx=e.changedTouches[0].clientX-swipe.current;if(Math.abs(dx)>45){select(active+(dx<0?1:-1));setPaused(true)}swipe.current=null}}}>
-        <span className="halo" aria-hidden="true"/><div className="showcase-ribbon" aria-hidden="true"><svg viewBox="0 0 600 330" preserveAspectRatio="none"><defs><linearGradient id="satin"><stop stopColor="#46101a"/><stop offset=".4" stopColor="#a74b54"/><stop offset=".63" stopColor="#67202c"/><stop offset="1" stopColor="#300a15"/></linearGradient></defs><path stroke="url(#satin)" strokeWidth="32" fill="none" d="M 630 270 C 440 380 525 157 376 198 S 60 315 94 126 S 310 36 353 96"/></svg></div>
-        <span className="showcase-plinth" aria-hidden="true"/>
-        <div className={"showcase-image"+(selected?" real-piece":"")} key={selected?.id??scene.asset}>
-          <Image src={selected?.image??base+"piece-"+scene.asset+".webp"} alt={selected?.name??scene.title+" editorial study"} fill sizes="(max-width:700px) 86vw, 43vw" unoptimized/>
+        <div className={"scene-image"+(selected?" real-piece":"")} key={selected?.id??scene.asset}>
+          <Image src={selected?.image??base+scene.asset+".webp"} alt={selected?.name??scene.title+" editorial photograph"} fill sizes="(max-width:700px) 90vw, 55vw" unoptimized/>
         </div>
-        <span className="showcase-caption">{selected?"From the Beadivine catalogue":"Editorial study · explore real pieces →"}</span>
         <div className="scene-pages"><button aria-label="Previous collection" onClick={()=>select(active-1)}><ArrowLeft/></button><span aria-live="polite">0{active+1} / 05</span><button aria-label="Next collection" onClick={()=>select(active+1)}><ArrowRight/></button><button aria-label={paused?"Resume collection rotation":"Pause collection rotation"} aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?<Play/>:<Pause/>}</button></div>
       </div>
       <div className="scene-notes" key={scene.slug}><scene.Icon/><h3>{selected?.name??scene.title}</h3><p>{scene.copy}</p><Link className="gold-action" href={selected?'/products/'+selected.slug+'/':'/collections/'+scene.slug+'/'}>{selected?'View this piece':'Explore '+scene.label} <ArrowRight/></Link><div className="detail-views">{variants.map((p,i)=><button key={p.id} aria-label={'Preview '+p.name} aria-pressed={detail===i} onClick={()=>setDetail(detail===i?null:i)}><Image src={p.thumbnail} alt={p.name} width={140} height={140} unoptimized/></button>)}</div></div></div>
@@ -136,12 +124,12 @@ export default function Artistry({pieces}:{pieces:{name:string;image:string;slug
       <div><p className="overline">Explore by style</p><h2>Find Pieces for<br/> Every Occasion</h2></div><div className="occasion-row">{occasions.map((_,i)=>{const j=(i+offset)%4,p=pieces[j],Icon=occasionIcons[j];return <Link key={p.slug} href={'/products/'+p.slug+'/'} aria-label={occasions[j]+' · '+p.name}><Image src={p.image} alt={p.name} fill sizes="(max-width:700px) 45vw,16vw"/><span><Icon/>{occasions[j]}</span></Link>})}</div><button className="turn" aria-label="Rotate occasion pieces" onClick={()=>setOffset((offset+1)%4)}><ArrowRight/></button>
     </section>
     <section id="craft" className="making" ref={making} data-ambient={allow&&inMaking}>
-      <button type="button" className="making-image" aria-label="Watch illustrated beadwork process" onClick={()=>setShowCraft(true)}><Image className="making-photo" src={base+"craft-macro.webp"} alt="Editorial photograph of a hand threading ruby and pearl beads" fill sizes="(max-width:700px) 90vw, 40vw" unoptimized/><span><Play/></span></button>
+      <button type="button" className="making-image" aria-label="Watch illustrated beadwork process" onClick={()=>setShowCraft(true)}><Image className="making-photo" src={base+"hand.webp"} alt="Editorial photograph of a hand threading ruby and pearl beads" fill sizes="(max-width:700px) 90vw, 40vw" unoptimized/><span><Play/></span></button>
       <div><p className="overline">The craft</p><h2>The Art Behind<br/> Beadivine</h2><p>Every Beadivine piece begins with a simple idea, brought to life with hand-selected beads, skilful technique and a love for detail.</p><Link className="gold-action" href="/craft/">Our Process <ArrowRight/></Link></div>
-      <div className="book-art"><Image className="book-photo" src={base+"craft-table.webp"} alt="Editorial still life of a design sketchbook and beads" fill sizes="(max-width:700px) 95vw, 30vw" unoptimized/></div>
+      <div className="book-art"><Image className="book-photo" src={base+"book.webp"} alt="Editorial still life of a design sketchbook and beads" fill sizes="(max-width:700px) 95vw, 30vw" unoptimized/></div>
     </section>
     <section className="custom-line" id="custom"><div><p className="overline">Custom orders</p><h2>Made Just for You</h2></div><p>Have a unique idea or special request? Bring it to the maker for a personal design brief.</p><Link className="wine-action" href="/playground/">Request a Custom Piece <ArrowRight/></Link></section>
-    <section className="updates" ref={updates} data-ambient={allow&&inUpdates}><div className="update-decor" aria-hidden="true"/><p className="overline">Stay connected</p><h2>Get Beadivine Updates</h2><p>Ask the maker about new collections and special pieces.</p><form onSubmit={e=>{e.preventDefault();window.location.href='mailto:'+siteConfig.email+'?subject=Collection%20updates&body='+encodeURIComponent('Please send me Beadivine collection updates at '+email);}}><Mail/><input type="email" required placeholder="Enter your email" aria-label="Email for collection updates" value={email} onChange={e=>setEmail(e.target.value)}/><button aria-label="Prepare update request by email"><ArrowRight/></button></form></section>
+    <section className="updates" ref={updates} data-ambient={allow&&inUpdates}><p className="overline">Stay connected</p><h2>Get Beadivine Updates</h2><p>Ask the maker about new collections and special pieces.</p><form onSubmit={e=>{e.preventDefault();window.location.href='mailto:'+siteConfig.email+'?subject=Collection%20updates&body='+encodeURIComponent('Please send me Beadivine collection updates at '+email);}}><Mail/><input type="email" required placeholder="Enter your email" aria-label="Email for collection updates" value={email} onChange={e=>setEmail(e.target.value)}/><button aria-label="Prepare update request by email"><ArrowRight/></button></form></section>
     <CraftDemo open={showCraft} onClose={()=>setShowCraft(false)}/>
   </main>;
 }
