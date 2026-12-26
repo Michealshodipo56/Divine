@@ -3,14 +3,15 @@ import { Header, Footer } from "@/components/SiteShell";
 import { siteConfig } from "@/lib/content";
 import "./globals.css";
 import "./openwork.css";
+import "./artistry.css";
 const socialTitle = "Beadivine | Handmade Beaded Bags & Accessories";
 const socialDescription = "Explore handmade beaded bags, necklaces, men’s neck beads, waist beads, ties and bangles from Beadivine.";
 const socialImage = {
-  url: "https://beadivine.vercel.app/social-preview.jpg",
-  width: 1200,
-  height: 630,
-  type: "image/jpeg",
-  alt: "Beadivine openwork study with the dotted bow tie and its enlarged right wing.",
+  url: "/images/artistry/hero.webp",
+  width: 659,
+  height: 295,
+  type: "image/webp",
+  alt: "Beadivine campaign featuring burgundy and pearl beadwork.",
 };
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F6F0E4",
+  themeColor: "#210f0e",
 };
 export default function RootLayout({
   children,

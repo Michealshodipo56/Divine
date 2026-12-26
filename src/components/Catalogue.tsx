@@ -48,7 +48,7 @@ export default function Catalogue({ category }: { category?: Category }) {
             <Search size={17} />
             <span className="sr-only">Search creations</span>
             <input
-              type="search"
+              id="catalogue-search" type="search"
               placeholder="Search name, colour or ID"
               value={search}
               onChange={(e) => {

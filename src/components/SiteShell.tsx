@@ -3,13 +3,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { Search, MessageCircle } from "lucide-react";
 import MotionControl from "./MotionControl";
 import { siteConfig } from "@/lib/content";
 const nav = [
+  ["Home", "/"],
   ["Collections", "/collections/"],
-  ["Craft", "/craft/"],
-  ["Design studio", "/playground/"],
-  ["Contact", "/contact/"],
+  ["Custom Orders", "/playground/"],
+  ["Our Craft", "/craft/"],
+  ["About", "/contact/#about-this-showroom"],
 ];
 export function Brand() {
   return (
@@ -66,12 +68,13 @@ export function Header() {
           <Link
             key={url}
             href={url}
-            aria-current={path.startsWith(url) ? "page" : undefined}
+            aria-current={(url === "/" ? path === "/" : path.startsWith(url)) ? "page" : undefined}
           >
             {name}
           </Link>
         ))}
       </nav>
+      <div className="header-actions"><Link href="/collections/#catalogue-search" aria-label="Search creations"><Search/></Link><a className="gold-action" href={`https://wa.me/${siteConfig.whatsapp}`}><MessageCircle/> Order on WhatsApp</a></div>
       <button
         ref={button}
         className="menu-toggle icon-button"
@@ -90,9 +93,7 @@ export function Header() {
           aria-label="Mobile navigation"
         >
 
-          <Link href="/" onClick={() => setOpen(false)}>
-            Home
-          </Link>
+
           {nav.map(([name, url]) => (
             <Link key={url} href={url} onClick={() => setOpen(false)}>
               {name}
@@ -106,7 +107,10 @@ export function Header() {
 }
 export function Footer() {
   return <footer className="open-footer">
-    <div><Link href="/" className="brand-word">Beadivine</Link><p>Handcrafted Elegance</p></div>
-    <nav aria-label="Footer navigation"><Link href="/contact/">Contact ↗</Link><a href={`https://wa.me/${siteConfig.whatsapp}`}>WhatsApp ↗</a><MotionControl /></nav>
+    <div><Link href="/" className="brand-word">Beadivine</Link><p>Handcrafted beaded accessories</p></div>
+    <nav aria-label="Explore"><b>Explore</b><Link href="/">Home</Link><Link href="/collections/">Collections</Link><Link href="/playground/">Custom orders</Link></nav>
+    <nav aria-label="Company"><b>Company</b><Link href="/craft/">Our craft</Link><Link href="/contact/#about-this-showroom">About us</Link><Link href="/contact/">Contact</Link></nav>
+    <nav aria-label="Connect"><b>Connect</b><a href={`mailto:${siteConfig.email}`}>Email Beadivine</a><MotionControl/></nav>
+    <a className="footer-whatsapp" href={`https://wa.me/${siteConfig.whatsapp}`}>Order on WhatsApp ↗</a>
   </footer>;
 }
